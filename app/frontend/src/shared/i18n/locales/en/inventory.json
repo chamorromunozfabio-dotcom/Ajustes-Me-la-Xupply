@@ -1,0 +1,62 @@
+{
+  "title": "Inventory",
+  "radar_link": "📡 Stock Radar",
+  "new_item": "+ New item",
+  "alerts": "Stock alerts ({{count}})",
+  "ai_title": "Inventory AI forecast",
+  "urgency": "Urgency",
+  "trend": "Trend",
+  "recommend_order": "Order ~{{qty}} {{unit}}",
+  "prediction": {
+    "urgency": {
+      "high": "high",
+      "medium": "medium",
+      "low": "low"
+    },
+    "trend": {
+      "increasing": "increasing",
+      "decreasing": "decreasing",
+      "stable": "stable"
+    }
+  },
+  "table": {
+    "item": "Item",
+    "category": "Category",
+    "stock": "Stock",
+    "minimum": "Minimum",
+    "status": "Status",
+    "cost": "Cost",
+    "actions": "Actions"
+  },
+  "empty": "No inventory items.",
+  "modal_title": "New inventory item",
+  "fields": {
+    "name": "Name",
+    "category": "Category",
+    "unit": "Unit",
+    "current_stock": "Current stock",
+    "min_stock": "Minimum stock",
+    "max_stock": "Maximum stock",
+    "cost_per_unit": "Cost per unit"
+  },
+  "units": {
+    "kg": "kg",
+    "libra": "Pound",
+    "unidad": "Unit",
+    "litro": "Liter"
+  },
+  "save": "Save",
+  "status": {
+    "critical": "Critical",
+    "low": "Low",
+    "normal": "Normal"
+  },
+  "movement": {
+    "entrada": "in",
+    "salida": "out"
+  },
+  "feedback": {
+    "movement": "{{type}} movement recorded",
+    "created": "Inventory item created"
+  }
+}

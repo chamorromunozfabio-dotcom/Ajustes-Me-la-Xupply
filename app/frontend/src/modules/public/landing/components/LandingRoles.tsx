@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import type { KeyboardEvent } from 'react';
 import type { LandingInteractions } from '../hooks';
 
 type Props = Pick<LandingInteractions, 'content' | 'activeRole' | 'setActiveRole'>;
 
 export function LandingRoles({ content, activeRole, setActiveRole }: Props) {
+  const { t } = useTranslation('ui');
   const { roles } = content;
   const data = Array.isArray(roles.data) ? roles.data : [];
 
@@ -109,7 +111,7 @@ export function LandingRoles({ content, activeRole, setActiveRole }: Props) {
                   </span>
                   <span
                     className="btn sm ghost mockup-action"
-                    title="Vista previa: acción no ejecutable"
+                    title={t('landingControls.mockupTitle')}
                   >
                     {role.mockupData?.actionText}
                   </span>

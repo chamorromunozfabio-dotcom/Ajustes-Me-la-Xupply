@@ -1,10 +1,12 @@
 import { useState, useEffect, FormEvent, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../../shared/context/AuthContext';
 import { api } from '../../../../shared/api/client';
 import { confirmAction, errorMessage, toast } from '../../../../shared/utils/feedback';
 import { IconClose } from '../../../../shared/ui/Icons';
 import PasswordResetModal from '../../../../shared/ui/PasswordResetModal';
+import { roleDisplayName } from '../../../../shared/lib/dbLabels';
 import { TeamFormState, TeamRoleOption, TeamUser } from '../types';
 import TeamFilters from '../components/TeamFilters';
 import TeamUserFormModal from '../components/TeamUserFormModal';
@@ -14,10 +16,11 @@ import DesktopUserTable from '../components/DesktopUserTable';
 const RESTAURANT_ROLES: TeamRoleOption[] = [];
 
 const SUPPLIER_ROLES: TeamRoleOption[] = [
-  { id: 5, name: 'domiciliario', label: 'Domiciliario / Conductor de Entregas' },
+  { id: 5, name: 'domiciliario', label: 'team.role.deliveryLabel' },
 ];
 
 export default function TeamManagement() {
+  const { t } = useTranslation('identity');
   const { user } = useAuth();
   const navigate = useNavigate();
   const [users, setUsers] = useState<TeamUser[]>([]);
@@ -82,7 +85,7 @@ export default function TeamManagement() {
             vehicle_plate: isSupplier ? form.vehicle_plate.trim().toUpperCase() || null : null,
           }),
         });
-        setSuccessMsg('Usuario actualizado correctamente');
+        setSuccessMsg(t('team.updated'));
       } else {
         await api('/users', {
           method: 'POST',
@@ -97,7 +100,7 @@ export default function TeamManagement() {
             vehicle_plate: isSupplier ? form.vehicle_plate.trim().toUpperCase() || null : null,
           }),
         });
-        setSuccessMsg(isSupplier ? 'Domiciliario creado exitosamente y disponible para asignación' : 'Empleado creado exitosamente');
+        setSuccessMsg(isSupplier ? t('team.created.driver') : t('team.created.employee'));
       }
       setShowForm(false);
       setEditingUser(null);
@@ -133,8 +136,8 @@ export default function TeamManagement() {
   };
 
   const handleDeactivate = async (u: TeamUser) => {
-    const action = u.is_active ? 'desactivar' : 'activar';
-    if (!(await confirmAction({ title: u.is_active ? 'Desactivar usuario' : 'Activar usuario', message: '¿Deseas ' + action + ' a este usuario?', confirmText: u.is_active ? 'Desactivar' : 'Activar', destructive: u.is_active }))) return;
+    const action = t(u.is_active ? 'common.action.deactivateVerb' : 'common.action.activateVerb');
+    if (!(await confirmAction({ title: u.is_active ? t('team.confirm.titleDeactivate') : t('team.confirm.titleActivate'), message: t('team.confirm.message', { action }), confirmText: u.is_active ? t('common.action.deactivate') : t('common.action.activate'), destructive: u.is_active }))) return;
     try {
       await api(`/users/${u.id}/${u.is_active ? 'deactivate' : 'activate'}`, { method: 'PATCH' });
       loadUsers();
@@ -151,7 +154,7 @@ export default function TeamManagement() {
   const submitResetPassword = async () => {
     if (!passwordUser) return;
     if (newPassword.length < 8) {
-      toast('La contraseña debe tener al menos 8 caracteres', 'error');
+      toast(t('team.passwordValidation'), 'error');
       return;
     }
     setSavingPassword(true);
@@ -160,7 +163,7 @@ export default function TeamManagement() {
         method: 'PATCH',
         body: JSON.stringify({ password: newPassword }),
       });
-      toast(`Contraseña actualizada para ${passwordUser.name}`, 'success');
+      toast(t('team.passwordUpdated', { name: passwordUser.name }), 'success');
       setPasswordUser(null);
       setNewPassword('');
     } catch (err) {
@@ -185,11 +188,11 @@ export default function TeamManagement() {
         u.username.toLowerCase().includes(q) ||
         (u.phone && u.phone.includes(q)) ||
         (u.email && u.email.toLowerCase().includes(q)) ||
-        (u.role_label && u.role_label.toLowerCase().includes(q))
+        (u.role_label && roleDisplayName(u.role_label).toLowerCase().includes(q))
     );
   }, [users, activeTab, searchQuery]);
 
-  if (loading) return <div className="p-12 text-center text-slate-500 font-medium">Cargando equipo de trabajo...</div>;
+  if (loading) return <div className="p-12 text-center text-slate-500 font-medium">{t('team.loading')}</div>;
 
   return (
     <div className="space-y-5">
@@ -200,12 +203,10 @@ export default function TeamManagement() {
             <svg className="w-6 h-6 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
-            <span>{isSupplier ? 'Gestión de Domiciliarios y Flota' : 'Gestión de Empleados del Restaurante'}</span>
+            <span>{isSupplier ? t('team.title.supplier') : t('team.title.restaurant')}</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-500">
-            {isSupplier
-              ? 'Administra tus conductores y repartidores para la entrega segura de pedidos a restaurantes.'
-              : 'Administra el personal operativo y de cocina de tu restaurante.'}
+            {isSupplier ? t('team.subtitle.supplier') : t('team.subtitle.restaurant')}
           </p>
         </div>
         <button
@@ -225,7 +226,7 @@ export default function TeamManagement() {
           }}
           className="rounded-xl bg-brand px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-brand-dark active:scale-95 transition flex items-center gap-1.5"
         >
-          <span>+</span> {isSupplier ? 'Crear Domiciliario' : 'Crear Empleado'}
+          <span>+</span> {isSupplier ? t('team.create.driver') : t('team.create.employee')}
         </button>
       </div>
 
@@ -237,7 +238,7 @@ export default function TeamManagement() {
             </svg>
             {error}
           </span>
-          <button onClick={() => setError('')} className="text-rose-500 hover:text-rose-700 p-1" aria-label="Cerrar">
+          <button onClick={() => setError('')} className="text-rose-500 hover:text-rose-700 p-1" aria-label={t('common.action.close')}>
             <IconClose className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -251,7 +252,7 @@ export default function TeamManagement() {
             </svg>
             {successMsg}
           </span>
-          <button onClick={() => setSuccessMsg('')} className="text-emerald-500 hover:text-emerald-700 p-1" aria-label="Cerrar">
+          <button onClick={() => setSuccessMsg('')} className="text-emerald-500 hover:text-emerald-700 p-1" aria-label={t('common.action.close')}>
             <IconClose className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -304,7 +305,7 @@ export default function TeamManagement() {
           name={passwordUser.name}
           password={newPassword}
           saving={savingPassword}
-          description="de este usuario"
+          description={t('team.resetDescription')}
           onPasswordChange={setNewPassword}
           onClose={() => {
             setPasswordUser(null);

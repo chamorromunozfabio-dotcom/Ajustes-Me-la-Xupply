@@ -1,11 +1,13 @@
 import { toast } from '../../../../shared/utils/feedback';
 import { useState, useEffect, FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { api } from '../../../../shared/api/client';
 import { useAuth } from '../../../../shared/context/AuthContext';
 import { useNotifications } from '../../../../shared/context/NotificationContext';
 
 export default function MyProfile() {
+  const { t } = useTranslation('identity');
   const { user } = useAuth();
   const navigate = useNavigate();
   const { push } = useNotifications();
@@ -58,10 +60,10 @@ export default function MyProfile() {
         method: 'PUT',
         body: JSON.stringify(form),
       });
-      push({ message: 'Perfil actualizado exitosamente.', at: new Date().toISOString() });
+      push({ message: t('profile.updated'), at: new Date().toISOString() });
       if (localStorage.getItem('xupply_new_user')) {
         localStorage.removeItem('xupply_new_user');
-        navigate('/inventario');
+        navigate(user?.role === 'gerente' ? '/gestion/inventario' : '/inventario');
       }
     } catch (err) {
       toast((err as Error).message, 'error');
@@ -72,7 +74,7 @@ export default function MyProfile() {
 
   const isNewUser = !!localStorage.getItem('xupply_new_user');
 
-  if (loading) return <div className="p-12 text-center text-slate-500 font-medium">Cargando perfil...</div>;
+  if (loading) return <div className="p-12 text-center text-slate-500 font-medium">{t('profile.loading')}</div>;
 
   return (
     <div className="max-w-3xl mx-auto space-y-6">
@@ -82,9 +84,9 @@ export default function MyProfile() {
             <span className="text-xl">🎉</span>
           </div>
           <div>
-            <h2 className="font-black text-lg">¡Bienvenido a Xupply!</h2>
+            <h2 className="font-black text-lg">{t('profile.welcomeTitle')}</h2>
             <p className="text-sm font-medium mt-1 opacity-90">
-              Has creado tu cuenta con éxito. Ahora, completa la información de tu negocio para que otros puedan encontrarte. Al guardar, te llevaremos a configurar tu inventario.
+              {t('profile.welcomeText')}
             </p>
           </div>
         </div>
@@ -92,57 +94,59 @@ export default function MyProfile() {
 
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm overflow-hidden">
         <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
-          <h1 className="text-2xl font-black text-slate-900 dark:text-white">Perfil del Negocio</h1>
-          <p className="text-sm text-slate-500 mt-1">Personaliza la información pública de tu {isSupplier ? 'distribuidora' : 'restaurante'}.</p>
+          <h1 className="text-2xl font-black text-slate-900 dark:text-white">{t('profile.title')}</h1>
+          <p className="text-sm text-slate-500 mt-1">
+            {t('profile.subtitle', { type: t(isSupplier ? 'profile.type.supplier' : 'profile.type.restaurant') })}
+          </p>
         </div>
 
         <form onSubmit={handleSubmit} className="p-6 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">Nombre del Negocio *</label>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">{t('profile.businessName')}</label>
               <input value={form.name} onChange={e => setForm({...form, name: e.target.value})} required className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:ring-2 focus:ring-brand/30 outline-none transition" />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">NIT o Documento</label>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">{t('profile.nit')}</label>
               <input value={form.nit} onChange={e => setForm({...form, nit: e.target.value})} className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:ring-2 focus:ring-brand/30 outline-none transition" />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">Teléfono</label>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">{t('profile.phone')}</label>
               <input value={form.phone} onChange={e => setForm({...form, phone: e.target.value})} className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:ring-2 focus:ring-brand/30 outline-none transition" />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">Correo Público</label>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">{t('profile.email')}</label>
               <input type="email" value={form.email} onChange={e => setForm({...form, email: e.target.value})} className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:ring-2 focus:ring-brand/30 outline-none transition" />
             </div>
             <div className="md:col-span-2">
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">Dirección Física</label>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">{t('profile.address')}</label>
               <input value={form.address} onChange={e => setForm({...form, address: e.target.value})} className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:ring-2 focus:ring-brand/30 outline-none transition" />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">Ciudad</label>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">{t('profile.city')}</label>
               <input value={form.city} onChange={e => setForm({...form, city: e.target.value})} className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:ring-2 focus:ring-brand/30 outline-none transition" />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">Categoría</label>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">{t('profile.category')}</label>
               <input value={form.category} onChange={e => setForm({...form, category: e.target.value})} className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:ring-2 focus:ring-brand/30 outline-none transition" />
             </div>
             <div className="md:col-span-2">
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">Descripción</label>
-              <textarea value={form.description} onChange={e => setForm({...form, description: e.target.value})} rows={3} className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:ring-2 focus:ring-brand/30 outline-none transition resize-none" placeholder="Breve descripción de tu negocio..." />
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">{t('profile.description')}</label>
+              <textarea value={form.description} onChange={e => setForm({...form, description: e.target.value})} rows={3} className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:ring-2 focus:ring-brand/30 outline-none transition resize-none" placeholder={t('profile.descriptionPlaceholder')} />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">URL del Logo</label>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">{t('profile.logoUrl')}</label>
               <input value={form.logo_url} onChange={e => setForm({...form, logo_url: e.target.value})} placeholder="https://..." className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:ring-2 focus:ring-brand/30 outline-none transition" />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">URL de Portada</label>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1.5">{t('profile.coverUrl')}</label>
               <input value={form.cover_url} onChange={e => setForm({...form, cover_url: e.target.value})} placeholder="https://..." className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:ring-2 focus:ring-brand/30 outline-none transition" />
             </div>
           </div>
           
           <div className="pt-6 border-t border-slate-200 dark:border-slate-800 flex justify-end">
             <button type="submit" disabled={saving} className="bg-brand hover:bg-brand-dark active:scale-95 text-white font-bold py-3 px-8 rounded-xl shadow-lg shadow-brand/20 transition-all disabled:opacity-70 disabled:cursor-not-allowed">
-              {saving ? 'Guardando...' : (isNewUser ? 'Guardar y Continuar al Inventario' : 'Guardar Cambios')}
+              {saving ? t('profile.saving') : (isNewUser ? t('profile.saveAndContinue') : t('common.action.saveChanges'))}
             </button>
           </div>
         </form>

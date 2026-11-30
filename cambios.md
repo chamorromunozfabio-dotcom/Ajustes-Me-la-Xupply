@@ -24,6 +24,8 @@ Contraseña para **todos** los usuarios: `demo1234` (restablecida el 2026-11-27;
 > Estado: cambios listos para subir a GitHub. Build del frontend verificado: `✓ built in 11.76s`.
 > API funcionando en `http://localhost:4000` (`/api/health` → `HTTP 200`, `db: connected`, `tables_ready: true`).
 
+> Sesión 2026-11-30: cierre de cobertura i18n ES/EN (13 namespaces pareados), etiquetas de roles/permisos que llegan de la BD traducidas al mostrarse (helper `dbLabels.ts`), landing/shell reactivos al cambio de idioma. Build OK (`✓ built in 14.49s`).
+
 ---
 
 ## Módulo: `modules/public/landing/hooks.ts` (interacciones)
@@ -184,3 +186,38 @@ Contraseña para **todos** los usuarios: `demo1234` (restablecida el 2026-11-27;
 ### Verificación
 - `npm run build --prefix app/frontend` → OK tras migraciones parciales de Mercado y cierre con ComercioProfile/RecommendedSuppliersGallery (`✓ built in 10.62s` en la última corrida).
 - Cambios subidos a GitHub en `main` cuando el usuario lo solicitó.
+
+---
+
+## Módulo: i18n — cierre de cobertura ES/EN y etiquetas de sistema (2026-11-30)
+
+### Cierre de cobertura de textos visibles
+- Los 13 namespaces (`common`, `catalog`, `orders`, `cart`, `directory`, `inventory`, `radar`, `finance`, `dashboard`, `admin`, `identity`, `deliveries`, `ui`) quedaron **pareados ES/EN de forma exacta** (verificación automatizada, 0 diferencias de claves).
+- Migrados a claves i18n los textos visibles restantes: `PosiblesClientes` (título, subtítulo, cargando, fallbacks categoría/ciudad, ver perfil, vacío), `aria-label` de contacto/GitHub en `LandingFooter`, fallback “Insumos Clave” en `RecommendedSuppliersGallery`, fallback “Usuario” en el selector de conductor de `OrderDetail`.
+- Novedades del `Dashboard`: los textos por defecto en español dejaron de sobrescribir los localizados (el estado arranca sin novedades y se usan las claves `announcements.*`).
+- Formatos de fecha/monto alineados a `i18n.language` en admin, Verificación, Comercios, Auditoría, OrderDetail/OrderCard, Dashboard, LandingSimulator y DeliveryMap.
+- Bugs de prefijos de clave corregidos: landing (`ui:landing.*` → `ui:*`, 263 claves resueltas) y `Dashboard` (`dashboard.*` → claves directas).
+
+### Etiquetas de sistema que llegan desde la BD (nombres/descripciones de roles y permisos)
+- **Nuevo** `shared/lib/dbLabels.ts`: traduce para mostrar los valores de sistema que vienen de la BD (roles base, sus descripciones, permisos y módulos agrupadores) según el idioma activo; los valores personalizados creados por el usuario se muestran tal cual. **No modifica la BD ni lo que se envía al backend.**
+- `RolesAdmin`: `display_name`, descripción y títulos de modales ahora traducidos; el identificador interno (`gerente`, `pedidos:write`) se conserva donde es técnico.
+- `PermisosAdmin`: nombres/descripciones de permisos, módulos y rol seleccionado traducidos (también en búsqueda y mensajes).
+- Rol de usuario traducido en `UserCards`, `UsersTable`, `UserDetailModal`, `UserFilters`, `UserFormModal`, `ComerciosAdmin`, selector de conductor (`OrderDetail`, `AssignVehicleModal`, `NewVehicleModal`).
+- `Navbar`, `HamburgerDrawer`, `AjustesPage`, `AccessDenied`, `Dashboard`: `user.role` mostrado con nombre traducido (p. ej. `gerente` → “Restaurant Manager” en EN).
+- `TeamManagement`: la búsqueda ahora matchea el nombre de rol traducido.
+- Locales: claves nuevas `common.role_description.*`, `admin.permission_labels.*` (nombres y descripciones) y `admin.permission_modules.*` en ES/EN.
+
+### Reactividad del idioma en landing y shell
+- `landingContent.ts`: los defaults se construyen con `buildDefaultLandingContent()` por idioma y `getDefaultLandingContent()` los cachea por idioma; `mergeLandingContent` usa el idioma activo.
+- `useLandingContent`: recalcula los defaults al cambiar de idioma sin recargar; el contenido publicado del CMS se conserva tal cual.
+- `ContenidoAdmin`: reconstruye los drafts de landing/shell al cambiar idioma sin sobrescribir ediciones sin guardar (`dirty`).
+- `shellContent.ts` + `ShellContext`: `notice.linkLabel` por defecto se recalcula por idioma (antes quedaba fijo al idioma del primer render).
+
+### Verificación
+- `npm run build --prefix app/frontend` → `✓ built in 14.49s`.
+- Paridad ES/EN exacta en los 13 namespaces.
+- Sin referencias residuales a `DEFAULT_LANDING_CONTENT` ni renders crudos de `role_label`/`display_name`/`p.name`/`p.description` en pantalla.
+- Revisado y descartado (no es error): nombres/precios/descripciones de planes (`Plans.tsx` ya usa `plans.*`), estados de pedido/factura/entrega (getters i18n en `constants.ts`), acciones/entidades del log de auditoría (identificadores técnicos en inglés), valores de selects y datos de negocio (productos, proveedores, categorías, ciudades, NIT, RUT, DIAN).
+- Pendiente solo validación visual en navegador por rol y toggle ES/EN (no se ejecutaron pruebas E2E/manuales).
+
+

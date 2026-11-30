@@ -1,8 +1,11 @@
 import type { LandingInteractions } from '../hooks';
+import { useTranslation } from 'react-i18next';
 
 type Props = Pick<LandingInteractions, 'content' | 'selectedType' | 'currentProducts' | 'quantities' | 'cufeCode' | 'orderTransmittedMsg' | 'handleTypeChange' | 'handleQuantity' | 'rawSubtotal' | 'fefoSavings' | 'tax' | 'totalPayable' | 'handleEmitOrder'>;
 
 export function LandingSimulator({ content, selectedType, currentProducts, quantities, cufeCode, orderTransmittedMsg, handleTypeChange, handleQuantity, rawSubtotal, fefoSavings, tax, totalPayable, handleEmitOrder }: Props) {
+  const { i18n } = useTranslation('ui');
+  const locale = i18n.language === 'en' ? 'en-US' : 'es-CO';
   const { simulator } = content;
   const receipt = simulator.receipt;
 
@@ -40,7 +43,7 @@ export function LandingSimulator({ content, selectedType, currentProducts, quant
                   <div className="sim-item-info">
                     <span className="sim-item-name">{prod.name}</span>
                     <span className="sim-item-meta">
-                      ${prod.price.toLocaleString('es-CO')} COP / {prod.unit} •{' '}
+                      ${prod.price.toLocaleString(locale)} COP / {prod.unit} •{' '}
                       <span className="sim-item-fefo">
                         Lote FEFO (-{Math.round((prod.fefoDiscount || 0) * 100)}%)
                       </span>
@@ -94,19 +97,19 @@ export function LandingSimulator({ content, selectedType, currentProducts, quant
             <div className="receipt-breakdown">
               <div className="receipt-row">
                 <span>{receipt.subtotal}</span>
-                <span>${Math.round(rawSubtotal).toLocaleString('es-CO')} COP</span>
+                <span>${Math.round(rawSubtotal).toLocaleString(locale)} COP</span>
               </div>
               <div className="receipt-row discount">
                 <span>{receipt.savings}</span>
-                <span>-${Math.round(fefoSavings).toLocaleString('es-CO')} COP</span>
+                <span>-${Math.round(fefoSavings).toLocaleString(locale)} COP</span>
               </div>
               <div className="receipt-row">
                 <span>{receipt.taxes}</span>
-                <span>${tax.toLocaleString('es-CO')} COP</span>
+                <span>${tax.toLocaleString(locale)} COP</span>
               </div>
               <div className="receipt-total">
                 <span>{receipt.total}</span>
-                <b>${Math.round(totalPayable).toLocaleString('es-CO')} COP</b>
+                <b>${Math.round(totalPayable).toLocaleString(locale)} COP</b>
               </div>
             </div>
 

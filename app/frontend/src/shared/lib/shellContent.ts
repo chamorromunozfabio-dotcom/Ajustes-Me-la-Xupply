@@ -9,6 +9,7 @@
  * URLs http(s) o rutas internas y booleanos. Nunca HTML ni JavaScript.
  */
 
+import i18n from '../i18n';
 import {
   isExternalHttpUrl,
   safeBoolean,
@@ -156,7 +157,7 @@ export const DEFAULT_SHELL_CONTENT: ShellContent = {
   notice: {
     enabled: false,
     text: '',
-    linkLabel: 'Ver más',
+    linkLabel: i18n.t('ui:shell.notice.linkLabel'),
     linkUrl: '',
   },
 };
@@ -165,6 +166,28 @@ function asRecord(value: unknown): Record<string, unknown> {
   return value && typeof value === 'object' && !Array.isArray(value)
     ? (value as Record<string, unknown>)
     : {};
+}
+
+let cachedShellLanguage: string | undefined;
+let cachedShellDefaults: ShellContent | undefined;
+
+/**
+ * Defaults del shell con `notice.linkLabel` traducido al idioma activo.
+ * El resto de DEFAULT_SHELL_CONTENT no depende del idioma.
+ */
+export function getDefaultShellContent(): ShellContent {
+  const language = i18n.resolvedLanguage ?? i18n.language;
+  if (!cachedShellDefaults || cachedShellLanguage !== language) {
+    cachedShellLanguage = language;
+    cachedShellDefaults = {
+      ...DEFAULT_SHELL_CONTENT,
+      notice: {
+        ...DEFAULT_SHELL_CONTENT.notice,
+        linkLabel: i18n.t('ui:shell.notice.linkLabel'),
+      },
+    };
+  }
+  return cachedShellDefaults;
 }
 
 /** Etiqueta publicada, o el texto actual de i18n si el técnico la dejó vacía. */
@@ -184,7 +207,7 @@ export function mergeShellContent(input: unknown): ShellContent {
   const labels = asRecord(raw.labels);
   const visibility = asRecord(raw.visibility);
   const notice = asRecord(raw.notice);
-  const defaults = DEFAULT_SHELL_CONTENT;
+  const defaults = getDefaultShellContent();
 
   const mergedLabels = { ...defaults.labels } as Record<string, string>;
   (Object.keys(defaults.labels) as (keyof ShellLabels)[]).forEach((key) => {

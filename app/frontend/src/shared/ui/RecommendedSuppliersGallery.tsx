@@ -21,63 +21,65 @@ interface GalleryProps {
   suppliers?: SupplierItem[];
 }
 
-const DEFAULT_RECOMMENDED: SupplierItem[] = [
-  {
-    id: 1,
-    name: 'Distribuidora Santander S.A.S.',
-    category: 'Abarrotes, Aceites & Carga Seca',
-    rating: 4.9,
-    review_count: 58,
-    city: 'Bucaramanga',
-    image_url: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200&auto=format&fit=crop&q=80',
-    highlight_badge: '98% Compatibilidad con tu Menú',
-    recommended_for: 'Aceites vegetales, arroces, salsas base y empaques con entrega matutina garantizada',
-  },
-  {
-    id: 2,
-    name: 'Carnes & Cortes del Oriente',
-    category: 'Carnes de Res, Cerdo & Aves',
-    rating: 4.8,
-    review_count: 42,
-    city: 'Floridablanca',
-    image_url: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&auto=format&fit=crop&q=80',
-    highlight_badge: 'Recomendado para BBQ & Parrilla',
-    recommended_for: 'Cortes madurados, pechugas fileteadas, costillas y tocineta al por mayor',
-  },
-  {
-    id: 3,
-    name: 'Lácteos & Chocolates La Cumbre',
-    category: 'Lácteos, Quesos & Repostería',
-    rating: 5.0,
-    review_count: 36,
-    city: 'Bucaramanga',
-    image_url: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1200&auto=format&fit=crop&q=80',
-    highlight_badge: 'Ideal para Postres & Brunch',
-    recommended_for: 'Quesos mozzarella, crema de leche, mantequilla artesanal y coberturas de chocolate',
-  },
-  {
-    id: 4,
-    name: 'Frescos & Cosechas de Santander',
-    category: 'Frutas, Vegetales & Hierbas',
-    rating: 4.7,
-    review_count: 29,
-    city: 'Lebrija',
-    image_url: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=1200&auto=format&fit=crop&q=80',
-    highlight_badge: 'Cosecha Directa Fresca',
-    recommended_for: 'Aguacates hass, verduras limpias, papas lavadas y cítricos seleccionados',
-  },
-];
+function getDefaultRecommended(t: (key: string) => string): SupplierItem[] {
+  return [
+    {
+      id: 1,
+      name: 'Distribuidora Santander S.A.S.',
+      category: t('recommended.santander.category'),
+      rating: 4.9,
+      review_count: 58,
+      city: 'Bucaramanga',
+      image_url: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200&auto=format&fit=crop&q=80',
+      highlight_badge: t('recommended.santander.badge'),
+      recommended_for: t('recommended.santander.for'),
+    },
+    {
+      id: 2,
+      name: 'Carnes & Cortes del Oriente',
+      category: t('recommended.oriente.category'),
+      rating: 4.8,
+      review_count: 42,
+      city: 'Floridablanca',
+      image_url: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&auto=format&fit=crop&q=80',
+      highlight_badge: t('recommended.oriente.badge'),
+      recommended_for: t('recommended.oriente.for'),
+    },
+    {
+      id: 3,
+      name: 'Lácteos & Chocolates La Cumbre',
+      category: t('recommended.cumbre.category'),
+      rating: 5.0,
+      review_count: 36,
+      city: 'Bucaramanga',
+      image_url: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1200&auto=format&fit=crop&q=80',
+      highlight_badge: t('recommended.cumbre.badge'),
+      recommended_for: t('recommended.cumbre.for'),
+    },
+    {
+      id: 4,
+      name: 'Frescos & Cosechas de Santander',
+      category: t('recommended.cosechas.category'),
+      rating: 4.7,
+      review_count: 29,
+      city: 'Lebrija',
+      image_url: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=1200&auto=format&fit=crop&q=80',
+      highlight_badge: t('recommended.cosechas.badge'),
+      recommended_for: t('recommended.cosechas.for'),
+    },
+  ];
+}
 
 export default function RecommendedSuppliersGallery({
   restaurantCategory,
   suppliers,
 }: GalleryProps) {
-  const { tenant } = useAuth();
+  const { tenant, user } = useAuth();
   const { t } = useTranslation('directory');
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const list = (suppliers && suppliers.length > 0) ? suppliers : DEFAULT_RECOMMENDED;
-  const categoryName = restaurantCategory || tenant?.category || 'Gastronomía';
+  const list = (suppliers && suppliers.length > 0) ? suppliers : getDefaultRecommended(t);
+  const categoryName = restaurantCategory || tenant?.category || t('gastronomy');
 
   const next = () => {
     setCurrentIndex((prev) => (prev + 1) % list.length);
@@ -147,7 +149,7 @@ export default function RecommendedSuppliersGallery({
         <div className="my-4 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
           <div className="md:col-span-7 space-y-3">
             <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-3 py-1 text-xs font-bold text-emerald-300">
-              <span>{activeSupplier.highlight_badge || 'Insumos Clave'}</span>
+              <span>{activeSupplier.highlight_badge || t('key_supplies')}</span>
               <span>•</span>
               <span className="inline-flex items-center gap-1">
                 <IconStar className="w-3 h-3 text-amber-300 fill-amber-300" />
@@ -165,7 +167,7 @@ export default function RecommendedSuppliersGallery({
 
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
-                to={`/catalogo?categoria=${encodeURIComponent(activeSupplier.category)}`}
+                to={`${user?.role === 'gerente' ? '/mercado/catalogo' : '/catalogo'}?categoria=${encodeURIComponent(activeSupplier.category)}`}
                 className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-2.5 text-xs transition shadow-lg active:scale-95 cursor-pointer"
               >
                 <span>{t('view_supplies')}</span>

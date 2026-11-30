@@ -49,6 +49,7 @@
     "delivery_location": "Ubicación de entrega",
     "driver": "Quién lo lleva (Domiciliario)",
     "no_driver": "Sin conductor asignado aún",
+    "user_fallback": "Usuario",
     "driver_phone": "Teléfono de contacto",
     "vehicle": "Vehículo de despacho",
     "your_key": "Tu Llave de Entrega:",

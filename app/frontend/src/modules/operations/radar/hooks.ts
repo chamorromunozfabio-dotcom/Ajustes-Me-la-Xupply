@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { api } from '../../../shared/api/client';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useNotifications } from '../../../shared/context/NotificationContext';
@@ -9,6 +10,8 @@ import { money } from './radarHelpers';
 export function useRadar() {
   const { user } = useAuth();
   const { push } = useNotifications();
+  const { t, i18n } = useTranslation('radar');
+  const locale = i18n.language === 'en' ? 'en-US' : 'es-CO';
 
   const isSupplier = user?.role === 'proveedor_admin';
   const canManage = user?.role === 'admin' || user?.role === 'gerente';
@@ -66,7 +69,7 @@ export function useRadar() {
           notes: offerForm.notes || null,
         }),
       });
-      push({ message: 'Oferta enviada al restaurante', at: new Date().toISOString() });
+      push({ message: t('feedback.offer_sent'), at: new Date().toISOString() });
       setOfferAlert(null);
       setOfferForm({ offered_qty: '', offered_price: '', eta_hours: '24', notes: '' });
       load();
@@ -86,8 +89,11 @@ export function useRadar() {
       );
       push({
         message: accept
-          ? `Oferta aceptada: pedido ${res.order_code} creado por ${money(res.total ?? 0)}`
-          : 'Oferta rechazada',
+          ? t('feedback.offer_accepted', {
+              code: res.order_code,
+              total: money(res.total ?? 0, locale),
+            })
+          : t('feedback.offer_rejected'),
         at: new Date().toISOString(),
       });
       load();
@@ -101,7 +107,7 @@ export function useRadar() {
   const closeAlert = async (alert: RadarAlert) => {
     try {
       await api(`/radar/alerts/${alert.id}/close`, { method: 'POST', body: JSON.stringify({}) });
-      push({ message: 'Alerta cerrada', at: new Date().toISOString() });
+      push({ message: t('feedback.alert_closed'), at: new Date().toISOString() });
       load();
     } catch (err) {
       push({ message: (err as Error).message, at: new Date().toISOString() });
@@ -120,7 +126,7 @@ export function useRadar() {
           alert_on: shareForm.alert_on,
         }),
       });
-      push({ message: 'Radar activado: ese proveedor recibirá tus alertas de stock', at: new Date().toISOString() });
+      push({ message: t('feedback.share_created'), at: new Date().toISOString() });
       setShareModal(false);
       setShareForm({ supplier_id: '', scope: 'todo', category: '', alert_on: 'critical' });
       load();

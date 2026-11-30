@@ -25,6 +25,8 @@
   "units_available": "{{count}} units available",
   "min_order": "Min {{count}}",
   "out_of_stock": "Out of stock",
+  "general": "General",
+  "available": "Avail",
   "add": "Add",
   "customize": "Customize and add",
   "edit_product": "Edit product",
@@ -190,6 +192,9 @@
   "all_suppliers": "All suppliers",
   "no_category": "No category",
   "wholesale_price": "Wholesale price",
+  "packaging_label": "Packaging",
+  "packaging_standard": "Standard packaging",
+  "customized_added": "{{name}} added to cart with customizations!",
   "quantity": "Quantity",
   "only_managers_buy": "Only managers can buy"
 }

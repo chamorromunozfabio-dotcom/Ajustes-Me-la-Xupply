@@ -1,0 +1,70 @@
+{
+  "welcome": "Welcome",
+  "user": "User",
+  "settings": "Settings",
+  "admin_panel": "Master Admin Panel",
+  "new_b2b_order": "New B2B Order",
+  "connection_notice": "Background connection optimized. Data may take a moment to refresh.",
+  "refresh": "Refresh",
+  "operational_summary": "Operational Summary",
+  "stock_alerts": "Stock Alerts",
+  "gps_map": "GPS Map",
+  "assigned_deliveries": "Assigned Deliveries",
+  "view_delivery_details": "View delivery details →",
+  "gps_telemetry": "GPS Telemetry",
+  "gps_live": "Connected and Streaming",
+  "open_satellite_map": "Open Satellite Map →",
+  "incoming_orders": "Incoming Orders",
+  "active_orders": "Active Orders",
+  "new": "New",
+  "historical": "Historical",
+  "audit_traceability": "Audit & Traceability",
+  "live_supervision": "Live Supervision",
+  "audit_desc": "Real-time user movements and audit.",
+  "view_full_audit": "View full audit →",
+  "critical_stock": "Critical Stock (ROP)",
+  "supplies": "supplies",
+  "reorder_soon": "Require purchase order soon.",
+  "my_catalog": "My Catalog",
+  "manage_products": "Manage products →",
+  "month_sales": "Monthly Sales",
+  "month_investment": "Monthly Investment",
+  "in_progress": "In progress",
+  "data_for": "Data for",
+  "quick_access": "Quick Access",
+  "live_gps_tracking": "Live GPS Tracking",
+  "supplier_directory": "Supplier Directory",
+  "xupply_ai_assistant": "Xupply AI Assistant",
+  "recent_orders": "Recent Orders",
+  "view": "View",
+  "no_recent_activity": "No recent activity.",
+  "plan": {
+    "eyebrow": "Xupply Plan",
+    "active": "Your current plan: {{plan}}",
+    "summary": "Manage your subscription, features and restaurant access from one place.",
+    "cta": "View Xupply Plans →"
+  },
+  "announcements": {
+    "gps": {
+      "title": "New Xupply release with satellite GPS and vehicle assignment",
+      "tag": "App Updates",
+      "date": "Recent update",
+      "summary": "Instant truck or motorbike assignment for your delivery team, dynamic routes with a proximity line like DiDi and estimated time calculation.",
+      "action": "View GPS Map"
+    },
+    "community": {
+      "title": "B2B Community: Price alliance with wholesale distributors",
+      "tag": "Food Community",
+      "date": "Community",
+      "summary": "More than 40 restaurants in Bucaramanga and Santander cut costs by up to 18% by centralizing purchases on Xupply.",
+      "action": "Explore Catalog"
+    },
+    "inventory": {
+      "title": "Automated inventory control and low stock alerts",
+      "tag": "Management Tips",
+      "date": "Management",
+      "summary": "Set minimum stock for your priority supplies to get early alerts before they run out during peak hours.",
+      "action": "Review Inventory"
+    }
+  }
+}

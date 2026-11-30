@@ -1,4 +1,5 @@
 import { Capacitor } from '@capacitor/core';
+import i18n from '../i18n';
 
 const TOKEN_KEY = 'xupply_token';
 const SERVER_URL_KEY = 'xupply_server_url';
@@ -96,7 +97,7 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
       throw error;
     }
     if (text && text.includes('FUNCTION_INVOCATION_FAILED')) {
-      throw new Error('Error 500 (Vercel): La función backend falló al invocarse.');
+      throw new Error(i18n.t('errors.backend_500'));
     }
     throw new Error(text && text.length < 150 ? text : `Error ${res.status}`);
   }

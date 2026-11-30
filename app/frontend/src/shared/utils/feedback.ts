@@ -6,6 +6,8 @@
  * contexto de React (útil en handlers async y utilidades).
  */
 
+import i18n from '../i18n';
+
 export type FeedbackKind = 'success' | 'error' | 'info' | 'warning';
 
 export interface ToastPayload {
@@ -51,10 +53,10 @@ export function toast(message: string, kind: FeedbackKind = 'info', duration = 5
 }
 
 /** Mensaje legible a partir de un error desconocido. */
-export function errorMessage(err: unknown, fallback = 'Ocurrió un error inesperado'): string {
+export function errorMessage(err: unknown, fallback?: string): string {
   if (err instanceof Error && err.message) return err.message;
   if (typeof err === 'string' && err.trim()) return err;
-  return fallback;
+  return fallback ?? i18n.t('feedback.error');
 }
 
 /**
@@ -75,10 +77,10 @@ export function confirmAction(options: {
   }
   const payload: ConfirmPayload = {
     id: sequence++,
-    title: options.title ?? 'Confirmar acción',
+    title: options.title ?? i18n.t('feedback.confirm_title'),
     message: options.message,
-    confirmText: options.confirmText ?? 'Confirmar',
-    cancelText: options.cancelText ?? 'Cancelar',
+    confirmText: options.confirmText ?? i18n.t('feedback.confirm'),
+    cancelText: options.cancelText ?? i18n.t('feedback.cancel'),
     destructive: options.destructive ?? false,
   };
   return new Promise<boolean>((resolve) => {

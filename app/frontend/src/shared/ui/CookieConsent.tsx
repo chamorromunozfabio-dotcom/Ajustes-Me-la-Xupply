@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import Modal from './Modal';
 
 interface CookiePreferences {
@@ -16,6 +17,7 @@ const defaultPreferences: CookiePreferences = {
 };
 
 export default function CookieConsent() {
+  const { t } = useTranslation('ui');
   const [showBanner, setShowBanner] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [preferences, setPreferences] = useState<CookiePreferences>(defaultPreferences);
@@ -122,30 +124,27 @@ export default function CookieConsent() {
         <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-gray-200 bg-white p-4 shadow-xl dark:border-gray-800 dark:bg-[#0b1120]">
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 md:flex-row">
             <div className="flex-1 text-sm text-gray-600 dark:text-gray-300">
-              <h3 className="mb-1 font-bold text-gray-900 dark:text-white">Usamos cookies 🍪</h3>
-              <p>
-                Utilizamos cookies propias y de terceros para mejorar nuestros servicios, personalizar tu experiencia, 
-                analizar el tráfico y mostrar publicidad relevante. Puedes aceptar todas las cookies, rechazarlas o configurar tus preferencias.
-              </p>
+              <h3 className="mb-1 font-bold text-gray-900 dark:text-white">{t('cookies.banner.title')}</h3>
+              <p>{t('cookies.banner.description')}</p>
             </div>
             <div className="flex w-full flex-col gap-2 md:w-auto md:flex-row">
               <button
                 onClick={() => setShowModal(true)}
                 className="rounded border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
               >
-                Configurar
+                {t('cookies.banner.configure')}
               </button>
               <button
                 onClick={rejectAll}
                 className="rounded border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
               >
-                Rechazar no esenciales
+                {t('cookies.banner.rejectNonEssential')}
               </button>
               <button
                 onClick={acceptAll}
                 className="rounded bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-dark"
               >
-                Aceptar todas
+                {t('cookies.acceptAll')}
               </button>
             </div>
           </div>
@@ -153,24 +152,22 @@ export default function CookieConsent() {
       )}
 
       {showModal && (
-        <Modal title="Configuración de Cookies" onClose={() => {}}>
+        <Modal title={t('cookies.modal.title')} onClose={() => {}}>
           <div className="space-y-4 text-sm">
-            <p className="text-gray-600 dark:text-gray-400">
-              Personaliza tus preferencias de cookies. Las cookies estrictamente necesarias no pueden desactivarse ya que son esenciales para el funcionamiento básico del sitio.
-            </p>
+            <p className="text-gray-600 dark:text-gray-400">{t('cookies.modal.description')}</p>
             
             <div className="flex items-center justify-between rounded-lg border p-3 dark:border-gray-700">
               <div>
-                <h4 className="font-medium text-gray-900 dark:text-white">Estrictamente Necesarias</h4>
-                <p className="text-xs text-gray-500">Permiten el funcionamiento básico de la plataforma (ej. inicio de sesión, carrito).</p>
+                <h4 className="font-medium text-gray-900 dark:text-white">{t('cookies.categories.necessary.title')}</h4>
+                <p className="text-xs text-gray-500">{t('cookies.categories.necessary.description')}</p>
               </div>
               <input type="checkbox" checked disabled className="h-5 w-5 rounded border-gray-300 text-brand focus:ring-brand" />
             </div>
 
             <div className="flex items-center justify-between rounded-lg border p-3 dark:border-gray-700">
               <div>
-                <h4 className="font-medium text-gray-900 dark:text-white">Funcionales</h4>
-                <p className="text-xs text-gray-500">Permiten recordar tus preferencias y personalizar tu experiencia.</p>
+                <h4 className="font-medium text-gray-900 dark:text-white">{t('cookies.categories.functional.title')}</h4>
+                <p className="text-xs text-gray-500">{t('cookies.categories.functional.description')}</p>
               </div>
               <input 
                 type="checkbox" 
@@ -182,8 +179,8 @@ export default function CookieConsent() {
 
             <div className="flex items-center justify-between rounded-lg border p-3 dark:border-gray-700">
               <div>
-                <h4 className="font-medium text-gray-900 dark:text-white">Analíticas</h4>
-                <p className="text-xs text-gray-500">Nos ayudan a entender cómo interactúas con la plataforma para mejorarla.</p>
+                <h4 className="font-medium text-gray-900 dark:text-white">{t('cookies.categories.analytics.title')}</h4>
+                <p className="text-xs text-gray-500">{t('cookies.categories.analytics.description')}</p>
               </div>
               <input 
                 type="checkbox" 
@@ -195,8 +192,8 @@ export default function CookieConsent() {
 
             <div className="flex items-center justify-between rounded-lg border p-3 dark:border-gray-700">
               <div>
-                <h4 className="font-medium text-gray-900 dark:text-white">Marketing</h4>
-                <p className="text-xs text-gray-500">Se utilizan para mostrarte anuncios relevantes y medir su eficacia.</p>
+                <h4 className="font-medium text-gray-900 dark:text-white">{t('cookies.categories.marketing.title')}</h4>
+                <p className="text-xs text-gray-500">{t('cookies.categories.marketing.description')}</p>
               </div>
               <input 
                 type="checkbox" 
@@ -211,13 +208,13 @@ export default function CookieConsent() {
                 onClick={acceptAll}
                 className="rounded border border-gray-300 bg-white px-4 py-2 font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
               >
-                Aceptar todas
+                {t('cookies.acceptAll')}
               </button>
               <button
                 onClick={savePreferences}
                 className="rounded bg-brand px-4 py-2 font-medium text-white hover:bg-brand-dark"
               >
-                Guardar preferencias
+                {t('cookies.savePreferences')}
               </button>
             </div>
           </div>

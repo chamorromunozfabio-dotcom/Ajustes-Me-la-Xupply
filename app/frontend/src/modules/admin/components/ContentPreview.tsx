@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { getLandingAppearanceStyle, isExternalHttpUrl } from '../../../shared/lib/landingAppearance';
 import type { LandingContent } from '../../../shared/lib/landingContent';
 
@@ -32,6 +33,7 @@ function PreviewImage({ url, alt }: { url: string; alt: string }) {
 }
 
 export function ContentPreview({ content, section }: Props) {
+  const { t } = useTranslation('admin');
   const appearance = content.appearance;
   const hero = content.hero;
 
@@ -40,7 +42,7 @@ export function ContentPreview({ content, section }: Props) {
       case 'apariencia':
         return (
           <div className="cp__block">
-            <p className="cp__eyebrow">Paleta actual</p>
+            <p className="cp__eyebrow">{t('content.preview_section.palette')}</p>
             <div className="cp__swatches">
               {[
                 appearance.backgroundColor,
@@ -53,8 +55,11 @@ export function ContentPreview({ content, section }: Props) {
               ))}
             </div>
             <p className="cp__mini">
-              Fondo: {appearance.backgroundType} · Aurora: {appearance.auroraEnabled ? 'activa' : 'off'} ·
-              Partículas: {appearance.particlesEnabled ? `${appearance.particleCount}` : 'off'}
+              {t('content.preview_section.appearance_line', {
+                background: appearance.backgroundType,
+                aurora: appearance.auroraEnabled ? t('content.preview_section.on') : t('content.preview_section.off'),
+                particles: appearance.particlesEnabled ? `${appearance.particleCount}` : t('content.preview_section.off'),
+              })}
             </p>
           </div>
         );
@@ -73,7 +78,7 @@ export function ContentPreview({ content, section }: Props) {
               ))}
             </div>
             <div className="cp__block">
-              <p className="cp__eyebrow">Frases animadas</p>
+              <p className="cp__eyebrow">{t('content.preview_section.words')}</p>
               <p className="cp__mini">{content.words.join(' · ')}</p>
             </div>
             <div className="cp__chips">

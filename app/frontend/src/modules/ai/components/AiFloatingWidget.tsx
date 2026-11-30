@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { api } from '../../../shared/api/client';
 import { IconAi, IconClose } from '../../../shared/ui/Icons';
-import { useLanguage } from '../../../shared/context/LanguageContext';
 import { useAuth } from '../../../shared/context/AuthContext';
 
 interface Message {
@@ -16,34 +16,7 @@ interface AgentStatus {
 
 type ChatMode = 'general' | 'compras';
 
-const GENERAL_QUESTIONS_ES = [
-  '¿Cómo funciona la llave de entrega?',
-  '¿Qué proveedores me convienen según mi cocina?',
-  '¿Cómo calcular el food cost de una receta?',
-  '¿Cómo gestionar domiciliarios?',
-];
-
-const GENERAL_QUESTIONS_EN = [
-  'How does the security delivery key work?',
-  'Which suppliers suit my restaurant type?',
-  'How to calculate recipe food cost?',
-  'How to manage employees and delivery staff?',
-];
-
-const COMPRAS_QUESTIONS_ES = [
-  '¿Qué debo pedir hoy según mi consumo?',
-  'Replícame mi último pedido',
-  '¿Qué proveedor me conviene por precio?',
-  'Compara precios de tomate y pollo',
-];
-
-const COMPRAS_QUESTIONS_EN = [
-  'What should I order today based on my usage?',
-  'Repeat my last order',
-  'Which supplier gives me the best price?',
-  'Compare prices for tomatoes and chicken',
-];
-
+// Intenciones de compra en el texto introducido por el usuario (datos de entrada).
 const PURCHASE_INTENT_ES = [
   'que debo pedir', 'qué debo pedir', 'comprar', 'comprando', 'orden de compra',
   'proveedor', 'proveedores', 'precio', 'precios', 'reponer', 'stock', 'consumo',
@@ -52,7 +25,7 @@ const PURCHASE_INTENT_ES = [
 ];
 
 export default function AiFloatingWidget() {
-  const { lang } = useLanguage();
+  const { t } = useTranslation('ui');
   const { user } = useAuth();
   // El agente de compras solo aplica a restaurantes (gerente). El proveedor
   // mantiene únicamente el asistente general.
@@ -65,19 +38,12 @@ export default function AiFloatingWidget() {
   const [loading, setLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const isEn = lang === 'en';
-
-  const generalGreeting = isEn
-    ? 'Hello! I am **Xupply AI**. I can answer any questions about the platform, from basic usage to food cost calculation, wholesale purchasing, or delivery logistics.'
-    : '¡Hola! Soy **Xupply IA**. Puedo responderte cualquier duda de la plataforma, desde preguntas básicas de uso hasta temas complejos como food cost, compras mayoristas o logística de entrega.';
-
-  const comprasGreeting = isEn
-    ? 'Hi! I am **XupAI**, your purchasing copilot. I can review your real consumption, compare supplier prices and generate your Purchase Order draft. Ask me: "What should I order today?"'
-    : '¡Hola! Soy **XupAI**, tu copiloto de compras. Puedo revisar tu consumo real, comparar precios de proveedores y generar el borrador de tu Orden de Compra. Pregúntame: "¿Qué debo pedir hoy?"';
+  const generalGreeting = t('ai.greeting.general');
+  const comprasGreeting = t('ai.greeting.purchase');
 
   const quickQuestions = mode === 'compras'
-    ? (isEn ? COMPRAS_QUESTIONS_EN : COMPRAS_QUESTIONS_ES)
-    : (isEn ? GENERAL_QUESTIONS_EN : GENERAL_QUESTIONS_ES);
+    ? [t('ai.purchaseQuestions.q1'), t('ai.purchaseQuestions.q2'), t('ai.purchaseQuestions.q3'), t('ai.purchaseQuestions.q4')]
+    : [t('ai.generalQuestions.q1'), t('ai.generalQuestions.q2'), t('ai.generalQuestions.q3'), t('ai.generalQuestions.q4')];
 
   useEffect(() => {
     if (isOpen) {
@@ -105,8 +71,8 @@ export default function AiFloatingWidget() {
   };
 
   const isPurchaseIntent = (text: string) => {
-    const t = text.toLowerCase();
-    return PURCHASE_INTENT_ES.some((k) => t.includes(k));
+    const t2 = text.toLowerCase();
+    return PURCHASE_INTENT_ES.some((k) => t2.includes(k));
   };
 
   const sendMessage = async (textToSend?: string) => {
@@ -126,7 +92,7 @@ export default function AiFloatingWidget() {
           method: 'POST',
           body: JSON.stringify({ message: queryText, history }),
         });
-        const badge = res.draft_created ? (isEn ? ' (Purchase Order draft created' : ' (Borrador de OC generado') + ' ✅' : '';
+        const badge = res.draft_created ? t('ai.draftCreated') + ' ✅' : '';
         setMessages((prev) => [...prev, { role: 'assistant', content: res.reply + badge }]);
       } else if (isPurchaseIntent(queryText)) {
         const res = await api<{ reply: string; model: string }>('/ai/chat', {
@@ -136,9 +102,7 @@ export default function AiFloatingWidget() {
             plan: localStorage.getItem('xupply_active_plan') || 'medio',
           }),
         });
-        const notice = isEn
-          ? '_[Compra Inteligente not configured. Set XUPAI_API_KEY to enable it.]_ '
-          : '_[Compra Inteligente no configurada. Define XUPAI_API_KEY para habilitarla.]_ ';
+        const notice = t('ai.notConfiguredNotice');
         setMessages((prev) => [...prev, { role: 'assistant', content: notice + res.reply }]);
       } else {
         const res = await api<{ reply: string; model: string }>('/ai/chat', {
@@ -155,7 +119,7 @@ export default function AiFloatingWidget() {
         ...prev,
         {
           role: 'assistant',
-          content: (isEn ? 'Error querying assistant: ' : 'Disculpa, ocurrió un error consultando el asistente: ') + (err as Error).message,
+          content: t('ai.error') + (err as Error).message,
         },
       ]);
     } finally {
@@ -171,13 +135,13 @@ export default function AiFloatingWidget() {
           type="button"
           onClick={handleOpen}
           className="fixed bottom-20 lg:bottom-6 right-5 z-40 flex items-center gap-2 rounded-full bg-gradient-to-r from-purple-600 via-indigo-600 to-sky-600 px-4 py-3 text-white shadow-2xl hover:scale-105 active:scale-95 transition-transform duration-200 cursor-pointer border border-white/20"
-          title="Xupply IA"
-          aria-label="Xupply IA"
+          title={t('ai.name')}
+          aria-label={t('ai.name')}
         >
           <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20 text-sm">
             <IconAi className="w-3.5 h-3.5 text-amber-300" />
           </span>
-          <span className="text-xs font-bold tracking-wide">Xupply IA</span>
+          <span className="text-xs font-bold tracking-wide">{t('ai.name')}</span>
           <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
         </button>
       )}
@@ -193,12 +157,12 @@ export default function AiFloatingWidget() {
               </div>
               <div>
                 <h3 className="text-xs sm:text-sm font-bold leading-tight">
-                  {mode === 'compras' ? (isEn ? 'XupAI · Smart Purchase' : 'XupAI · Compra Inteligente') : 'Xupply IA'}
+                  {mode === 'compras' ? t('ai.header.purchase') : t('ai.name')}
                 </h3>
                 <p className="text-[10px] text-white/80">
                   {mode === 'compras'
-                    ? (agentStatus?.enabled ? `Modelo: ${agentStatus.model}` : (isEn ? 'Not configured' : 'No configurado'))
-                    : (isEn ? 'Basic to complex questions · Active' : 'Preguntas básicas a complejas · Activo')}
+                    ? (agentStatus?.enabled ? t('ai.status.model', { model: agentStatus.model }) : t('ai.status.notConfigured'))
+                    : t('ai.status.general')}
                 </p>
               </div>
             </div>
@@ -206,8 +170,8 @@ export default function AiFloatingWidget() {
               type="button"
               onClick={handleClose}
               className="h-7 w-7 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition cursor-pointer"
-              title={isEn ? 'Close' : 'Cerrar'}
-              aria-label={isEn ? 'Close' : 'Cerrar'}
+              title={t('ai.close')}
+              aria-label={t('ai.close')}
             >
               <IconClose className="w-4 h-4" />
             </button>
@@ -227,17 +191,13 @@ export default function AiFloatingWidget() {
                       : 'text-slate-500 hover:text-slate-700 dark:text-slate-400'
                   }`}
                 >
-                  {m === 'compras'
-                    ? (isEn ? '🛒 Smart Purchase' : '🛒 Compra Inteligente')
-                    : (isEn ? '💬 General' : '💬 General')}
+                  {m === 'compras' ? t('ai.mode.purchase') : t('ai.mode.general')}
                 </button>
               ))}
             </div>
             {mode === 'compras' && !agentStatus?.enabled && (
               <p className="mt-1 text-center text-[9px] text-amber-600 dark:text-amber-400">
-                {isEn
-                  ? 'Agent disabled: configure XUPAI_API_KEY on the server.'
-                  : 'Agente desactivado: configura XUPAI_API_KEY en el servidor.'}
+                {t('ai.agentDisabled')}
               </p>
             )}
           </div>
@@ -276,7 +236,7 @@ export default function AiFloatingWidget() {
                   <p className="whitespace-pre-line">{m.content}</p>
                 </div>
                 <span className="text-[9px] text-slate-400 mt-0.5 px-1">
-                  {m.role === 'user' ? (isEn ? 'You' : 'Tú') : mode === 'compras' ? 'XupAI' : 'Xupply IA'}
+                  {m.role === 'user' ? t('ai.sender.you') : mode === 'compras' ? t('ai.sender.xupai') : t('ai.sender.xupplyAi')}
                 </span>
               </div>
             ))}
@@ -285,7 +245,7 @@ export default function AiFloatingWidget() {
                 <span className="h-1.5 w-1.5 rounded-full bg-indigo-500 animate-bounce" />
                 <span className="h-1.5 w-1.5 rounded-full bg-indigo-500 animate-bounce [animation-delay:0.2s]" />
                 <span className="h-1.5 w-1.5 rounded-full bg-indigo-500 animate-bounce [animation-delay:0.4s]" />
-                <span className="ml-1">{mode === 'compras' ? (isEn ? 'Consulting XupAI...' : 'Consultando XupAI...') : 'Analizando respuesta...'}</span>
+                <span className="ml-1">{mode === 'compras' ? t('ai.loading.purchase') : t('ai.loading.general')}</span>
               </div>
             )}
             <div ref={messagesEndRef} />
@@ -304,11 +264,7 @@ export default function AiFloatingWidget() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder={
-                  mode === 'compras'
-                    ? (isEn ? 'e.g. What should I order today?' : 'Ej: ¿Qué debo pedir hoy?')
-                    : (isEn ? 'Ask anything (basic to complex)...' : 'Pregunta lo que sea (básico o complejo)...')
-                }
+                placeholder={mode === 'compras' ? t('ai.placeholder.purchase') : t('ai.placeholder.general')}
                 disabled={loading}
                 className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white"
               />
@@ -317,7 +273,7 @@ export default function AiFloatingWidget() {
                 disabled={loading || !input.trim()}
                 className="rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-bold px-3 py-2 text-xs transition cursor-pointer shadow-sm"
               >
-                Enviar
+                {t('ai.send')}
               </button>
             </form>
           </div>

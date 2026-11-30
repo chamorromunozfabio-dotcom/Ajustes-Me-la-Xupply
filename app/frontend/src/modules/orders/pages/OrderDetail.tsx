@@ -1,4 +1,5 @@
 import { errorMessage, toast } from '../../../shared/utils/feedback';
+import { roleDisplayName } from '../../../shared/lib/dbLabels';
 import { useEffect, useState } from 'react';
 import { useParams, Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -31,7 +32,7 @@ export default function OrderDetail() {
   const { id } = useParams();
   const { user } = useAuth();
   const { push } = useNotifications();
-  const { t } = useTranslation('orders');
+  const { t, i18n } = useTranslation('orders');
   const [order, setOrder] = useState<Order | null>(null);
   const [history, setHistory] = useState<{ action: string; new_values: string; created_at: string }[]>([]);
   const [deliveryModal, setDeliveryModal] = useState(false);
@@ -188,8 +189,8 @@ export default function OrderDetail() {
                       <tr key={i.id}>
                         <td data-label={t('detail.product')}>{i.name}</td>
                         <td data-label={t('detail.quantity')} className="ord-detail__num">{i.quantity} {i.unit}</td>
-                        <td data-label={t('detail.price')} className="ord-detail__num">{formatMoney(i.unit_price)}</td>
-                        <td data-label={t('detail.subtotal')} className="ord-detail__num">{formatMoney(i.subtotal)}</td>
+                        <td data-label={t('detail.price')} className="ord-detail__num">{formatMoney(i.unit_price, i18n.language)}</td>
+                        <td data-label={t('detail.subtotal')} className="ord-detail__num">{formatMoney(i.subtotal, i18n.language)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -197,7 +198,7 @@ export default function OrderDetail() {
               </div>
               <div className="ord-detail__total">
                 <span>{t('detail.total')}</span>
-                <strong>{formatMoney(order.total)}</strong>
+                <strong>{formatMoney(order.total, i18n.language)}</strong>
               </div>
             </div>
 
@@ -216,7 +217,7 @@ export default function OrderDetail() {
                   disabled={paying}
                   className="x-btn x-btn--primary"
                 >
-                  {paying ? t('detail.paying') : t('detail.pay', { amount: formatMoney(order.total) })}
+                  {paying ? t('detail.paying') : t('detail.pay', { amount: formatMoney(order.total, i18n.language) })}
                 </button>
               </div>
             )}
@@ -452,7 +453,7 @@ export default function OrderDetail() {
                 <option value="">{t('detail.choose_user')}</option>
                 {drivers.map((d) => (
                   <option key={d.id} value={d.id}>
-                    {d.name} ({d.username}) · {d.role_label || d.role_name || 'Usuario'} {d.phone ? `· Tel: ${d.phone}` : ''}
+                    {d.name} ({d.username}) · {roleDisplayName(d.role_label || d.role_name) || t('detail.user_fallback')} {d.phone ? `· Tel: ${d.phone}` : ''}
                   </option>
                 ))}
               </select>

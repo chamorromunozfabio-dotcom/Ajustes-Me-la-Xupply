@@ -127,7 +127,7 @@ export default function Catalog() {
   // Modal de personalización de pedido
   const [customizingProduct, setCustomizingProduct] = useState<Product | null>(null);
   const [customCorte, setCustomCorte] = useState<string>('');
-  const [customEmpaque, setCustomEmpaque] = useState<string>('Sellado al vacío');
+  const [customEmpaque, setCustomEmpaque] = useState<string>('');
   const [customNotes, setCustomNotes] = useState<string>('');
   const [customQty, setCustomQty] = useState<number>(1);
 
@@ -189,7 +189,7 @@ export default function Catalog() {
     const initialQty = quantities[p.id] || Math.max(p.min_order_qty || 1, 1);
     setCustomQty(initialQty);
     setCustomCorte(cfg.typeOptions[0] || '');
-    setCustomEmpaque(cfg.packOptions[0] || 'Empaque estándar');
+    setCustomEmpaque(cfg.packOptions[0] || t('packaging_standard'));
     setCustomNotes('');
   };
 
@@ -197,13 +197,13 @@ export default function Catalog() {
     if (!customizingProduct) return;
     const parts = [
       customCorte ? customCorte : '',
-      customEmpaque ? `Empaque: ${customEmpaque}` : '',
+      customEmpaque ? `${t('packaging_label')}: ${customEmpaque}` : '',
       customNotes ? customNotes.trim() : ''
     ].filter(Boolean);
     const fullCustomization = parts.join(' • ');
     add(customizingProduct, customQty, fullCustomization || undefined);
     push({
-      message: `¡${customizingProduct.name} personalizado agregado al carrito!`,
+      message: t('customized_added', { name: customizingProduct.name }),
       at: new Date().toISOString()
     });
     setCustomizingProduct(null);
@@ -230,7 +230,7 @@ export default function Catalog() {
           body: JSON.stringify(payload),
         }
       );
-      push({ message: editing ? t('product_updated', { defaultValue: 'Producto actualizado' }) : t('product_created', { defaultValue: 'Producto creado' }), at: new Date().toISOString() });
+      push({ message: editing ? t('product_updated') : t('product_created'), at: new Date().toISOString() });
       setModal(false);
       load();
     } catch (err) {
@@ -241,7 +241,7 @@ export default function Catalog() {
   const removeProduct = async (id: number) => {
     try {
       await api(`/products/${id}`, { method: 'DELETE' });
-      push({ message: t('product_deleted', { defaultValue: 'Producto desactivado' }), at: new Date().toISOString() });
+      push({ message: t('product_deleted'), at: new Date().toISOString() });
       load();
     } catch (err) {
       toast((err as Error).message, 'error');
@@ -262,7 +262,7 @@ export default function Catalog() {
           <h1 className="cat__title">{t('title')}</h1>
           <p className="cat__subtitle">
             {isSupplier
-              ? t('subtitle_supplier', { defaultValue: 'Gestiona tu oferta y mantén los insumos al día para tus clientes.' })
+              ? t('subtitle_supplier')
               : t('subtitle')}
           </p>
         </div>
@@ -275,7 +275,7 @@ export default function Catalog() {
           )}
           <span className="x-badge x-badge--primary">
             <Package aria-hidden="true" className="w-3 h-3" />
-            {displayedProducts.length} {t('products_count', { defaultValue: 'producto(s)' })}
+            {displayedProducts.length} {t('products_count')}
           </span>
         </div>
       </header>
@@ -296,7 +296,7 @@ export default function Catalog() {
           <SlidersHorizontal aria-hidden="true" />
           <label className="sr-only" htmlFor="catalog-supplier">{t('supplier')}</label>
           <select id="catalog-supplier" value={supplierFilter} onChange={(e) => setSupplierFilter(e.target.value ? Number(e.target.value) : '')} className="x-select">
-            <option value="">{t('all_suppliers', { defaultValue: 'Todos los proveedores' })}</option>
+            <option value="">{t('all_suppliers')}</option>
             {suppliers.map((s) => (
               <option key={s.id} value={s.id}>{s.name}</option>
             ))}
@@ -338,8 +338,8 @@ export default function Catalog() {
                 }}
               />
               <span className="cat-card__media-shade" aria-hidden="true" />
-              <span className="cat-card__cat">{p.category || t('general', { ns: 'common', defaultValue: 'General' })}</span>
-              <span className="cat-card__stock">{t('available', { ns: 'common', defaultValue: 'Disp' })}: {p.stock_available} {p.unit}</span>
+              <span className="cat-card__cat">{p.category || t('general')}</span>
+              <span className="cat-card__stock">{t('available')}: {p.stock_available} {p.unit}</span>
             </div>
 
             {/* Product Card Content */}
@@ -350,7 +350,7 @@ export default function Catalog() {
 
               <div className="cat-card__pricing">
                 <div>
-                  <span className="cat-card__price-label">{t('wholesale_price', { defaultValue: 'Precio mayorista' })}</span>
+                  <span className="cat-card__price-label">{t('wholesale_price')}</span>
                   <span className="cat-card__price">
                     ${p.price_per_unit.toLocaleString(locale)}{' '}
                     <small>/ {p.unit}</small>
@@ -374,11 +374,11 @@ export default function Catalog() {
                 <div className="cat-card__buy">
                   {/* Selector rápido de cantidad */}
                   <div className="cat-card__stepper">
-                    <span>{t('quantity', { ns: 'common', defaultValue: 'Cantidad' })} ({p.unit})</span>
+                    <span>{t('quantity')} ({p.unit})</span>
                     <div className="cat-card__stepper-controls">
                       <button
                         type="button"
-                        aria-label={t('decrease_qty', { ns: 'common', defaultValue: 'Disminuir cantidad' })}
+                        aria-label={t('decrease_qty', { ns: 'common' })}
                         onClick={() =>
                           setQuantities((prev) => ({
                             ...prev,
@@ -391,7 +391,7 @@ export default function Catalog() {
                       </button>
                       <input
                         type="number"
-                        aria-label={`${t('quantity', { ns: 'common', defaultValue: 'Cantidad' })} ${p.name}`}
+                        aria-label={`${t('quantity')} ${p.name}`}
                         min={p.min_order_qty || 1}
                         value={quantities[p.id] ?? (p.min_order_qty || 1)}
                         onChange={(e) =>
@@ -401,7 +401,7 @@ export default function Catalog() {
                       />
                       <button
                         type="button"
-                        aria-label={t('increase_qty', { ns: 'common', defaultValue: 'Aumentar cantidad' })}
+                        aria-label={t('increase_qty', { ns: 'common' })}
                         onClick={() =>
                           setQuantities((prev) => ({
                             ...prev,
@@ -436,7 +436,7 @@ export default function Catalog() {
                   </div>
                 </div>
               ) : (
-                <p className="cat-card__locked">{t('only_managers_buy', { ns: 'common', defaultValue: 'Solo los gerentes pueden comprar' })}</p>
+                <p className="cat-card__locked">{t('only_managers_buy')}</p>
               )}
             </div>
           </div>
@@ -475,12 +475,12 @@ export default function Catalog() {
             {/* Cantidad a pedir */}
             <div>
               <label className="x-label" htmlFor="custom-qty">
-                {t('qty_to_order', { ns: 'common', defaultValue: 'Cantidad a ordenar' })} ({customizingProduct.unit})
+                {t('qty_to_order', { ns: 'common' })} ({customizingProduct.unit})
               </label>
               <div className="cat__modal-qty">
                 <button
                   type="button"
-                  aria-label={t('decrease_qty', { ns: 'common', defaultValue: 'Disminuir cantidad' })}
+                  aria-label={t('decrease_qty', { ns: 'common' })}
                   onClick={() => setCustomQty((q) => Math.max(customizingProduct.min_order_qty || 1, q - 1))}
                   className="cat__step-btn"
                 >
@@ -496,14 +496,14 @@ export default function Catalog() {
                 />
                 <button
                   type="button"
-                  aria-label={t('increase_qty', { ns: 'common', defaultValue: 'Aumentar cantidad' })}
+                  aria-label={t('increase_qty', { ns: 'common' })}
                   onClick={() => setCustomQty((q) => q + 1)}
                   className="cat__step-btn"
                 >
                   <Plus aria-hidden="true" />
                 </button>
                 <span className="cat__subtotal">
-                  {t('subtotal', { ns: 'common', defaultValue: 'Subtotal' })}: <b>${(customQty * customizingProduct.price_per_unit).toLocaleString(locale)} COP</b>
+                  {t('subtotal', { ns: 'common' })}: <b>${(customQty * customizingProduct.price_per_unit).toLocaleString(locale)} COP</b>
                 </span>
               </div>
             </div>
@@ -606,7 +606,7 @@ export default function Catalog() {
             <div>
               <label className={label}>{t('category')}</label>
               <select value={form.category_id} onChange={set('category_id')} className={input}>
-                <option value="">{t('no_category', { defaultValue: 'Sin categoría' })}</option>
+                <option value="">{t('no_category')}</option>
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>{c.name}</option>
                 ))}
@@ -623,7 +623,7 @@ export default function Catalog() {
               />
             </div>
             <div>
-              <label className={label}>{t('description', { ns: 'common', defaultValue: 'Descripción' })}</label>
+              <label className={label}>{t('description', { ns: 'common' })}</label>
               <textarea value={form.description} onChange={set('description')} className={input} rows={2} />
             </div>
             <div className="cat__form-grid">

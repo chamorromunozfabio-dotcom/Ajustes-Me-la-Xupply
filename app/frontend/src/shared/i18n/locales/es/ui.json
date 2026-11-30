@@ -1,0 +1,674 @@
+{
+  "terms": {
+    "title": "Términos y Condiciones de Xupply B2B",
+    "intro": {
+      "title": "Ecosistema Logístico y Plataforma Gastronómica B2B",
+      "body": "Vigente a partir de Septiembre 2026. Al utilizar Xupply como restaurante, proveedor o domiciliario, aceptas los siguientes términos de operación y comercio electrónico."
+    },
+    "sections": {
+      "purpose": {
+        "title": "1. Objeto y Alcance de la Plataforma",
+        "body": "Xupply es una plataforma tecnológica que facilita la digitalización, compraventa mayorista de insumos alimentarios, monitoreo logístico y costeo gastronómico entre restaurantes y proveedores autorizados."
+      },
+      "delivery": {
+        "title": "2. Protocolo de Entrega y Llave de Seguridad",
+        "before": "Para garantizar la autenticidad e integridad en la entrega de materias primas, cada despacho cuenta con una",
+        "key": "Llave de Seguridad (código único de 4 dígitos)",
+        "after": "portada por el domiciliario. La entrega se considera oficialmente recibida y aceptada a conformidad cuando el gerente del restaurante ingresa dicha llave en el sistema Xupply."
+      },
+      "hierarchy": {
+        "title": "3. Jerarquía y Manejo de Equipos",
+        "body": "Los gerentes de restaurantes son responsables exclusivos de la operación de su establecimiento. Los proveedores asumen la coordinación y veracidad de datos de sus conductores y flota de reparto vehicular."
+      },
+      "plans": {
+        "title": "4. Planes de Suscripción y Facturación",
+        "body": "Los planes de suscripción (Básico, Medio y Premium) otorgan acceso escalonado a módulos de inteligencia artificial, contabilidad, reportes predictivos y soporte prioritario. Los cargos y facturación se generan de acuerdo a la tarifa vigente seleccionada."
+      },
+      "privacy": {
+        "title": "5. Privacidad y Seguridad de Datos",
+        "body": "Xupply resguarda la información confidencial de clientes, recetas, precios pactados y geolocalización en estricto cumplimiento de la normativa de protección de datos personales (Ley 1581 de Colombia)."
+      }
+    },
+    "accept": "Entendido y Aceptar"
+  },
+  "cookies": {
+    "banner": {
+      "title": "Usamos cookies 🍪",
+      "description": "Utilizamos cookies propias y de terceros para mejorar nuestros servicios, personalizar tu experiencia, analizar el tráfico y mostrar publicidad relevante. Puedes aceptar todas las cookies, rechazarlas o configurar tus preferencias.",
+      "configure": "Configurar",
+      "rejectNonEssential": "Rechazar no esenciales"
+    },
+    "acceptAll": "Aceptar todas",
+    "modal": {
+      "title": "Configuración de Cookies",
+      "description": "Personaliza tus preferencias de cookies. Las cookies estrictamente necesarias no pueden desactivarse ya que son esenciales para el funcionamiento básico del sitio."
+    },
+    "categories": {
+      "necessary": {
+        "title": "Estrictamente Necesarias",
+        "description": "Permiten el funcionamiento básico de la plataforma (ej. inicio de sesión, carrito)."
+      },
+      "functional": {
+        "title": "Funcionales",
+        "description": "Permiten recordar tus preferencias y personalizar tu experiencia."
+      },
+      "analytics": {
+        "title": "Analíticas",
+        "description": "Nos ayudan a entender cómo interactúas con la plataforma para mejorarla."
+      },
+      "marketing": {
+        "title": "Marketing",
+        "description": "Se utilizan para mostrarte anuncios relevantes y medir su eficacia."
+      }
+    },
+    "savePreferences": "Guardar preferencias"
+  },
+  "passwordReset": {
+    "title": "Cambiar contraseña: {{name}}",
+    "description": "Se cerrarán las sesiones activas {{description}}. Mínimo 8 caracteres.",
+    "defaultDescription": "del usuario",
+    "placeholder": "Nueva contraseña",
+    "cancel": "Cancelar",
+    "saving": "Guardando…",
+    "submit": "Actualizar contraseña"
+  },
+  "accessDenied": {
+    "title": "No tienes acceso a esta sección",
+    "description": "Tu rol{{role}} no incluye este módulo. Si necesitas permiso, solicítalo a un administrador.",
+    "home": {
+      "content": "Ir a la edición de contenido",
+      "admin": "Ir al panel de administración",
+      "driver": "Ir a mi ruta",
+      "panel": "Ir a mi panel"
+    },
+    "back": "Volver atrás"
+  },
+  "errorBoundary": {
+    "renderError": "Error de renderizado",
+    "title": "Algo salió mal en esta pantalla",
+    "description": "Tu información está a salvo. Recarga para continuar; si el problema sigue, comparte el detalle con soporte.",
+    "reload": "Recargar la página",
+    "home": "Ir al inicio"
+  },
+  "modal": {
+    "close": "Cerrar modal"
+  },
+  "vehicle": {
+    "camion": "Camión",
+    "furgon": "Furgón",
+    "camioneta": "Camioneta",
+    "moto": "Moto"
+  },
+  "appDownload": {
+    "ariaLabel": "Aviso de descarga de Xupply App",
+    "ask": "¿Aún no tienes Xupply App?",
+    "compactSubtitle": "Descarga el APK oficial para Android (v2.0)",
+    "downloadApk": "Descargar APK",
+    "badge": "Android APK · Gratis",
+    "description": "Lleva el control de pedidos, confirmación de entregas con llave de seguridad y telemetría GPS directamente en tu celular Android.",
+    "downloadTitle": "Descargar archivo Xupply.apk",
+    "copyTitle": "Copiar enlace para abrir o enviar por WhatsApp",
+    "copied": "¡Copiado!",
+    "copyLink": "Copiar Enlace",
+    "dismissTitle": "Ocultar aviso",
+    "dismissAriaLabel": "Cerrar aviso",
+    "back": "Volver al inicio",
+    "preparing": "Preparando descarga...",
+    "downloading": "Descargando aplicación",
+    "pageDescription": "La descarga del instalador oficial Xupply.apk comenzará en un momento.",
+    "retryQuestion": "¿No se ha descargado todavía?",
+    "retryButton": "Presiona y hazlo de nuevo"
+  },
+  "ai": {
+    "name": "Xupply IA",
+    "greeting": {
+      "general": "¡Hola! Soy **Xupply IA**. Puedo responderte cualquier duda de la plataforma, desde preguntas básicas de uso hasta temas complejos como food cost, compras mayoristas o logística de entrega.",
+      "purchase": "¡Hola! Soy **XupAI**, tu copiloto de compras. Puedo revisar tu consumo real, comparar precios de proveedores y generar el borrador de tu Orden de Compra. Pregúntame: \"¿Qué debo pedir hoy?\""
+    },
+    "generalQuestions": {
+      "q1": "¿Cómo funciona la llave de entrega?",
+      "q2": "¿Qué proveedores me convienen según mi cocina?",
+      "q3": "¿Cómo calcular el food cost de una receta?",
+      "q4": "¿Cómo gestionar domiciliarios?"
+    },
+    "purchaseQuestions": {
+      "q1": "¿Qué debo pedir hoy según mi consumo?",
+      "q2": "Replícame mi último pedido",
+      "q3": "¿Qué proveedor me conviene por precio?",
+      "q4": "Compara precios de tomate y pollo"
+    },
+    "header": {
+      "purchase": "XupAI · Compra Inteligente"
+    },
+    "status": {
+      "model": "Modelo: {{model}}",
+      "notConfigured": "No configurado",
+      "general": "Preguntas básicas a complejas · Activo"
+    },
+    "close": "Cerrar",
+    "mode": {
+      "purchase": "🛒 Compra Inteligente",
+      "general": "💬 General"
+    },
+    "agentDisabled": "Agente desactivado: configura XUPAI_API_KEY en el servidor.",
+    "draftCreated": " (Borrador de OC generado",
+    "notConfiguredNotice": "_[Compra Inteligente no configurada. Define XUPAI_API_KEY para habilitarla.]_ ",
+    "error": "Disculpa, ocurrió un error consultando el asistente: ",
+    "sender": {
+      "you": "Tú",
+      "xupai": "XupAI",
+      "xupplyAi": "Xupply IA"
+    },
+    "loading": {
+      "purchase": "Consultando XupAI...",
+      "general": "Analizando respuesta..."
+    },
+    "placeholder": {
+      "purchase": "Ej: ¿Qué debo pedir hoy?",
+      "general": "Pregunta lo que sea (básico o complejo)..."
+    },
+    "send": "Enviar"
+  },
+  "shell": {
+    "notice": {
+      "linkLabel": "Ver más"
+    }
+  },
+  "nav": {
+    "features": "Características",
+    "simulator": "Simulador",
+    "roles": "Roles",
+    "howItWorks": "Cómo Funciona",
+    "benefits": "Beneficios",
+    "login": "Iniciar Sesión",
+    "register": "Registrarse"
+  },
+  "hero": {
+    "title": "Pide, rastrea y factura",
+    "subtitle": "La plataforma B2B que sincroniza restaurantes y proveedores de alimentos: pedidos en segundos, control de inventario FEFO sin mermas, facturación electrónica DIAN y rastreo satelital GPS.",
+    "primaryCta": "Abrir Aplicación",
+    "secondaryCta": "Probar Simulador",
+    "subtext": "Más de 50 restaurantes y distribuidores operando en Bucaramanga y Santander",
+    "mapTitle": "Telemetría GPS en Vivo",
+    "velLabel": "Vel:",
+    "etaLabel": "ETA:",
+    "mapAriaLabel": "Mapa interactivo con ruta de entrega en Bucaramanga",
+    "mapLabels": {
+      "warehouse": "Bodega Central (Girón)",
+      "restaurant": "Restaurante (Cabecera)",
+      "viaduct": "Viaducto García Cadena"
+    },
+    "simulateCta": "Simular Entrega",
+    "completeCta": "¡Entrega Completada!"
+  },
+  "marquee": {
+    "c1": "GPS satelital en tiempo real",
+    "c2": "Inventario inteligente FEFO",
+    "c3": "Facturación electrónica DIAN",
+    "c4": "Validación CUFE y QR",
+    "c5": "Bucaramanga y Santander",
+    "c6": "Copiloto XupAI para compras",
+    "c7": "Seguridad RBAC y auditoría",
+    "c8": "Punto de venta POS integrado",
+    "c9": "Conexión directa Restaurante - Proveedor"
+  },
+  "stats": {
+    "s1": "Roles con permisos configurables",
+    "s2": "Entregas a tiempo con ruta optimizada",
+    "s3": "Cumplimiento normativo DIAN y CUFE",
+    "s4": "Mermas por vencimiento con FEFO"
+  },
+  "features": {
+    "title": "Todo lo que tu cadena de suministros necesita",
+    "subtitle": "Diseñado especialmente para el sector gastronómico y distribuidor en Colombia. Del pedido al plato, sin hojas de cálculo.",
+    "i1": {
+      "title": "Seguimiento GPS satelital",
+      "description": "Rastreo en vivo sobre el área metropolitana de Bucaramanga con consola móvil para repartidores y telemetría de ruta."
+    },
+    "i2": {
+      "title": "Facturación electrónica DIAN",
+      "description": "Emisión automática de factura electrónica con CUFE, código QR, IVA y cálculo de Impoconsumo según normativa colombiana."
+    },
+    "i3": {
+      "title": "Control de inventario FEFO",
+      "description": "First Expire, First Out: prioriza automáticamente los lotes de alimentos próximos a vencer, minimizando pérdidas y mermas a cero."
+    },
+    "i4": {
+      "title": "Copiloto XupAI",
+      "description": "Asistente inteligente para análisis de food cost, pronóstico de demanda, sugerencia de compras por histórico y optimización de menú."
+    },
+    "i5": {
+      "title": "Control de acceso por roles",
+      "description": "Permisos granulares para Administradores, Gerentes de restaurante, Proveedores mayoristas, Repartidores y Cajeros."
+    },
+    "i6": {
+      "title": "Pensado para Colombia",
+      "description": "Soporte nativo para NIT, RUT, municipios de Santander, catálogos en pesos colombianos (COP) y despacho puerta a puerta."
+    }
+  },
+  "simulator": {
+    "title": "Simula un Pedido con Descuento FEFO y Facturación DIAN",
+    "subtitle": "Calcula en tiempo real el ahorro por rotación FEFO y comprueba la emisión de la factura electrónica.",
+    "typeLabel": "1. Tipo de establecimiento:",
+    "ingredientsLabel": "2. Configurar insumos requeridos:",
+    "types": {
+      "burger": "Hamburguesería",
+      "pizza": "Pizzería",
+      "cafe": "Café y Panadería",
+      "grill": "Parrilla y Carnes"
+    },
+    "suppliers": {
+      "carnicosOriente": "Cárnicos del Oriente",
+      "lacteosSantander": "Lácteos Santander",
+      "panaderiaGranVia": "Panadería La Gran Vía",
+      "distribucionesBucaramanga": "Distribuciones Bucaramanga",
+      "avicolaPorcinosOriente": "Avícola & Porcinos del Oriente",
+      "molinosOriente": "Molinos del Oriente",
+      "salsasAndinas": "Salsas & Conservas Andinas",
+      "especiasBGA": "Especias & Aromas BGA",
+      "embutidosOriente": "Embutidos del Oriente",
+      "cafeMesaSantos": "Café Mesa de los Santos",
+      "lacteosOriente": "Lácteos del Oriente",
+      "distribucionesOriente": "Distribuciones del Oriente",
+      "porcinosOriente": "Porcinos del Oriente",
+      "especiasSalesBGA": "Especias & Sales BGA"
+    },
+    "units": {
+      "kg": "Kg",
+      "block1kg": "Bloque 1Kg",
+      "bag30": "Bolsa x30",
+      "canister20l": "Bidón 20L",
+      "pack1kg": "Paquete 1Kg",
+      "bag25kg": "Bulto 25Kg",
+      "bar25kg": "Barra 2.5Kg",
+      "canister5kg": "Bidón 5Kg",
+      "bag1kg": "Bolsa 1Kg",
+      "bag25kgCoffee": "Bolsa 2.5Kg",
+      "box12l": "Caja x12 Litros",
+      "block5kg": "Bloque 5Kg",
+      "bag5kg": "Bolsa 5Kg",
+      "bag15kg": "Bulto 15Kg"
+    },
+    "products": {
+      "burger": {
+        "p1": {
+          "name": "Carne de Res Angus (Corte Parrilla)"
+        },
+        "p2": {
+          "name": "Queso Cheddar Americano Tajado"
+        },
+        "p3": {
+          "name": "Pan Brioche Artesanal"
+        },
+        "p4": {
+          "name": "Aceite Vegetal de Cocina"
+        },
+        "p5": {
+          "name": "Tocineta Ahumada Tajada"
+        }
+      },
+      "pizza": {
+        "p1": {
+          "name": "Harina de Trigo Especial Pizza 00"
+        },
+        "p2": {
+          "name": "Queso Mozzarella en Bloque"
+        },
+        "p3": {
+          "name": "Pasta de Tomate / Salsa Pizzera"
+        },
+        "p4": {
+          "name": "Orégano Entero Seco Aromático"
+        },
+        "p5": {
+          "name": "Pepperoni Madurado Tajado"
+        }
+      },
+      "cafe": {
+        "p1": {
+          "name": "Café Especial Grano Tostado"
+        },
+        "p2": {
+          "name": "Leche Entera Barista Especial"
+        },
+        "p3": {
+          "name": "Harina de Trigo Pastelera Fina"
+        },
+        "p4": {
+          "name": "Mantequilla Sin Sal Pura"
+        },
+        "p5": {
+          "name": "Azúcar Refinada de Alta Pureza"
+        }
+      },
+      "grill": {
+        "p1": {
+          "name": "Punta de Anca / Picanha Premium"
+        },
+        "p2": {
+          "name": "Bife de Chorizo Angus"
+        },
+        "p3": {
+          "name": "Costilla de Cerdo Especial BBQ"
+        },
+        "p4": {
+          "name": "Carbón Vegetal de Quebracho"
+        },
+        "p5": {
+          "name": "Sal Marina Gruesa Parrillera"
+        }
+      }
+    },
+    "receipt": {
+      "title": "Factura Electrónica de Venta",
+      "stamp": "Vigente DIAN",
+      "issuer": "Emisor: Xupply Mayorista B2B (NIT 901.482.193-4)",
+      "buyer": "Adquirente: Restaurante Asociado Bucaramanga",
+      "date": "Fecha: Hoy • Régimen Común",
+      "subtotal": "Subtotal Bruto",
+      "savings": "Ahorro Inteligente FEFO",
+      "taxes": "Impoconsumo (8%) / IVA",
+      "total": "Total a Pagar",
+      "cufeLabel": "CUFE (Código Único de Factura Electrónica):",
+      "submit": "Emitir Pedido y Factura Demo",
+      "success": "¡Orden PO Transmitida con CUFE!",
+      "decreaseLabel": "Disminuir",
+      "increaseLabel": "Aumentar"
+    }
+  },
+  "roles": {
+    "title": "Una experiencia dedicada para cada rol",
+    "subtitle": "Consolas especializadas para cada usuario dentro de la cadena de suministro.",
+    "ctaPrefix": "Probar vista de",
+    "actionLabel": "Acción principal en consola:",
+    "data": {
+      "admin": {
+        "name": "Administrador",
+        "summary": "Gobierna todo el ecosistema con telemetría de sistema, auditoría de eventos y supervisión financiera.",
+        "highlights": {
+          "h1": "Auditoría completa de transacciones",
+          "h2": "Gestión de roles y permisos RBAC",
+          "h3": "Supervisión de comercios y usuarios"
+        },
+        "mockup": {
+          "title": "Panel de Control Maestro",
+          "metrics": {
+            "m1": {
+              "label": "Volumen Facturado",
+              "val": "$54.820.000 COP"
+            },
+            "m2": {
+              "label": "Comercios Activos",
+              "val": "48 Establecimientos"
+            },
+            "m3": {
+              "label": "Tasa SLA Entregas",
+              "val": "99.4%"
+            }
+          },
+          "actionText": "Inspeccionar auditoría"
+        }
+      },
+      "restaurante": {
+        "name": "Restaurante",
+        "summary": "Abastece tu cocina en 3 clics con precios mayoristas directos, control de stock y seguimiento del camión en el mapa.",
+        "highlights": {
+          "h1": "Catálogo multi-proveedor centralizado",
+          "h2": "Reordenamiento inteligente semanal",
+          "h3": "Alerta de bajo stock por porción"
+        },
+        "mockup": {
+          "title": "Gestor de Abastecimiento",
+          "metrics": {
+            "m1": {
+              "label": "Última Orden",
+              "val": "PO-742 (24 productos)"
+            },
+            "m2": {
+              "label": "Ahorro Lote FEFO",
+              "val": "$148.000 COP"
+            },
+            "m3": {
+              "label": "Tiempo de Entrega",
+              "val": "18 min restantes"
+            }
+          },
+          "actionText": "Generar pedido rápido"
+        }
+      },
+      "proveedor": {
+        "name": "Proveedor",
+        "summary": "Publica inventario, recibe pedidos confirmados, asigna conductores y despacha con trazabilidad de lotes.",
+        "highlights": {
+          "h1": "Priorización FEFO en bodega",
+          "h2": "Asignación inmediata de rutas",
+          "h3": "Factura DIAN automática al despachar"
+        },
+        "mockup": {
+          "title": "Centro de Despacho Mayorista",
+          "metrics": {
+            "m1": {
+              "label": "Pedidos por Despachar",
+              "val": "9 órdenes"
+            },
+            "m2": {
+              "label": "Lotes FEFO en Rotación",
+              "val": "42 SKU activos"
+            },
+            "m3": {
+              "label": "Flujo de Caja Hoy",
+              "val": "$18.450.000 COP"
+            }
+          },
+          "actionText": "Asignar flota de reparto"
+        }
+      },
+      "conductor": {
+        "name": "Conductor",
+        "summary": "Consola táctil con optimización de ruta GPS, tiempos estimados de llegada (ETA) y confirmación digital de entrega.",
+        "highlights": {
+          "h1": "Navegación paso a paso en Bucaramanga",
+          "h2": "Prueba de entrega con firma o foto",
+          "h3": "Notificación inmediata al restaurante"
+        },
+        "mockup": {
+          "title": "Consola Móvil de Ruta",
+          "metrics": {
+            "m1": {
+              "label": "Destino Actual",
+              "val": "Cra 33 con Calle 48 - Cabecera"
+            },
+            "m2": {
+              "label": "Velocidad Promedio"
+            },
+            "m3": {
+              "label": "Entrega Estimada"
+            }
+          },
+          "actionText": "Confirmar llegada a destino"
+        }
+      },
+      "cajero": {
+        "name": "Cajero / POS",
+        "summary": "Facturación rápida de mostrador con generación de CUFE, cálculo de propina voluntaria e impresión de tirilla fiscal.",
+        "highlights": {
+          "h1": "Integración directa con caja",
+          "h2": "Dispersión de impuestos IVA e INC",
+          "h3": "Arqueo de turnos automático"
+        },
+        "mockup": {
+          "title": "Terminal POS Electrónico",
+          "metrics": {
+            "m1": {
+              "label": "Ventas del Turno",
+              "val": "$3.890.000 COP"
+            },
+            "m2": {
+              "label": "Facturas DIAN Emitidas",
+              "val": "64 tirillas"
+            },
+            "m3": {
+              "label": "Tiempo por Transacción",
+              "val": "12 segundos"
+            }
+          },
+          "actionText": "Emitir factura con CUFE"
+        }
+      }
+    }
+  },
+  "statuses": {
+    "recibido": {
+      "label": "Pedido recibido",
+      "desc": "Restaurante confirma compra"
+    },
+    "confirmado": {
+      "label": "Proveedor confirma",
+      "desc": "Stock FEFO validado",
+      "speed": "0 km/h (Bodega)"
+    },
+    "despacho": {
+      "label": "Despacho y lote",
+      "desc": "Asignado a conductor"
+    },
+    "en_ruta": {
+      "label": "Conductor en ruta",
+      "desc": "GPS satelital activo"
+    },
+    "entregado": {
+      "label": "Entregado y factura",
+      "desc": "CUFE DIAN emitido",
+      "speed": "0 km/h (Destino)",
+      "eta": "Entregado"
+    }
+  },
+  "steps": {
+    "title": "Cómo funciona Xupply",
+    "subtitle": "Cuatro etapas simples sincronizadas en una sola fuente de verdad.",
+    "i1": {
+      "title": "El restaurante arma su pedido",
+      "description": "Selecciona insumos frescos con precios de distribuidor y aplica descuentos por lotes FEFO disponibles."
+    },
+    "i2": {
+      "title": "El proveedor confirma y prepara",
+      "description": "Bodega valida stock, descuenta inventario por lote de vencimiento y emite la orden de despacho."
+    },
+    "i3": {
+      "title": "El repartidor viaja con GPS en vivo",
+      "description": "Ruta satelital transmitida segundo a segundo. Ambos lados ven el recorrido exacto por la ciudad."
+    },
+    "i4": {
+      "title": "Recepción y factura electrónica",
+      "description": "El restaurante inspecciona la mercancía, valida con firma digital y recibe la factura DIAN con CUFE."
+    }
+  },
+  "comparison": {
+    "title": "Comparativa Operativa",
+    "subtitle": "Compara la operación tradicional frente a la plataforma Xupply.",
+    "headers": {
+      "aspect": "Aspecto Operativo",
+      "traditional": "Método Tradicional",
+      "xupply": "Con Xupply B2B"
+    },
+    "rows": {
+      "r1": {
+        "aspect": "Pedidos y Compras",
+        "traditional": "Llamadas telefónicas y chats de mensajería dispersos",
+        "xupply": "Catálogo digital con confirmación instantánea"
+      },
+      "r2": {
+        "aspect": "Control de Vencimiento",
+        "traditional": "Alimentos vencen en bodega; mermas del 8% al 15%",
+        "xupply": "Algoritmo FEFO estricto: rotación prioritaria y 0% mermas"
+      },
+      "r3": {
+        "aspect": "Rastreo de Entregas",
+        "traditional": "Llamadas frecuentes al conductor durante la ruta",
+        "xupply": "GPS satelital en vivo con telemetría y ETA en tiempo real"
+      },
+      "r4": {
+        "aspect": "Facturación e Impuestos",
+        "traditional": "Facturas manuales en papel, errores en IVA e INC",
+        "xupply": "Facturación electrónica DIAN con CUFE y QR al instante"
+      },
+      "r5": {
+        "aspect": "Decisiones de Compra",
+        "traditional": "Estimaciones sin datos históricos de rotación",
+        "xupply": "Copiloto XupAI analiza consumos históricos y sugiere la orden"
+      }
+    },
+    "scrollHint": "Desliza horizontalmente para ver la tabla completa"
+  },
+  "testimonials": {
+    "title": "Respaldado por el sector gastronómico de Bucaramanga",
+    "i1": {
+      "quote": "\"Antes perdíamos hasta un 12% en mermas por vencimiento. Con el inventario FEFO de Xupply y el seguimiento GPS, las compras llegan justo a tiempo y las mermas bajaron a cero.\"",
+      "role": "Fundador, Hamburguesería Angus & Co (Cabecera)"
+    },
+    "i2": {
+      "quote": "\"La facturación DIAN integrada nos ahorró 3 horas diarias de papeleo. Ahora los pedidos de 40 restaurantes se despachan con un solo clic.\"",
+      "role": "Gerente Comercial, Distribuidora Avícola Santander"
+    }
+  },
+  "cta": {
+    "titleLead": "Lleva tu operación al",
+    "titleHighlight": "siguiente nivel",
+    "subtitle": "Comienza a operar hoy mismo. Conéctate con los mejores distribuidores y gestiona tu cocina con precisión digital.",
+    "register": "Registrarse",
+    "download": "Descargar APK Android"
+  },
+  "footer": {
+    "copyright": "Xupply © 2026 • Plataforma B2B para Restaurantes y Proveedores",
+    "creditsBefore": "Creado por",
+    "creditsBetween": "y",
+    "contactLabel": "Contacto:",
+    "contactAria": "Datos de contacto",
+    "githubJuanAria": "Ver GitHub de Juan Berroteran",
+    "githubFabioAria": "Ver GitHub de Fabio Chamorro",
+    "location": "Bucaramanga, Santander, Colombia • Proyecto de Innovación Tecnológica • ADSO SENA",
+    "links": {
+      "features": "Características",
+      "simulator": "Simulador",
+      "roles": "Roles",
+      "login": "Iniciar Sesión",
+      "register": "Registro"
+    }
+  },
+  "banners": {
+    "i1": {
+      "label": "Novedad",
+      "title": "Inventario FEFO y trazabilidad en cada pedido",
+      "body": "Publica tus lotes, prioriza los próximos a vencer y despacha con factura electrónica DIAN."
+    }
+  },
+  "news": {
+    "title": "Novedades de Xupply",
+    "subtitle": "Actualizaciones y noticias para restaurantes y proveedores.",
+    "i1": {
+      "title": "Rastreo GPS en tiempo real",
+      "summary": "Sigue cada entrega desde la bodega hasta el restaurante con telemetría y ETA en vivo."
+    },
+    "i2": {
+      "title": "Facturación electrónica integrada",
+      "summary": "Emite facturas con CUFE y QR directamente desde la orden de compra."
+    }
+  },
+  "words": {
+    "w1": "en tiempo real",
+    "w2": "sin mermas (FEFO)",
+    "w3": "con factura DIAN y CUFE",
+    "w4": "con GPS satelital",
+    "w5": "en Bucaramanga"
+  },
+  "landingControls": {
+    "pause": "⏸ Pausar",
+    "resume": "▶ Reanudar",
+    "pauseAria": "Pausar animación automática",
+    "resumeAria": "Reanudar animación automática",
+    "autoTitle": "Controla el avance automático del estado de la entrega",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "footerLinksAria": "Enlaces del pie de página",
+    "mockupTitle": "Vista previa: acción no ejecutable"
+  }
+}

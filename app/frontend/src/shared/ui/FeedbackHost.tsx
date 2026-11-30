@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { CheckCircle2, Info, TriangleAlert, X, XCircle } from 'lucide-react';
 import ConfirmDialog from './ConfirmDialog';
 import {
@@ -35,6 +36,7 @@ const TOAST_STYLES: Record<FeedbackKind, { box: string; icon: string; Icon: type
 };
 
 export default function FeedbackHost() {
+  const { t } = useTranslation('common');
   const [toasts, setToasts] = useState<ToastPayload[]>([]);
   const [confirm, setConfirm] = useState<ConfirmPayload | null>(null);
 
@@ -81,7 +83,7 @@ export default function FeedbackHost() {
               <button
                 type="button"
                 onClick={() => dismiss(item.id)}
-                aria-label="Cerrar aviso"
+                aria-label={t('feedback.close')}
                 className="shrink-0 rounded-lg p-1 opacity-60 transition hover:bg-black/5 hover:opacity-100 dark:hover:bg-white/10"
               >
                 <X className="h-4 w-4" />

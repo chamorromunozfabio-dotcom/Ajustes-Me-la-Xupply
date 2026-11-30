@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import i18n from '../../../shared/i18n';
 import { divIcon } from 'leaflet';
 import { CircleMarker, MapContainer, Marker, Polyline, Popup, TileLayer, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -57,7 +59,7 @@ const BUCARAMANGA: LatLng = { lat: 7.1193, lng: -73.1227 };
 function parseMoney(value: number | string | null | undefined): string {
   const n = Number(value ?? 0);
   if (!Number.isFinite(n) || n <= 0) return '—';
-  return `$${n.toLocaleString('es-CO', { maximumFractionDigits: 0 })}`;
+  return `$${n.toLocaleString(i18n.language === 'en' ? 'en-US' : 'es-CO', { maximumFractionDigits: 0 })}`;
 }
 
 function driverPosition(delivery: Delivery, myCoords: LatLng | null, isMine: boolean): LatLng | null {
@@ -194,6 +196,7 @@ export default function DeliveryMap({
   actions,
   onOpenOrder,
 }: Props) {
+  const { t } = useTranslation('deliveries');
   const [fullscreen, setFullscreen] = useState(initialFullscreen);
   const [sheetOpen, setSheetOpen] = useState(initialFullscreen);
   const [route, setRoute] = useState<{ points: [number, number][]; distanceKm: number; durationMin: number } | null>(null);
@@ -283,6 +286,7 @@ export default function DeliveryMap({
   const eta = liveEta ?? route?.durationMin ?? approxMinutes;
 
   const status = target ? DELIVERY_STATUS[target.status] ?? DELIVERY_STATUS.asignado : null;
+  const statusLabel = target ? t(`status.${target.status}`, { defaultValue: status?.label ?? target.status }) : null;
   const items = details?.order_items ?? [];
   const total = details?.order_total ?? target?.order_total;
   const ownerName = details?.restaurant_name ?? target?.restaurant_name ?? '—';
@@ -306,7 +310,7 @@ export default function DeliveryMap({
 
   return (
     <section
-      aria-label="Mapa de seguimiento de la entrega"
+      aria-label={t('map.aria_label')}
       className={`dlv-map ${fullscreen ? 'dlv-map--full' : ''}`}
     >
       <MapContainer
@@ -402,12 +406,12 @@ export default function DeliveryMap({
             >
               <Popup>
                 <div className="space-y-0.5 text-xs">
-                  <p className="font-bold text-sky-700">{delivery.driver_name || 'Sin domiciliario'}</p>
+                  <p className="font-bold text-sky-700">{delivery.driver_name || t('common.no_driver')}</p>
                   <p className="text-slate-600">
-                    {delivery.vehicle_name || 'Vehículo'} {delivery.plate ? `· ${delivery.plate}` : ''}
+                    {delivery.vehicle_name || t('list.new_vehicle')} {delivery.plate ? `· ${delivery.plate}` : ''}
                   </p>
                   <p className="font-mono text-[11px] text-slate-500">{delivery.order_code}</p>
-                  <p className="font-semibold text-emerald-700">{DELIVERY_STATUS[delivery.status]?.label}</p>
+                  <p className="font-semibold text-emerald-700">{t(`status.${delivery.status}`, { defaultValue: DELIVERY_STATUS[delivery.status]?.label ?? delivery.status })}</p>
                 </div>
               </Popup>
             </Marker>
@@ -419,7 +423,7 @@ export default function DeliveryMap({
           <Marker position={[destination.lat, destination.lng]} icon={destinationIcon()} zIndexOffset={900}>
             <Popup>
               <div className="space-y-0.5 text-xs">
-                <p className="font-bold text-emerald-700">Punto de entrega</p>
+                <p className="font-bold text-emerald-700">{t('common.delivery_point')}</p>
                 <p className="font-semibold text-slate-800">{target.delivery_address}</p>
                 <p className="text-slate-600">{ownerName}</p>
               </div>
@@ -434,16 +438,16 @@ export default function DeliveryMap({
         <div className="dlv-map__status-row">
           <div className="dlv-map__status">
             <span className={`dlv-map__status-dot ${isDriver ? 'dlv-map__status-dot--live' : ''}`} aria-hidden="true" />
-            <span className="dlv-map__code">{target?.order_code ?? 'Sin entrega seleccionada'}</span>
-            {status && <span className="dlv-map__status-badge">{status.label}</span>}
-            {gpsAccuracy != null && <span className="dlv-map__accuracy">GPS ±{gpsAccuracy} m</span>}
+            <span className="dlv-map__code">{target?.order_code ?? t('map.no_selection')}</span>
+            {statusLabel && <span className="dlv-map__status-badge">{statusLabel}</span>}
+            {gpsAccuracy != null && <span className="dlv-map__accuracy">{t('map.gps_accuracy', { accuracy: gpsAccuracy })}</span>}
           </div>
 
           <button
             type="button"
             onClick={() => setFullscreen((v) => !v)}
-            aria-label={fullscreen ? 'Salir de pantalla completa' : 'Ver mapa en pantalla completa'}
-            title={fullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
+            aria-label={fullscreen ? t('map.fullscreen_exit_aria') : t('map.fullscreen_view_aria')}
+            title={fullscreen ? t('map.fullscreen_exit_aria') : t('map.fullscreen_title')}
             className="dlv-map__icon-btn"
           >
             {fullscreen ? <Minimize2 aria-hidden="true" /> : <Expand aria-hidden="true" />}
@@ -458,20 +462,20 @@ export default function DeliveryMap({
                 <Navigation aria-hidden="true" />
               </div>
               <div className="dlv-map__target-copy">
-                <p className="dlv-map__label">Para dónde es</p>
-                <p className="dlv-map__address">{target.delivery_address || 'Dirección sin registrar'}</p>
+                <p className="dlv-map__label">{t('map.target_label')}</p>
+                <p className="dlv-map__address">{target.delivery_address || t('map.address_missing')}</p>
                 <div className="dlv-map__meta">
                   <span className="inline-flex items-center gap-1">
                     <RouteIcon aria-hidden="true" className="w-3 h-3" />
-                    {distance != null ? formatDistance(distance) : 'Sin ruta'}
+                    {distance != null ? formatDistance(distance) : t('common.no_route')}
                   </span>
                   <span aria-hidden>·</span>
                   <span className="dlv-map__eta">
-                    {eta != null ? `~${eta} min` : routeLoading ? 'Calculando…' : '—'}
+                    {eta != null ? t('map.eta', { minutes: eta }) : routeLoading ? t('map.calculating') : '—'}
                   </span>
                   {!destination && (
                     <span className="dlv-map__warning">
-                      <AlertTriangle aria-hidden="true" className="w-3 h-3" /> Sin coordenadas
+                      <AlertTriangle aria-hidden="true" className="w-3 h-3" /> {t('map.no_coordinates')}
                     </span>
                   )}
                 </div>
@@ -483,13 +487,13 @@ export default function DeliveryMap({
                     <span className="truncate">{ownerName}</span>
                   </span>
                   {total != null && total !== '' && <span className="dlv-map__price">{parseMoney(total)}</span>}
-                  {items.length > 0 && <span>· {items.length} producto(s)</span>}
+                  {items.length > 0 && <span>· {t('map.products_count', { count: items.length })}</span>}
                 </div>
               </div>
               <button
                 type="button"
                 onClick={copyAddress}
-                aria-label="Copiar dirección"
+                aria-label={t('map.copy_address')}
                 className="dlv-map__copy"
               >
                 {copied ? <Check aria-hidden="true" className="text-emerald-600" /> : <Copy aria-hidden="true" />}
@@ -505,10 +509,10 @@ export default function DeliveryMap({
                   className="dlv-map__nav-link"
                 >
                   <Navigation aria-hidden="true" />
-                  Ir ahora
+                  {t('map.go_now')}
                 </a>
               ) : (
-                <span className="dlv-map__nav-disabled" aria-disabled="true">Sin ruta</span>
+                <span className="dlv-map__nav-disabled" aria-disabled="true">{t('common.no_route')}</span>
               )}
               {destination ? (
                 <a
@@ -521,7 +525,7 @@ export default function DeliveryMap({
                   Waze
                 </a>
               ) : (
-                <span className="dlv-map__nav-disabled">Falta geolocalizar</span>
+                <span className="dlv-map__nav-disabled">{t('map.geocode_missing')}</span>
               )}
             </div>
           </div>
@@ -535,8 +539,8 @@ export default function DeliveryMap({
           onClick={() => {
             if (myCoords) setCenterTick((t) => t + 1);
           }}
-          aria-label="Centrar en mi ubicación"
-          title="Mi ubicación"
+          aria-label={t('map.center_aria')}
+          title={t('map.my_location')}
           className={`dlv-map__ctrl ${myCoords ? '' : 'dlv-map__ctrl--muted'}`}
         >
           <Crosshair aria-hidden="true" />
@@ -544,8 +548,8 @@ export default function DeliveryMap({
         <button
           type="button"
           onClick={() => setSheetOpen((v) => !v)}
-          aria-label={sheetOpen ? 'Ocultar resumen del pedido' : 'Ver resumen del pedido'}
-          title="Resumen del pedido"
+          aria-label={sheetOpen ? t('map.hide_summary_aria') : t('map.show_summary_aria')}
+          title={t('map.order_summary')}
           className="dlv-map__ctrl"
         >
           <Package aria-hidden="true" />
@@ -559,23 +563,21 @@ export default function DeliveryMap({
             {loadError ? (
               <>
                 <AlertTriangle aria-hidden="true" />
-                <p className="dlv-map__empty-title">No se pudieron cargar las entregas</p>
+                <p className="dlv-map__empty-title">{t('map.error_title')}</p>
                 <p className="dlv-map__empty-text">{loadError}</p>
               </>
             ) : isLoading ? (
               <>
                 <Loader2 aria-hidden="true" className="dlv-map__spinner" />
-                <p className="dlv-map__empty-title">Cargando entregas…</p>
-                <p className="dlv-map__empty-text">Sincronizando con el servidor.</p>
+                <p className="dlv-map__empty-title">{t('map.loading_title')}</p>
+                <p className="dlv-map__empty-text">{t('map.loading_text')}</p>
               </>
             ) : (
               <>
                 <Package aria-hidden="true" />
-                <p className="dlv-map__empty-title">Sin entregas activas</p>
+                <p className="dlv-map__empty-title">{t('map.empty_title')}</p>
                 <p className="dlv-map__empty-text">
-                  {isDriver
-                    ? 'Cuando te asignen un pedido aparecerá aquí automáticamente.'
-                    : 'Selecciona una entrega de la lista para ver su recorrido.'}
+                  {isDriver ? t('map.empty_driver') : t('map.empty_manager')}
                 </p>
               </>
             )}
@@ -598,7 +600,7 @@ export default function DeliveryMap({
             </span>
             <span className="dlv-sheet__copy">
               <span className="dlv-sheet__title">
-                {items.length ? `${items.length} producto(s) · ${unitCount} unidad(es)` : 'Resumen del pedido'}
+                {items.length ? t('map.sheet_products', { count: items.length, units: unitCount }) : t('map.order_summary')}
               </span>
               <span className="dlv-sheet__meta">
                 {ownerName}
@@ -616,10 +618,10 @@ export default function DeliveryMap({
               <div className="dlv-info-grid">
                 <div className="dlv-info">
                   <p className="dlv-info__label">
-                    <Store aria-hidden="true" /> Propietario del pedido
+                    <Store aria-hidden="true" /> {t('map.owner_label')}
                   </p>
                   <p className="dlv-info__value">{ownerName}</p>
-                  {supplier && <p className="dlv-info__sub">Proveedor: {supplier}</p>}
+                  {supplier && <p className="dlv-info__sub">{t('map.supplier', { name: supplier })}</p>}
                   {ownerPhone && (
                     <a href={`tel:${ownerPhone}`} className="dlv-info__phone">
                       <Phone aria-hidden="true" /> {ownerPhone}
@@ -629,11 +631,11 @@ export default function DeliveryMap({
 
                 <div className="dlv-info">
                   <p className="dlv-info__label">
-                    <User aria-hidden="true" /> Quién recibe
+                    <User aria-hidden="true" /> {t('map.recipient')}
                   </p>
                   <p className="dlv-info__value">{requester || ownerName}</p>
                   <p className="dlv-info__sub">
-                    {target.driver_name ? `Domiciliario: ${target.driver_name}` : 'Sin domiciliario asignado'}
+                    {target.driver_name ? `${t('common.driver_label')} ${target.driver_name}` : t('common.no_driver_assigned')}
                     {target.plate ? ` · ${target.plate}` : ''}
                   </p>
                 </div>
@@ -642,7 +644,7 @@ export default function DeliveryMap({
               {/* Resumen del pedido */}
               <div className="dlv-order">
                 <div className="dlv-order__head">
-                  <p className="dlv-order__label">Resumen del pedido</p>
+                  <p className="dlv-order__label">{t('map.order_summary')}</p>
                   <span className="dlv-order__total">{parseMoney(total)}</span>
                 </div>
 
@@ -666,17 +668,17 @@ export default function DeliveryMap({
                     ))}
                     {items.length > 6 && (
                       <li className="dlv-order__item dlv-order__unit">
-                        +{items.length - 6} producto(s) más en el pedido
+                        {t('map.more_products', { count: items.length - 6 })}
                       </li>
                     )}
                   </ul>
                 ) : (
-                  <p className="dlv-order__empty">Este pedido no tiene detalle de productos registrado.</p>
+                  <p className="dlv-order__empty">{t('map.order_empty')}</p>
                 )}
 
                 {notes && (
                   <p className="dlv-order__notes">
-                    <b>Notas: </b>
+                    <b>{t('common.notes_label')} </b>
                     {notes}
                   </p>
                 )}
@@ -691,7 +693,7 @@ export default function DeliveryMap({
                   onClick={() => onOpenOrder(target)}
                   className="dlv-sheet__link"
                 >
-                  Ver pedido completo
+                  {t('map.view_order')}
                 </button>
               ) : null}
             </div>

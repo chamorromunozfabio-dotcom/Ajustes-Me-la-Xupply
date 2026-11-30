@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { api } from '../../../shared/api/client';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useNotifications } from '../../../shared/context/NotificationContext';
+import { useTranslation } from 'react-i18next';
 
 interface ChatMessage {
   role: 'user' | 'assistant';
@@ -22,10 +23,11 @@ interface ReportResponse {
 export default function AiAssistant() {
   const { user } = useAuth();
   const { push } = useNotifications();
+  const { t } = useTranslation('common');
   const [plan, setPlan] = useState('basico');
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'assistant', content: 'Hola, soy Xupply IA. ¿En qué te ayudo hoy?' },
+    { role: 'assistant', content: t('ai_assistant.greeting') },
   ]);
   const [sending, setSending] = useState(false);
   const [predictions, setPredictions] = useState<PredictResponse | null>(null);
@@ -40,7 +42,7 @@ export default function AiAssistant() {
         method: 'POST',
         body: JSON.stringify({ message: input, plan }),
       });
-      setMessages((m) => [...m, { role: 'assistant', content: `${res.reply} (modelo: ${res.model})` }]);
+      setMessages((m) => [...m, { role: 'assistant', content: `${res.reply} ${t('ai_assistant.model', { model: res.model })}` }]);
       setInput('');
     } catch (err) {
       toast((err as Error).message, 'error');
@@ -62,7 +64,7 @@ export default function AiAssistant() {
     try {
       const res = await api<ReportResponse>('/ai/report', { method: 'POST', body: JSON.stringify({ type: 'general' }) });
       setReport(res);
-      push({ message: 'Reporte generado con Xupply IA', at: new Date().toISOString() });
+      push({ message: t('ai_assistant.report_created'), at: new Date().toISOString() });
     } catch (err) {
       toast((err as Error).message, 'error');
     }
@@ -70,15 +72,21 @@ export default function AiAssistant() {
 
   const inputCls = 'w-full rounded border px-3 py-2';
 
+  const urgencyLabel = (urgency: string) => {
+    if (urgency === 'high' || urgency === 'alta') return t('ai_assistant.urgency_high');
+    if (urgency === 'medium' || urgency === 'media') return t('ai_assistant.urgency_medium');
+    return t('ai_assistant.urgency_low');
+  };
+
   return (
     <div>
-      <h2 className="mb-4 text-xl font-bold">Xupply IA</h2>
+      <h2 className="mb-4 text-xl font-bold">{t('ai_assistant.title')}</h2>
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <label className="text-sm text-gray-500">Plan simulado:</label>
+        <label className="text-sm text-gray-500">{t('ai_assistant.plan')}</label>
         <select value={plan} onChange={(e) => setPlan(e.target.value)} className={inputCls + ' w-40'}>
-          <option value="basico">Básico</option>
-          <option value="medio">Medio</option>
-          <option value="premium">Premium</option>
+          <option value="basico">{t('ai_assistant.plan_basico')}</option>
+          <option value="medio">{t('ai_assistant.plan_medio')}</option>
+          <option value="premium">{t('ai_assistant.plan_premium')}</option>
         </select>
       </div>
 
@@ -95,30 +103,32 @@ export default function AiAssistant() {
                 {m.content}
               </div>
             ))}
-            {sending && <div className="text-xs text-gray-400">Escribiendo...</div>}
+            {sending && <div className="text-xs text-gray-400">{t('ai_assistant.typing')}</div>}
           </div>
           <div className="flex gap-2">
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && send()}
-              placeholder="Pregunta por pedidos, inventario, facturas, rutas..."
+              placeholder={t('ai_assistant.placeholder')}
               className="flex-1 rounded border px-3 py-2 text-sm"
             />
-            <button onClick={send} disabled={sending} className="rounded bg-brand px-4 py-2 text-sm text-white">Enviar</button>
+            <button onClick={send} disabled={sending} className="rounded bg-brand px-4 py-2 text-sm text-white">
+              {t('ai_assistant.send')}
+            </button>
           </div>
         </div>
 
         <div className="space-y-4">
           {user?.role === 'gerente' && (
             <div className="rounded-lg border bg-white p-4">
-              <h3 className="mb-2 font-semibold">Herramientas IA</h3>
+              <h3 className="mb-2 font-semibold">{t('ai_assistant.tools')}</h3>
               <div className="flex gap-3">
                 <button onClick={runPrediction} className="flex-1 rounded border border-indigo-500 py-2 text-sm font-medium text-indigo-600 hover:bg-indigo-500 hover:text-white">
-                  Predecir inventario
+                  {t('ai_assistant.predict')}
                 </button>
                 <button onClick={runReport} className="flex-1 rounded border border-brand py-2 text-sm font-medium text-brand hover:bg-brand hover:text-white">
-                  Generar reporte
+                  {t('ai_assistant.report')}
                 </button>
               </div>
             </div>
@@ -126,14 +136,14 @@ export default function AiAssistant() {
 
           {predictions && (
             <div className="rounded-lg border bg-white p-4">
-              <h3 className="mb-2 font-semibold">Predicción de inventario</h3>
+              <h3 className="mb-2 font-semibold">{t('ai_assistant.prediction')}</h3>
               <p className="mb-2 text-sm text-gray-600">{predictions.recommendation}</p>
               <div className="max-h-48 space-y-1 overflow-y-auto text-sm">
                 {predictions.summary.map((s) => (
                   <div key={s.item} className="flex justify-between border-b py-1">
                     <span>{s.item}</span>
                     <span className={`text-xs font-medium ${s.urgency === 'high' ? 'text-red-600' : s.urgency === 'medium' ? 'text-yellow-600' : 'text-green-600'}`}>
-                      {s.urgency} · pedir {s.recommended_order_qty}
+                      {urgencyLabel(s.urgency)} · {t('ai_assistant.order', { qty: s.recommended_order_qty })}
                     </span>
                   </div>
                 ))}
@@ -146,7 +156,11 @@ export default function AiAssistant() {
               <h3 className="mb-2 font-semibold">{report.title}</h3>
               <p className="text-sm text-gray-600">{report.recommendation}</p>
               <p className="mt-2 text-xs text-gray-400">
-                Usuario: {user?.role === 'proveedor_admin' ? 'proveedor' : 'restaurante'}
+                {t('ai_assistant.user', {
+                  role: user?.role === 'proveedor_admin'
+                    ? t('ai_assistant.role_supplier')
+                    : t('ai_assistant.role_restaurant'),
+                })}
               </p>
             </div>
           )}

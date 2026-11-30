@@ -1,0 +1,302 @@
+{
+  "common": {
+    "role": {
+      "delivery": "Domiciliario",
+      "employee": "Empleado",
+      "manager": "Gerente",
+      "supplierAdmin": "Proveedor Admin",
+      "admin": "Administrador",
+      "technician": "Técnico"
+    },
+    "action": {
+      "edit": "Editar",
+      "password": "Clave",
+      "deactivate": "Desactivar",
+      "activate": "Activar",
+      "deactivateVerb": "desactivar",
+      "activateVerb": "activar",
+      "cancel": "Cancelar",
+      "saveChanges": "Guardar Cambios",
+      "close": "Cerrar"
+    },
+    "status": {
+      "active": "Activo",
+      "inactive": "Inactivo"
+    }
+  },
+  "login": {
+    "subtitle": "Plataforma B2B de pedidos, inventario, facturación y logística",
+    "authError": "Error de autenticación",
+    "statusLink": "Ver el estado de mi registro y cargar documentos →",
+    "username": "Usuario",
+    "usernamePlaceholder": "Ej. domiciliario",
+    "password": "Contraseña",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "submit": "Ingresar",
+    "noAccount": "¿Sin cuenta?",
+    "register": "Regístrate"
+  },
+  "register": {
+    "steps": {
+      "company": "Empresa",
+      "representative": "Representante",
+      "documents": "Documentos"
+    },
+    "categories": {
+      "postres": "Postres, Heladería & Pastelería",
+      "brunch": "Brunch, Café & Panadería Artesanal",
+      "bbq": "BBQ, Carnes & Parrilla",
+      "asiatico": "Asiático (Sushi, Ramen, Wok)",
+      "latino": "Latino & Comida Colombiana / Típica",
+      "hamburguesas": "Hamburguesas, Alitas & Fast Food",
+      "pizzeria": "Pizzería & Cocina Italiana",
+      "saludable": "Saludable, Bowls & Vegano"
+    },
+    "documents": {
+      "rut": "RUT",
+      "camara_comercio": "Cámara de Comercio",
+      "cedula_representante": "Cédula del representante legal"
+    },
+    "validation": {
+      "businessName": "Escribe la razón social o nombre del negocio.",
+      "nit": "El NIT debe tener entre 9 y 15 dígitos (incluye el dígito de verificación).",
+      "address": "La dirección de la empresa es obligatoria.",
+      "city": "La ciudad es obligatoria.",
+      "phone": "Escribe un teléfono de contacto válido.",
+      "username": "El usuario debe tener entre 3 y 40 caracteres: minúsculas, números, punto, guion o guion bajo.",
+      "password": "La contraseña debe tener al menos 8 caracteres.",
+      "email": "El correo corporativo es obligatorio y debe ser válido.",
+      "legalRepName": "Escribe el nombre del representante legal.",
+      "legalRepDocument": "La cédula del representante legal no es válida.",
+      "missingDocuments": "Adjunta: {{docs}}.",
+      "fileTooBig": "{{doc}}: el archivo supera 3 MB.",
+      "registerFailed": "No se pudo completar el registro.",
+      "uploadWarning": "Tu cuenta quedó creada, pero estos documentos no se pudieron cargar: {{docs}}. Puedes subirlos desde el enlace de seguimiento."
+    },
+    "progress": "Subiendo {{doc}} ({{current}}/{{total}})…",
+    "result": {
+      "title": "Registro en revisión",
+      "receivedIntro": "Recibimos la solicitud de",
+      "receivedRest": ". Un verificador revisará el RUT, la Cámara de Comercio y la cédula del representante legal.",
+      "reviewNotice": "Mientras la cuenta esté en revisión no podrás iniciar sesión.",
+      "emailNotice": "Te avisaremos por correo cuando esté aprobada o si necesitamos correcciones.",
+      "trackingLink": "Enlace de seguimiento",
+      "copied": "Copiado",
+      "copyLink": "Copiar enlace",
+      "viewStatus": "Ver estado",
+      "savedLink": "Guarda este enlace: también lo enviamos al correo {{email}}.",
+      "backToLogin": "Volver al inicio de sesión"
+    },
+    "title": "Crear cuenta Xupply",
+    "subtitle": "Registro con verificación de empresa: RUT, Cámara de Comercio y cédula del representante.",
+    "type": {
+      "restaurant": "Restaurante",
+      "supplier": "Proveedor"
+    },
+    "form": {
+      "nameRestaurant": "Razón social del restaurante *",
+      "nameSupplier": "Razón social del proveedor *",
+      "namePlaceholderRestaurant": "ej. Burger & Co. S.A.S.",
+      "namePlaceholderSupplier": "ej. Distribuidora del Oriente S.A.S.",
+      "nit": "NIT con dígito de verificación *",
+      "nitHint": "Se valida el dígito de verificación antes de crear la cuenta.",
+      "companyPhone": "Teléfono de la empresa *",
+      "address": "Dirección de la empresa *",
+      "addressPlaceholder": "Cra 27 #45-32, Cabecera",
+      "city": "Ciudad *",
+      "department": "Departamento",
+      "gastronomy": "Clasificación gastronómica *",
+      "gastronomyHint": "Según tus platos principales te recomendaremos proveedores mayoristas.",
+      "repName": "Nombre del representante legal *",
+      "repNamePlaceholder": "Nombre completo",
+      "repDocument": "Cédula del representante *",
+      "repDocumentHint": "La cédula debe corresponder al representante legal que figura en el certificado de Cámara de Comercio.",
+      "username": "Usuario de acceso *",
+      "usernamePlaceholder": "ej. gerencia_local",
+      "password": "Contraseña *",
+      "passwordPlaceholder": "Mínimo 8 caracteres",
+      "email": "Correo corporativo *",
+      "emailPlaceholder": "contacto@negocio.com",
+      "emailHint": "Aquí recibirás el enlace de seguimiento y la decisión de verificación.",
+      "docsTitle": "Documentos obligatorios",
+      "docsHint": "PDF, JPG o PNG · máximo 3 MB por archivo. Los revisa una persona del equipo de verificación.",
+      "noFile": "Sin adjuntar",
+      "change": "Cambiar",
+      "attach": "Adjuntar",
+      "privacy": "Al enviar el registro aceptas que Xupply verifique la información con las autoridades y entidades competentes. Los documentos se almacenan cifrados en tránsito y solo los consulta el equipo de verificación.",
+      "back": "Atrás",
+      "continue": "Continuar",
+      "submitting": "Enviando registro…",
+      "submit": "Enviar a verificación",
+      "haveAccount": "¿Ya tienes cuenta en Xupply?",
+      "signInHere": "Inicia sesión aquí"
+    }
+  },
+  "team": {
+    "loading": "Cargando equipo de trabajo...",
+    "title": {
+      "supplier": "Gestión de Domiciliarios y Flota",
+      "restaurant": "Gestión de Empleados del Restaurante"
+    },
+    "subtitle": {
+      "supplier": "Administra tus conductores y repartidores para la entrega segura de pedidos a restaurantes.",
+      "restaurant": "Administra el personal operativo y de cocina de tu restaurante."
+    },
+    "role": {
+      "deliveryLabel": "Domiciliario / Conductor de Entregas"
+    },
+    "create": {
+      "driver": "Crear Domiciliario",
+      "employee": "Crear Empleado"
+    },
+    "created": {
+      "driver": "Domiciliario creado exitosamente y disponible para asignación",
+      "employee": "Empleado creado exitosamente"
+    },
+    "updated": "Usuario actualizado correctamente",
+    "confirm": {
+      "titleDeactivate": "Desactivar usuario",
+      "titleActivate": "Activar usuario",
+      "message": "¿Deseas {{action}} a este usuario?"
+    },
+    "passwordValidation": "La contraseña debe tener al menos 8 caracteres",
+    "passwordUpdated": "Contraseña actualizada para {{name}}",
+    "resetDescription": "de este usuario",
+    "table": {
+      "user": "Usuario",
+      "name": "Nombre",
+      "role": "Rol",
+      "vehicle": "Vehículo",
+      "contact": "Contacto",
+      "status": "Estado",
+      "actions": "Acciones",
+      "noEmail": "Sin correo",
+      "gpsTitle": "Ver en mapa GPS y asignar pedidos",
+      "assign": "Asignar Pedido",
+      "empty": "No hay usuarios registrados en esta categoría"
+    },
+    "mobile": {
+      "phone": "TELÉFONO",
+      "status": "ESTADO",
+      "noPhone": "Sin teléfono",
+      "assignMap": "Asignar Pedido / Ver en Mapa GPS",
+      "emptyTitle": "No se encontraron usuarios",
+      "emptyHint": "Prueba con otra pestaña o limpia el buscador."
+    },
+    "filters": {
+      "all": "Todos ({{count}})",
+      "active": "Activos",
+      "inactive": "Inactivos ({{count}})",
+      "searchPlaceholder": "Buscar por nombre, usuario, tel...",
+      "clearSearch": "Limpiar búsqueda"
+    },
+    "form": {
+      "editTitle": "Editar {{role}}: {{name}}",
+      "createTitle": "Crear Nuevo {{role}}",
+      "createButton": "Crear Usuario",
+      "username": "Nombre de Usuario (Login) *",
+      "usernamePlaceholderDriver": "ej. carlos_repartidor",
+      "usernamePlaceholderEmployee": "ej. juan_cocina",
+      "fullName": "Nombre Completo *",
+      "fullNamePlaceholder": "ej. Carlos Mendoza",
+      "password": "Contraseña *",
+      "passwordPlaceholder": "Mínimo 6 caracteres",
+      "phone": "Teléfono Móvil (WhatsApp)",
+      "phonePlaceholder": "ej. 3151234567",
+      "email": "Correo Electrónico",
+      "emailPlaceholder": "ej. carlos@correo.com",
+      "role": "Rol en la Organización *",
+      "assignedRole": "Rol Asignado:",
+      "vehicleSection": "Asignación de Vehículo (Camión / Moto)",
+      "vehicleType": "Tipo de Vehículo",
+      "vehicleNone": "Sin vehículo asignado",
+      "vehicleMoto": "Moto (Motocicleta de reparto)",
+      "vehicleCamion": "Camión (Carga pesada)",
+      "vehicleFurgon": "Furgón (Carga seca / refrigerada)",
+      "vehicleCamioneta": "Camioneta (Vehículo utilitario)",
+      "plate": "Placa del Vehículo",
+      "platePlaceholder": "Ej: ABC-123"
+    }
+  },
+  "profile": {
+    "loading": "Cargando perfil...",
+    "updated": "Perfil actualizado exitosamente.",
+    "welcomeTitle": "¡Bienvenido a Xupply!",
+    "welcomeText": "Has creado tu cuenta con éxito. Ahora, completa la información de tu negocio para que otros puedan encontrarte. Al guardar, te llevaremos a configurar tu inventario.",
+    "title": "Perfil del Negocio",
+    "subtitle": "Personaliza la información pública de tu {{type}}.",
+    "type": {
+      "supplier": "distribuidora",
+      "restaurant": "restaurante"
+    },
+    "businessName": "Nombre del Negocio *",
+    "nit": "NIT o Documento",
+    "phone": "Teléfono",
+    "email": "Correo Público",
+    "address": "Dirección Física",
+    "city": "Ciudad",
+    "category": "Categoría",
+    "description": "Descripción",
+    "descriptionPlaceholder": "Breve descripción de tu negocio...",
+    "logoUrl": "URL del Logo",
+    "coverUrl": "URL de Portada",
+    "saving": "Guardando...",
+    "saveAndContinue": "Guardar y Continuar al Inventario"
+  },
+  "verification": {
+    "loadError": "No se pudo consultar el estado.",
+    "fileTooBig": "{{doc}}: el archivo supera 3 MB.",
+    "uploaded": "{{doc}} cargado correctamente.",
+    "uploadError": "No se pudo cargar el documento.",
+    "resubmitted": "Expediente reenviado. Un verificador lo revisará de nuevo.",
+    "resubmitError": "No se pudo reenviar el expediente.",
+    "loading": "Consultando tu registro…",
+    "invalidLink": "Enlace no válido",
+    "goToLogin": "Ir al inicio de sesión",
+    "recordOf": "Registro de {{type}}",
+    "entity": {
+      "restaurante": "restaurante",
+      "proveedor": "proveedor"
+    },
+    "nitCity": "NIT {{nit}} · {{city}}",
+    "reviewerNote": "Observación del verificador",
+    "fileCount": "Expediente ({{count}}/3)",
+    "replaceHint": "Puedes reemplazar un documento cuando quieras",
+    "docs": {
+      "rut": "RUT",
+      "camara_comercio": "Cámara de Comercio",
+      "cedula_representante": "Cédula del representante legal"
+    },
+    "pending": "Pendiente por cargar",
+    "uploadedBadge": "Cargado",
+    "missing": "Falta",
+    "uploading": "Subiendo…",
+    "replace": "Reemplazar",
+    "attach": "Adjuntar",
+    "correctedTitle": "Documentos corregidos",
+    "correctedHint": "Envía el expediente para que vuelva a la cola de revisión.",
+    "sending": "Enviando…",
+    "submitForReview": "Enviar a revisión",
+    "submittedAt": "Solicitud enviada: {{date}}",
+    "help": "¿Necesitas ayuda? Responde al correo de verificación de Xupply indicando tu NIT {{nit}}.",
+    "status": {
+      "pendiente": {
+        "label": "Pendiente",
+        "description": "En cola de revisión por el equipo de verificación."
+      },
+      "subsanacion": {
+        "label": "Corrección solicitada",
+        "description": "Faltan correcciones o documentos por parte del solicitante."
+      },
+      "verificado": {
+        "label": "Verificado",
+        "description": "La empresa fue validada y puede operar."
+      },
+      "rechazado": {
+        "label": "Rechazado",
+        "description": "La solicitud no fue aprobada."
+      }
+    }
+  }
+}

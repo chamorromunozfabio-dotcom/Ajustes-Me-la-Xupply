@@ -1,4 +1,6 @@
+import { useTranslation } from 'react-i18next';
 import { Role } from '../types';
+import { roleDisplayName } from '../../../shared/lib/dbLabels';
 
 export default function UserFilters({
   search,
@@ -17,11 +19,13 @@ export default function UserFilters({
   filterActive: string;
   onFilterActiveChange: (value: string) => void;
 }) {
+  const { t } = useTranslation('admin');
+
   return (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
       <input
         type="text"
-        placeholder="Buscar nombre, usuario..."
+        placeholder={t('users.filters.search_placeholder')}
         value={search}
         onChange={(e) => onSearchChange(e.target.value)}
         className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 dark:text-white"
@@ -31,17 +35,17 @@ export default function UserFilters({
         onChange={(e) => onFilterRoleChange(e.target.value)}
         className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 dark:text-white"
       >
-        <option value="">Cualquier Rol</option>
-        {roles.map(r => <option key={r.id} value={r.id}>{r.display_name}</option>)}
+        <option value="">{t('users.filters.any_role')}</option>
+        {roles.map(r => <option key={r.id} value={r.id}>{roleDisplayName(r.display_name)}</option>)}
       </select>
       <select
         value={filterActive}
         onChange={(e) => onFilterActiveChange(e.target.value)}
         className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 dark:text-white"
       >
-        <option value="">Cualquier Estado</option>
-        <option value="true">Activos</option>
-        <option value="false">Inactivos</option>
+        <option value="">{t('users.filters.any_status')}</option>
+        <option value="true">{t('users.filters.active')}</option>
+        <option value="false">{t('users.filters.inactive')}</option>
       </select>
     </div>
   );

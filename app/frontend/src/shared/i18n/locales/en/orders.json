@@ -49,6 +49,7 @@
     "delivery_location": "Delivery location",
     "driver": "Who delivers it (Driver)",
     "no_driver": "No driver assigned yet",
+    "user_fallback": "User",
     "driver_phone": "Contact phone",
     "vehicle": "Delivery vehicle",
     "your_key": "Your Delivery Key:",

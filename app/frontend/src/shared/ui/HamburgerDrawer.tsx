@@ -7,6 +7,7 @@ import { useLanguage } from '../context/LanguageContext';
 import TermsModal from './TermsModal';
 import AppDownloadNotice from './AppDownloadNotice';
 import NotificationBell from './NotificationBell';
+import { roleDisplayName } from '../lib/dbLabels';
 import {
   IconDashboard,
   IconCatalog,
@@ -94,7 +95,7 @@ export default function HamburgerDrawer({ isOpen, onClose }: HamburgerDrawerProp
                 {user?.name || user?.username}
               </p>
               <p className="text-xs text-slate-500 dark:text-slate-400 capitalize">
-                {user?.role?.replace('_', ' ')} · {tenant?.name || 'Xupply'}
+                {roleDisplayName(user?.role)} · {tenant?.name || 'Xupply'}
               </p>
             </div>
           </div>
@@ -104,7 +105,7 @@ export default function HamburgerDrawer({ isOpen, onClose }: HamburgerDrawerProp
               type="button"
               onClick={onClose}
               className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 dark:hover:bg-slate-800 dark:hover:text-slate-200 transition cursor-pointer"
-              aria-label="Cerrar menú lateral"
+              aria-label={t('drawer.close_menu')}
             >
               <IconClose className="w-5 h-5" />
             </button>
@@ -143,7 +144,7 @@ export default function HamburgerDrawer({ isOpen, onClose }: HamburgerDrawerProp
                 <Link to="/repartidor" className={linkItemClass}>
                   <span className="flex items-center gap-3">
                     <IconGps className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                    <span>Mi ruta</span>
+                    <span>{t('nav.my_route')}</span>
                   </span>
                   <span className="text-[10px] text-emerald-700 bg-emerald-100 dark:bg-emerald-900/50 dark:text-emerald-300 font-bold px-2 py-0.5 rounded-md">
                     GPS
@@ -206,7 +207,7 @@ export default function HamburgerDrawer({ isOpen, onClose }: HamburgerDrawerProp
                     <span>{t('nav.deliveries')}</span>
                   </span>
                   <span className="text-[10px] text-sky-700 bg-sky-100 dark:bg-sky-900/50 dark:text-sky-300 font-bold px-2 py-0.5 rounded-md">
-                    {lang === 'es' ? 'EN VIVO' : 'LIVE'}
+                    {t('drawer.badge_live')}
                   </span>
                 </Link>
               )}
@@ -221,7 +222,7 @@ export default function HamburgerDrawer({ isOpen, onClose }: HamburgerDrawerProp
                     <span>{t('nav.stock_radar')}</span>
                   </span>
                   <span className="text-[10px] text-rose-700 bg-rose-100 dark:bg-rose-900/50 dark:text-rose-300 font-bold px-2 py-0.5 rounded-md">
-                    {isSupplier ? (lang === 'es' ? 'OFERTAR' : 'BID') : 'RADAR'}
+                    {isSupplier ? t('drawer.badge_bid') : t('drawer.badge_radar')}
                   </span>
                 </Link>
               )}
@@ -235,7 +236,7 @@ export default function HamburgerDrawer({ isOpen, onClose }: HamburgerDrawerProp
                     </span>
                   </span>
                   <span className="text-[10px] text-purple-700 bg-purple-100 dark:bg-purple-900/50 dark:text-purple-300 font-bold px-2 py-0.5 rounded-md">
-                    {isSupplier ? 'FLOTA' : 'EQUIPO'}
+                    {isSupplier ? t('drawer.badge_fleet') : t('drawer.badge_team')}
                   </span>
                 </Link>
               )}
@@ -331,7 +332,7 @@ export default function HamburgerDrawer({ isOpen, onClose }: HamburgerDrawerProp
               {preferencesOpen && (
                 <div className="pl-9 pr-3 py-2.5 bg-slate-50 rounded-xl space-y-2 text-xs text-slate-600 dark:bg-slate-800/60 dark:text-slate-300 animate-in fade-in">
                   <label className="flex items-center justify-between cursor-pointer">
-                    <span>{lang === 'es' ? 'Alertas sonoras de pedidos' : 'Order sound alerts'}</span>
+                    <span>{t('settings.order_sound_alerts')}</span>
                     <input
                       type="checkbox"
                       checked={soundAlerts}
@@ -344,7 +345,7 @@ export default function HamburgerDrawer({ isOpen, onClose }: HamburgerDrawerProp
                   </label>
                   {!isAdmin && !isVerifier && (
                     <label className="flex items-center justify-between cursor-pointer">
-                      <span>{lang === 'es' ? 'Aviso de stock bajo' : 'Low stock notices'}</span>
+                      <span>{t('settings.low_stock_notices')}</span>
                       <input
                         type="checkbox"
                         checked={stockAlerts}
@@ -393,7 +394,7 @@ export default function HamburgerDrawer({ isOpen, onClose }: HamburgerDrawerProp
                   className={`w-11 h-6 flex items-center rounded-full p-1 transition-colors duration-200 cursor-pointer ${
                     isDarkMode ? 'bg-indigo-600 justify-end' : 'bg-slate-300 dark:bg-slate-700 justify-start'
                   }`}
-                  aria-label="Alternar modo oscuro"
+                  aria-label={t('drawer.toggle_theme')}
                 >
                   <div className="bg-white w-4 h-4 rounded-full shadow-md transform transition-transform" />
                 </button>
@@ -410,7 +411,7 @@ export default function HamburgerDrawer({ isOpen, onClose }: HamburgerDrawerProp
                   onClick={toggleLanguage}
                   className="rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 px-3 py-1 text-xs font-bold text-slate-800 dark:text-white shadow-2xs hover:bg-slate-100 dark:hover:bg-slate-600 transition cursor-pointer"
                 >
-                  {lang === 'es' ? 'ES (Español)' : 'EN (English)'}
+                  {lang === 'es' ? `ES (${t('lang.es')})` : `EN (${t('lang.en')})`}
                 </button>
               </div>
             </div>

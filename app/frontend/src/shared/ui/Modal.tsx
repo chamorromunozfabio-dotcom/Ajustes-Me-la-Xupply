@@ -1,4 +1,5 @@
 import { ReactNode, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { IconClose } from './Icons';
 
 // Pila de modales abiertos: Escape solo cierra el último (el visible encima).
@@ -19,6 +20,7 @@ export default function Modal({
   maxWidth?: string;
   zIndex?: number;
 }) {
+  const { t } = useTranslation('ui');
   useEffect(() => {
     if (scrollLocks === 0) {
       previousOverflow = document.body.style.overflow;
@@ -67,7 +69,7 @@ export default function Modal({
           <button
             onClick={onClose}
             className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200"
-            aria-label="Cerrar modal"
+            aria-label={t('modal.close')}
           >
             <IconClose className="h-5 w-5" />
           </button>

@@ -3,9 +3,12 @@
  * Las clases y los SVG son los que ya tenían cada módulo: solo se unifican.
  */
 
+import { useTranslation } from 'react-i18next';
+import i18n from '../i18n';
+
 const VEHICLES = {
   camion: {
-    label: 'Camión',
+    labelKey: 'vehicle.camion',
     glyphMd: 'w-5 h-5 text-indigo-600 shrink-0',
     glyphSm: 'w-3.5 h-3.5 text-indigo-600 shrink-0',
     badge:
@@ -13,7 +16,7 @@ const VEHICLES = {
     path: 'M8 17a2 2 0 100 4 2 2 0 000-4zm10 0a2 2 0 100 4 2 2 0 000-4zM3 5h11v10H3V5zm11 3h4l3 4v3h-7V8z',
   },
   furgon: {
-    label: 'Furgón',
+    labelKey: 'vehicle.furgon',
     glyphMd: 'w-5 h-5 text-blue-600 shrink-0',
     glyphSm: 'w-3.5 h-3.5 text-blue-600 shrink-0',
     badge:
@@ -21,7 +24,7 @@ const VEHICLES = {
     path: 'M5 16h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2zm1 0a2 2 0 104 0m6 0a2 2 0 104 0',
   },
   camioneta: {
-    label: 'Camioneta',
+    labelKey: 'vehicle.camioneta',
     glyphMd: 'w-5 h-5 text-emerald-600 shrink-0',
     glyphSm: 'w-3.5 h-3.5 text-emerald-600 shrink-0',
     badge:
@@ -29,7 +32,7 @@ const VEHICLES = {
     path: 'M9 17a2 2 0 11-4 0 2 2 0 014 0zm10 0a2 2 0 11-4 0 2 2 0 014 0zM4 9l2-4h10l2 4M3 13h18v4H3v-4z',
   },
   moto: {
-    label: 'Moto',
+    labelKey: 'vehicle.moto',
     glyphMd: 'w-5 h-5 text-sky-600 shrink-0',
     glyphSm: 'w-3.5 h-3.5 text-sky-600 shrink-0',
     badge:
@@ -58,17 +61,18 @@ export function VehicleGlyph({ type, size = 'md' }: { type?: string | null; size
 }
 
 export function vehicleLabel(type?: string | null): string {
-  return vehicleStyle(type).label;
+  return i18n.t(`ui:${vehicleStyle(type).labelKey}`);
 }
 
 export default function VehicleBadge({ type, plate }: { type?: string | null; plate?: string | null }) {
+  const { t } = useTranslation('ui');
   if (!type || type === 'ninguno') return null;
   const vehicle = vehicleStyle(type);
   return (
     <span className={vehicle.badge}>
       <VehicleGlyph type={type} size="sm" />
       <span>
-        {vehicle.label}
+        {t(vehicle.labelKey)}
         {plate ? `· ${plate}` : ''}
       </span>
     </span>

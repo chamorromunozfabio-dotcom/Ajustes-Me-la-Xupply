@@ -1,7 +1,7 @@
 # Handoff / Contexto de sesión
 
 > Registro de conversación para retomar el trabajo en otra PC/agente.  
-> Fecha: 2026-11-27  
+> Fecha última sesión: 2026-11-30  
 > Repo: `Ajustes-Me-la-Xupply` (rama actual `main`, cambios locales sin commit/push)
 
 ## 1. Objetivo general
@@ -48,48 +48,30 @@
 - **Deps**: `i18next`, `react-i18next` instaladas (confirmado por usuario).
 - **Infra**: `app/frontend/src/shared/i18n/index.ts`
   - `supportedLngs=['es','en']`, `fallbackLng='es'`
-  - namespaces: `common`, `catalog`, `orders`, `cart`, `directory`
+  - **13 namespaces**: `common`, `catalog`, `orders`, `cart`, `directory`, `inventory`, `radar`, `finance`, `dashboard`, `admin`, `identity`, `deliveries`, `ui`
   - persistencia `xupply_lang`, sincroniza `document.documentElement.lang`
   - `main.tsx` importa i18n.
-- **Compat**: `app/frontend/src/shared/context/LanguageContext.tsx` es adaptador sobre i18next (`lang/setLanguage/toggleLanguage/t(key,fallback)`).
-- **Locales**:
-  - `app/frontend/src/shared/i18n/locales/es/common.json`
-  - `app/frontend/src/shared/i18n/locales/en/common.json`
-  - `app/frontend/src/shared/i18n/locales/es/catalog.json`
-  - `app/frontend/src/shared/i18n/locales/en/catalog.json`
-  - `app/frontend/src/shared/i18n/locales/es/orders.json`
-  - `app/frontend/src/shared/i18n/locales/en/orders.json`
-  - `app/frontend/src/shared/i18n/locales/es/cart.json`
-  - `app/frontend/src/shared/i18n/locales/en/cart.json`
-  - `app/frontend/src/shared/i18n/locales/es/directory.json`
-  - `app/frontend/src/shared/i18n/locales/en/directory.json`
-- **Componentes migrados**:
-  - Shell/nav/settings: `RestaurantLayout`, `AdminLayout`, `BottomNav`, `AjustesPage`, `Navbar`, `NotificationBell`.
-  - Inicio: `Dashboard` (textos visibles principales, `dashboard.*`).
-  - Mercado: `Catalog.tsx` (migración actual completa para la pasada hecha: header/filtros/orden/contadores/tarjetas/acciones/modal personalización/modal crear-editar/toasts/aria; precios por locale `es-CO/en-US`), `CartPage.tsx`, `Orders.tsx`, `OrderDetail.tsx`, `OrderCard.tsx`, `Suppliers.tsx`.
-  - `orders/presentation.ts`: `orderStatusLabel(status, t?)` traduce estados.
+- **Compat**: `app/frontend/src/shared/context/LanguageContext.tsx` es adaptador sobre i18next (`lang/setLanguage/toggleLanguage/t(key,fallback)`); `useLanguage().t` solo admite `(key, fallback?)`; usar `useTranslation` cuando haya interpolación.
+- **Locales**: `app/frontend/src/shared/i18n/locales/{es,en}/*.json` (13 archivos por idioma), pareados ES/EN de forma exacta.
+- **Componentes migrados**: shell/nav/settings, Inicio/Dashboard, Mercado (Catalog, Cart, Orders, OrderDetail/OrderCard, Suppliers, ComercioProfile, PosiblesClientes), Gestión (Inventory, Radar, Facturación, Contabilidad, Planes), feedback compartido, shared UI, identity (auth, perfil, equipo, verificación), deliveries, admin (Roles, Permisos, Usuarios, Comercios, Auditoría, Verificaciones, ContenidoAdmin/ContentField/ShellPreview), landing completa.
+- **Etiquetas de sistema desde BD** (`shared/lib/dbLabels.ts`, nuevo): `roleDisplayName`, `roleDescription`, `permissionName`, `permissionDescription`, `permissionModuleName` traducen valores base de roles/permisos al mostrarse; valores personalizados se conservan. Usado en RolesAdmin, PermisosAdmin, UserCards/UsersTable/UserDetailModal/UserFilters/UserFormModal, ComerciosAdmin, selectores de conductor (OrderDetail, AssignVehicleModal, NewVehicleModal), Navbar, HamburgerDrawer, AjustesPage, AccessDenied, Dashboard, TeamManagement (búsqueda).
+- **Reactividad de idioma**: `landingContent.ts` (`buildDefaultLandingContent`/`getDefaultLandingContent` con caché por idioma), `useLandingContent` (defaults se recalculan al cambiar idioma; publicado intacto), `ContenidoAdmin` (drafts se reconstruyen sin pisar ediciones `dirty`), `shellContent.ts`+`ShellContext` (`notice.linkLabel` por idioma).
+- Bugs de prefijos de clave corregidos: landing (`ui:landing.*` → `ui:*`) y Dashboard (`dashboard.*` → claves directas).
+- **No traducir** (regla vigente): nombres propios (productos, proveedores, restaurantes, personas), datos de usuario/backend (`err.message`, `res.reply`), identificadores técnicos (snake_case, `payment_method`, claves internas de estado/rol), términos regulatorios (NIT, DIAN, RUT, CUFE, FEFO), palabras clave de intención de la IA (`PURCHASE_INTENT_ES`).
 
 ## 6. Verificación realizada
 
 - `npm run build --prefix app/frontend` **OK**.
-  - Última corrida exitosa: `✓ built in 8.00s` tras migraciones parciales de Mercado (Catálogo, Cart, Orders, Directory) y ajustes de locales/i18n.
-- No se ejecutaron pruebas E2E/manuales completas de navegación en esta pasada.
+  - Última corrida exitosa: `✓ built in 14.49s` (2026-11-30) tras el cierre i18n, helper `dbLabels.ts` y reactividad landing/shell.
+- Paridad ES/EN exacta en los **13 namespaces** (verificación por script de claves aplanadas).
+- No se ejecutaron pruebas E2E/manuales completas de navegación.
 
 ## 7. Pendiente / siguiente orden recomendado
 
-1. **Mercado restante**
-   - `app/frontend/src/modules/catalog/directory/pages/ComercioProfile.tsx` (muchos strings hardcodeados, reseñas, formato, acciones).
-   - Revisar componentes compartidos del catálogo/carrito: `SideCart` (si queda en código/uso), `RecommendedSuppliersGallery`, badges/utilidades con texto fijo.
-2. **Gestión**
-   - `Inventory`, `RestaurantRadarView`/Radar, `Facturación/Invoices`, `Contabilidad/Accounting`, `Planes`.
-3. **Resto de la app para cobertura ES/EN completa**
-   - Auth, Admin, componentes compartidos, feedback/toasts con texto fijo, validaciones/mensajes de API mostrados tal cual.
-4. **Auditoría legacy shell**
-   - Grep de refs a `/administracion/*`, `/comercio/facturacion|contabilidad|planes`, `/mercado/carrito` en flujos actuales; actualizar donde afecte.
-   - **Preservar** `/comercio/:type/:id`.
-5. **UX móvil** del nuevo shell (tabs/subnav/header/carrito/notificaciones en pantallas pequeñas).
-6. **Inicio**: agregar resumen breve de Plan Xupply con CTA a `/gestion/planes`; dejar módulo detallado de estadísticas para trabajo futuro.
-7. **Registro**: cuando el usuario diga “registra”, actualizar `cambios.md`. Ya se registró la sesión de shell/mercado abierto/i18n el 2026-11-27.
+1. **Validación visual manual**: recorrer cada rol en EN (gerente, proveedor, domiciliario, admin, verificador, técnico, landing pública) y el toggle ES/EN en caliente; especial atención al shell móvil restaurante (tabs, subnav, header, carrito, notificaciones).
+2. **Auditoría legacy shell**: grep de refs a `/administracion/*`, `/comercio/facturacion|contabilidad|planes`, `/mercado/carrito` en flujos actuales; **preservar** `/comercio/:type/:id`.
+3. **Inicio**: agregar resumen breve de Plan Xupply con CTA a `/gestion/planes`; dejar módulo detallado de estadísticas para trabajo futuro.
+4. **Registro**: `cambios.md` ya actualizado el 2026-11-30; próximo registro cuando el usuario diga “registra”.
 
 ## 8. Archivos clave
 
@@ -103,12 +85,16 @@
 - `app/frontend/src/modules/orders/pages/Orders.tsx` - i18n listado pedidos.
 - `app/frontend/src/modules/orders/pages/OrderDetail.tsx` - i18n detalle pedido.
 - `app/frontend/src/modules/catalog/directory/pages/Suppliers.tsx` - i18n directorio.
-- `app/frontend/src/modules/catalog/directory/pages/ComercioProfile.tsx` - **pendiente i18n importante**.
-- `app/frontend/src/shared/i18n/locales/{es,en}/*.json` - traducciones.
+- `app/frontend/src/modules/catalog/directory/pages/ComercioProfile.tsx` - i18n directorio/perfil de comercio.
+- `app/frontend/src/shared/lib/dbLabels.ts` - **nuevo**: traducción de etiquetas de sistema desde BD (roles/permisos).
+- `app/frontend/src/shared/lib/landingContent.ts` - defaults de landing por idioma (`getDefaultLandingContent`).
+- `app/frontend/src/shared/lib/shellContent.ts` + `app/frontend/src/shared/context/ShellContext.tsx` - defaults de shell reactivos al idioma.
+- `app/frontend/src/shared/i18n/locales/{es,en}/*.json` - traducciones (13 namespaces pareados).
 
 ## 9. Estado git / notas operativas
 
-- Hay muchos cambios locales modificados y sin commit; también hay archivos sin trackear relacionados a i18n y restaurant layout/routes (`app/frontend/src/shared/i18n/`, `app/frontend/src/shared/ui/RestaurantLayout.tsx`, `app/frontend/src/modules/operations/restaurant/`).
+- Hay muchos cambios locales modificados y sin commit; también hay archivos sin trackear relacionados a i18n y restaurant layout/routes (`app/frontend/src/shared/i18n/`, `app/frontend/src/shared/ui/RestaurantLayout.tsx`, `app/frontend/src/modules/operations/restaurant/`, `app/frontend/src/shared/lib/dbLabels.ts`).
 - `package.json` y lockfile cambiaron por instalación i18n confirmada.
 - `HamburgerDrawer.tsx` quedó sin referencias de uso; se conservó (no eliminar sin pedir).
-- Al retomar: revisar `git status`, correr build, y continuar por **ComercioProfile + shared catálogo**, luego Gestión, luego auditoría legacy/UX móvil.
+- Commits previos `abaaa04` y `99b5ab5` subidos a `origin/main`; el trabajo actual va encima de `99b5ab5`.
+- Al retomar: revisar `git status`, correr build, y continuar por validación visual manual EN por rol + UX móvil del shell restaurante.

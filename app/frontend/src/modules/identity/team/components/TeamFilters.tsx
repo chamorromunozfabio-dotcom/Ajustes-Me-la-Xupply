@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { IconClose } from '../../../../shared/ui/Icons';
 import { TeamUser } from '../types';
 
@@ -14,6 +15,8 @@ export default function TeamFilters({
   searchQuery: string;
   onSearchChange: (value: string) => void;
 }) {
+  const { t } = useTranslation('identity');
+
   return (
     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
       {/* Pestañas Segmentadas */}
@@ -26,7 +29,7 @@ export default function TeamFilters({
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          Todos ({users.length})
+          {t('team.filters.all', { count: users.length })}
         </button>
         <button
           onClick={() => onTabChange('activos')}
@@ -36,7 +39,7 @@ export default function TeamFilters({
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          <span>Activos</span>
+          <span>{t('team.filters.active')}</span>
           <span className="rounded-full bg-emerald-100 px-1.5 py-0.2 text-[10px] text-emerald-800 font-black">
             {users.filter(u => u.is_active).length}
           </span>
@@ -49,7 +52,7 @@ export default function TeamFilters({
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          Inactivos ({users.filter(u => !u.is_active).length})
+          {t('team.filters.inactive', { count: users.filter(u => !u.is_active).length })}
         </button>
       </div>
 
@@ -57,7 +60,7 @@ export default function TeamFilters({
       <div className="relative w-full sm:w-64">
         <input
           type="text"
-          placeholder="Buscar por nombre, usuario, tel..."
+          placeholder={t('team.filters.searchPlaceholder')}
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/30"
@@ -66,7 +69,7 @@ export default function TeamFilters({
           <button
             onClick={() => onSearchChange('')}
             className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-            aria-label="Limpiar búsqueda"
+            aria-label={t('team.filters.clearSearch')}
           >
             <IconClose className="w-3 h-3" />
           </button>

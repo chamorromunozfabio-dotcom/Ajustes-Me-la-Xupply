@@ -1,9 +1,11 @@
-import { NavLink, useLocation, Navigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useCart } from '../context/CartContext';
 import { useLanguage } from '../context/LanguageContext';
+import NotificationBell from './NotificationBell';
 import {
   IconDashboard, IconCatalog, IconOrders, IconInventory,
-  IconGps, IconSuppliers, IconInvoice, IconAccounting, IconPlans, IconSettings,
+  IconGps, IconSuppliers, IconInvoice, IconAccounting, IconPlans, IconSettings, IconCart,
 } from './Icons';
 
 function sectionFromPath(pathname: string): string {
@@ -17,6 +19,7 @@ export default function RestaurantLayout({ children }: { children: React.ReactNo
   const { user } = useAuth();
   const { pathname } = useLocation();
   const { t } = useLanguage();
+  const { count: cartCount } = useCart();
 
   if (!user) return <Navigate to="/login" replace />;
   if (user.role !== 'gerente') return <>{children}</>;
@@ -48,6 +51,26 @@ export default function RestaurantLayout({ children }: { children: React.ReactNo
 
   return (
     <div className="space-y-4">
+      <div className="sm:hidden flex items-center justify-between gap-2 rounded-2xl bg-gradient-to-r from-sky-700 via-sky-600 to-sky-700 px-3 py-2 text-white shadow-md">
+        <span className="text-sm font-black tracking-tight">Xupply</span>
+        <div className="flex items-center gap-2">
+          <Link
+            to="/mercado/carrito"
+            className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 transition active:scale-95"
+            title={t('nav.cart')}
+            aria-label={t('nav.cart')}
+          >
+            <IconCart className="h-4 w-4" />
+            {cartCount > 0 && (
+              <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-amber-400 px-1 text-[10px] font-black text-slate-900">
+                {cartCount > 99 ? '99+' : cartCount}
+              </span>
+            )}
+          </Link>
+          <NotificationBell />
+        </div>
+      </div>
+
       <nav className="x-shell-rail overflow-x-auto no-scrollbar">
         <div className="flex gap-1.5 min-w-max md:min-w-0 md:w-full md:justify-center">
           {tabs.map((tab) => {
@@ -75,7 +98,7 @@ export default function RestaurantLayout({ children }: { children: React.ReactNo
       <div className={subnav ? 'flex flex-col md:flex-row gap-4' : ''}>
         {subnav && (
           <aside className="w-full md:w-56 shrink-0">
-            <div className="x-shell-rail sticky top-36 md:top-32">
+            <div className="x-shell-rail sticky top-2 md:top-32">
               <nav className="x-shell-rail__nav flex flex-row md:flex-col gap-1.5 overflow-x-auto md:overflow-visible pb-1 md:pb-0 no-scrollbar">
                 {subnav.map((item) => (
                   <NavLink

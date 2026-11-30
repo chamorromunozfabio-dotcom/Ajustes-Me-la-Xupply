@@ -1,175 +1,182 @@
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { isExternalHttpUrl, isSafeLink } from '../../../shared/lib/safeValues';
+
+type Translate = TFunction;
 
 export type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
 
 export const LABELS: Record<string, string> = {
-  appearance: 'Apariencia y animación',
-  backgroundType: 'Tipo de fondo',
-  backgroundColor: 'Color de fondo',
-  backgroundImageUrl: 'URL de imagen de fondo',
-  backgroundOverlayColor: 'Color del velo',
-  backgroundOverlay: 'Opacidad del velo',
-  brandColor: 'Color principal',
-  brandDarkColor: 'Color principal oscuro',
-  brandLightColor: 'Color principal claro',
-  accentColor: 'Color de acento',
-  textColor: 'Color del texto',
-  mutedTextColor: 'Color de texto secundario',
-  auroraEnabled: 'Aurora animada',
-  auroraColors: 'Colores de la aurora',
-  auroraOpacity: 'Opacidad de la aurora',
-  auroraSpeed: 'Velocidad de la aurora',
-  particlesEnabled: 'Partículas interactivas',
-  particleColor: 'Color de las partículas',
-  particleOpacity: 'Opacidad de las partículas',
-  particleCount: 'Cantidad de partículas',
-  nav: 'Menú superior',
-  hero: 'Portada',
-  marquee: 'Cinta de características',
-  stats: 'Indicadores',
-  features: 'Características',
-  simulator: 'Simulador',
-  roles: 'Roles',
-  steps: 'Cómo funciona',
-  comparison: 'Comparativa',
-  testimonials: 'Testimonios',
-  cta: 'Llamada a la acción',
-  footer: 'Pie de página',
-  banners: 'Banners',
-  news: 'Noticias',
-  statuses: 'Estados del pedido',
-  words: 'Frases animadas',
-  title: 'Título',
-  subtitle: 'Subtítulo',
-  label: 'Etiqueta',
-  body: 'Texto',
-  summary: 'Resumen',
-  description: 'Descripción',
-  name: 'Nombre',
-  value: 'Valor',
-  key: 'Clave',
-  price: 'Precio',
-  unit: 'Unidad',
-  supplier: 'Proveedor',
-  fefoDiscount: 'Descuento FEFO',
-  image_url: 'URL de imagen (externa)',
-  link_url: 'URL de enlace',
-  date: 'Fecha',
-  author: 'Autor',
-  quote: 'Cita',
-  role: 'Rol',
-  titleLead: 'Título (inicio)',
-  titleHighlight: 'Título (destacado)',
-  primaryCta: 'Botón principal',
-  secondaryCta: 'Botón secundario',
-  ctaPrefix: 'Texto del botón de rol',
-  actionLabel: 'Etiqueta de acción',
-  simulateCta: 'Botón simular',
-  completeCta: 'Botón entrega completada',
-  mapTitle: 'Título del mapa',
-  velLabel: 'Etiqueta velocidad',
-  etaLabel: 'Etiqueta ETA',
-  mapAriaLabel: 'Texto accesible del mapa',
-  mapLabels: 'Etiquetas del mapa',
-  warehouse: 'Bodega',
-  restaurant: 'Restaurante',
-  viaduct: 'Viaducto',
-  typeLabel: 'Etiqueta de tipos',
-  ingredientsLabel: 'Etiqueta de insumos',
-  items: 'Elementos',
-  rows: 'Filas',
-  headers: 'Cabeceras',
-  scrollHint: 'Pista de desplazamiento',
-  highlights: 'Aspectos destacados',
-  metrics: 'Métricas',
-  mockupData: 'Datos de la consola',
-  actionText: 'Texto de acción',
-  contacts: 'Contactos',
-  links: 'Enlaces',
-  copyright: 'Copyright',
-  creditsBefore: 'Créditos (antes)',
-  creditsBetween: 'Créditos (entre)',
-  authorOne: 'Autor 1',
-  authorTwo: 'Autor 2',
-  contactLabel: 'Etiqueta de contacto',
-  contactEmail: 'Correo de contacto',
-  location: 'Ubicación',
-  stamp: 'Sello',
-  issuer: 'Emisor',
-  buyer: 'Adquirente',
-  subtotal: 'Subtotal',
-  savings: 'Ahorro',
-  taxes: 'Impuestos',
-  total: 'Total',
-  cufeLabel: 'Etiqueta CUFE',
-  submit: 'Botón emitir',
-  success: 'Mensaje de éxito',
-  decreaseLabel: 'Accesible: disminuir',
-  increaseLabel: 'Accesible: aumentar',
-  speed: 'Velocidad',
-  eta: 'ETA',
-  desc: 'Descripción del estado',
-  time: 'Hora',
-  chips: 'Chips',
-  download: 'Botón de descarga',
-  brand: 'Marca',
-  productName: 'Nombre del producto',
-  tagline: 'Frase secundaria (vacío = automática por rol)',
-  logoImageUrl: 'URL del logo (externa)',
-  showMark: 'Mostrar símbolo Xupply',
-  showWordmark: 'Mostrar nombre al lado del símbolo',
-  primaryColor: 'Color principal',
-  primaryDarkColor: 'Color principal oscuro',
-  primaryLightColor: 'Color principal claro',
-  headerFrom: 'Color inicial de la barra',
-  headerVia: 'Color medio de la barra',
-  headerTo: 'Color final de la barra',
-  headerTextColor: 'Color del texto de la barra',
-  pageBackgroundLight: 'Fondo claro de la app',
-  pageBackgroundDark: 'Fondo oscuro de la app',
-  pageTextColor: 'Color del texto de la app',
-  labels: 'Etiquetas de la interfaz',
-  visibility: 'Elementos visibles',
-  notice: 'Aviso global',
-  enabled: 'Activo',
-  text: 'Texto',
-  linkLabel: 'Texto del enlace',
-  showTopNav: 'Menú superior de accesos',
-  showBottomNav: 'Menú inferior móvil',
-  showCart: 'Botón del carrito',
-  showLanguage: 'Cambio de idioma',
-  showTheme: 'Cambio de tema',
-  showNotifications: 'Campana de notificaciones',
-  showBrandTagline: 'Frase bajo la marca',
-  showUserChip: 'Datos del usuario en la barra',
-  showLogout: 'Salida rápida',
-  home: 'Inicio',
-  catalog: 'Catálogo',
-  orders: 'Pedidos',
-  cart: 'Carrito',
-  menu: 'Menú',
-  logout: 'Cerrar sesión',
-  panel: 'Panel',
-  users: 'Usuarios',
-  permissions: 'Permisos',
-  audit: 'Auditoría',
-  stores: 'Comercios',
-  directory: 'Proveedores',
-  clients: 'Clientes',
-  myCatalog: 'Mi catálogo',
-  myRoute: 'Mi ruta',
-  dashboard: 'Dashboard',
-  radar: 'Radar',
-  verifications: 'Verificaciones',
-  adminTagline: 'Etiqueta para admin',
-  verifierTagline: 'Etiqueta para verificador',
-  supplierTagline: 'Etiqueta para proveedor',
-  driverTagline: 'Etiqueta para domiciliario',
-  restaurantTagline: 'Etiqueta para restaurante',
+  appearance: 'content.labels.appearance',
+  backgroundType: 'content.labels.backgroundType',
+  backgroundColor: 'content.labels.backgroundColor',
+  backgroundImageUrl: 'content.labels.backgroundImageUrl',
+  backgroundOverlayColor: 'content.labels.backgroundOverlayColor',
+  backgroundOverlay: 'content.labels.backgroundOverlay',
+  brandColor: 'content.labels.brandColor',
+  brandDarkColor: 'content.labels.brandDarkColor',
+  brandLightColor: 'content.labels.brandLightColor',
+  accentColor: 'content.labels.accentColor',
+  textColor: 'content.labels.textColor',
+  mutedTextColor: 'content.labels.mutedTextColor',
+  auroraEnabled: 'content.labels.auroraEnabled',
+  auroraColors: 'content.labels.auroraColors',
+  auroraOpacity: 'content.labels.auroraOpacity',
+  auroraSpeed: 'content.labels.auroraSpeed',
+  particlesEnabled: 'content.labels.particlesEnabled',
+  particleColor: 'content.labels.particleColor',
+  particleOpacity: 'content.labels.particleOpacity',
+  particleCount: 'content.labels.particleCount',
+  nav: 'content.labels.nav',
+  hero: 'content.labels.hero',
+  marquee: 'content.labels.marquee',
+  stats: 'content.labels.stats',
+  features: 'content.labels.features',
+  simulator: 'content.labels.simulator',
+  roles: 'content.labels.roles',
+  steps: 'content.labels.steps',
+  comparison: 'content.labels.comparison',
+  testimonials: 'content.labels.testimonials',
+  cta: 'content.labels.cta',
+  footer: 'content.labels.footer',
+  banners: 'content.labels.banners',
+  news: 'content.labels.news',
+  statuses: 'content.labels.statuses',
+  words: 'content.labels.words',
+  title: 'content.labels.title',
+  subtitle: 'content.labels.subtitle',
+  label: 'content.labels.label',
+  body: 'content.labels.body',
+  summary: 'content.labels.summary',
+  description: 'content.labels.description',
+  name: 'content.labels.name',
+  value: 'content.labels.value',
+  key: 'content.labels.key',
+  price: 'content.labels.price',
+  unit: 'content.labels.unit',
+  supplier: 'content.labels.supplier',
+  fefoDiscount: 'content.labels.fefoDiscount',
+  image_url: 'content.labels.image_url',
+  link_url: 'content.labels.link_url',
+  date: 'content.labels.date',
+  author: 'content.labels.author',
+  quote: 'content.labels.quote',
+  role: 'content.labels.role',
+  titleLead: 'content.labels.titleLead',
+  titleHighlight: 'content.labels.titleHighlight',
+  primaryCta: 'content.labels.primaryCta',
+  secondaryCta: 'content.labels.secondaryCta',
+  ctaPrefix: 'content.labels.ctaPrefix',
+  actionLabel: 'content.labels.actionLabel',
+  simulateCta: 'content.labels.simulateCta',
+  completeCta: 'content.labels.completeCta',
+  mapTitle: 'content.labels.mapTitle',
+  velLabel: 'content.labels.velLabel',
+  etaLabel: 'content.labels.etaLabel',
+  mapAriaLabel: 'content.labels.mapAriaLabel',
+  mapLabels: 'content.labels.mapLabels',
+  warehouse: 'content.labels.warehouse',
+  restaurant: 'content.labels.restaurant',
+  viaduct: 'content.labels.viaduct',
+  typeLabel: 'content.labels.typeLabel',
+  ingredientsLabel: 'content.labels.ingredientsLabel',
+  items: 'content.labels.items',
+  rows: 'content.labels.rows',
+  headers: 'content.labels.headers',
+  scrollHint: 'content.labels.scrollHint',
+  highlights: 'content.labels.highlights',
+  metrics: 'content.labels.metrics',
+  mockupData: 'content.labels.mockupData',
+  actionText: 'content.labels.actionText',
+  contacts: 'content.labels.contacts',
+  links: 'content.labels.links',
+  copyright: 'content.labels.copyright',
+  creditsBefore: 'content.labels.creditsBefore',
+  creditsBetween: 'content.labels.creditsBetween',
+  authorOne: 'content.labels.authorOne',
+  authorTwo: 'content.labels.authorTwo',
+  contactLabel: 'content.labels.contactLabel',
+  contactEmail: 'content.labels.contactEmail',
+  location: 'content.labels.location',
+  stamp: 'content.labels.stamp',
+  issuer: 'content.labels.issuer',
+  buyer: 'content.labels.buyer',
+  subtotal: 'content.labels.subtotal',
+  savings: 'content.labels.savings',
+  taxes: 'content.labels.taxes',
+  total: 'content.labels.total',
+  cufeLabel: 'content.labels.cufeLabel',
+  submit: 'content.labels.submit',
+  success: 'content.labels.success',
+  decreaseLabel: 'content.labels.decreaseLabel',
+  increaseLabel: 'content.labels.increaseLabel',
+  speed: 'content.labels.speed',
+  eta: 'content.labels.eta',
+  desc: 'content.labels.desc',
+  time: 'content.labels.time',
+  chips: 'content.labels.chips',
+  download: 'content.labels.download',
+  brand: 'content.labels.brand',
+  productName: 'content.labels.productName',
+  tagline: 'content.labels.tagline',
+  logoImageUrl: 'content.labels.logoImageUrl',
+  showMark: 'content.labels.showMark',
+  showWordmark: 'content.labels.showWordmark',
+  primaryColor: 'content.labels.primaryColor',
+  primaryDarkColor: 'content.labels.primaryDarkColor',
+  primaryLightColor: 'content.labels.primaryLightColor',
+  headerFrom: 'content.labels.headerFrom',
+  headerVia: 'content.labels.headerVia',
+  headerTo: 'content.labels.headerTo',
+  headerTextColor: 'content.labels.headerTextColor',
+  pageBackgroundLight: 'content.labels.pageBackgroundLight',
+  pageBackgroundDark: 'content.labels.pageBackgroundDark',
+  pageTextColor: 'content.labels.pageTextColor',
+  labels: 'content.labels.labels',
+  visibility: 'content.labels.visibility',
+  notice: 'content.labels.notice',
+  enabled: 'content.labels.enabled',
+  text: 'content.labels.text',
+  linkLabel: 'content.labels.linkLabel',
+  showTopNav: 'content.labels.showTopNav',
+  showBottomNav: 'content.labels.showBottomNav',
+  showCart: 'content.labels.showCart',
+  showLanguage: 'content.labels.showLanguage',
+  showTheme: 'content.labels.showTheme',
+  showNotifications: 'content.labels.showNotifications',
+  showBrandTagline: 'content.labels.showBrandTagline',
+  showUserChip: 'content.labels.showUserChip',
+  showLogout: 'content.labels.showLogout',
+  home: 'content.labels.home',
+  catalog: 'content.labels.catalog',
+  orders: 'content.labels.orders',
+  cart: 'content.labels.cart',
+  menu: 'content.labels.menu',
+  logout: 'content.labels.logout',
+  panel: 'content.labels.panel',
+  users: 'content.labels.users',
+  permissions: 'content.labels.permissions',
+  audit: 'content.labels.audit',
+  stores: 'content.labels.stores',
+  directory: 'content.labels.directory',
+  clients: 'content.labels.clients',
+  myCatalog: 'content.labels.myCatalog',
+  myRoute: 'content.labels.myRoute',
+  dashboard: 'content.labels.dashboard',
+  radar: 'content.labels.radar',
+  verifications: 'content.labels.verifications',
+  adminTagline: 'content.labels.adminTagline',
+  verifierTagline: 'content.labels.verifierTagline',
+  supplierTagline: 'content.labels.supplierTagline',
+  driverTagline: 'content.labels.driverTagline',
+  restaurantTagline: 'content.labels.restaurantTagline',
 };
 
-export function humanize(key: string): string {
-  if (LABELS[key]) return LABELS[key];
+export function humanize(key: string, t?: Translate): string {
+  if (t) {
+    const translated = t(LABELS[key] ?? `content.labels.${key}`, { defaultValue: '' });
+    if (translated) return translated;
+  }
   return key
     .replace(/\.\w+$/, '')
     .replace(/_/g, ' ')
@@ -212,8 +219,12 @@ const SELECT_OPTIONS: Record<string, string[]> = {
   backgroundType: ['gradient', 'solid', 'image'],
 };
 
-const SELECT_LABELS: Record<string, Record<string, string>> = {
-  backgroundType: { gradient: 'Degradado', solid: 'Color sólido', image: 'Imagen por URL' },
+const SELECT_LABEL_KEYS: Record<string, Record<string, string>> = {
+  backgroundType: {
+    gradient: 'content.select.gradient',
+    solid: 'content.select.solid',
+    image: 'content.select.image',
+  },
 };
 
 function isColorField(fieldKey: string): boolean {
@@ -233,6 +244,8 @@ interface FieldProps {
 
 /** Editor contextual: color, URL externa, select, rango, texto y listas anidadas. */
 export function ContentField({ fieldKey, label, value, onChange }: FieldProps) {
+  const { t } = useTranslation('admin');
+
   if (typeof value === 'string') {
     const selectOptions = SELECT_OPTIONS[fieldKey];
     if (selectOptions) {
@@ -246,7 +259,9 @@ export function ContentField({ fieldKey, label, value, onChange }: FieldProps) {
           >
             {selectOptions.map((option) => (
               <option key={option} value={option}>
-                {SELECT_LABELS[fieldKey]?.[option] ?? option}
+                {SELECT_LABEL_KEYS[fieldKey]?.[option]
+                  ? t(SELECT_LABEL_KEYS[fieldKey][option])
+                  : option}
               </option>
             ))}
           </select>
@@ -261,7 +276,7 @@ export function ContentField({ fieldKey, label, value, onChange }: FieldProps) {
           <span className="ce-color">
             <input
               type="color"
-              aria-label={`Selector de ${label || fieldKey}`}
+              aria-label={t('content.field.color_selector', { label: label || humanize(fieldKey, t) })}
               value={/^#[\da-f]{6}$/i.test(value) ? value : '#0284c7'}
               onChange={(e) => onChange(e.target.value)}
             />
@@ -283,7 +298,7 @@ export function ContentField({ fieldKey, label, value, onChange }: FieldProps) {
           <input
             className="ce-input"
             type="url"
-            placeholder="https://ejemplo.com/imagen.webp"
+            placeholder={t('content.field.image_placeholder')}
             value={value}
             onChange={(e) => onChange(e.target.value)}
           />
@@ -292,18 +307,18 @@ export function ContentField({ fieldKey, label, value, onChange }: FieldProps) {
               <span className="ce-image-preview">
                 <img
                   src={value}
-                  alt="Vista previa"
+                  alt={t('content.field.preview_alt')}
                   onError={(e) => { e.currentTarget.style.display = 'none'; }}
                 />
-                <a href={value} target="_blank" rel="noreferrer">Abrir imagen ↗</a>
+                <a href={value} target="_blank" rel="noreferrer">{t('content.field.open_image')}</a>
               </span>
             ) : (
               <span className="ce-field__hint ce-field__hint--warn">
-                Usa una URL pública http(s). El CMS no sube archivos.
+                {t('content.field.image_warning')}
               </span>
             )
           ) : (
-            <span className="ce-field__hint">Pega una URL pública http(s) de la imagen.</span>
+            <span className="ce-field__hint">{t('content.field.image_hint')}</span>
           )}
         </label>
       );
@@ -317,7 +332,7 @@ export function ContentField({ fieldKey, label, value, onChange }: FieldProps) {
           <input
             className="ce-input"
             type="text"
-            placeholder="/register o https://..."
+            placeholder={t('content.field.link_placeholder')}
             value={value}
             onChange={(e) => onChange(e.target.value)}
             onBlur={(e) => {
@@ -325,7 +340,7 @@ export function ContentField({ fieldKey, label, value, onChange }: FieldProps) {
               if (e.target.value.trim() && !isSafeLink(e.target.value)) onChange('');
             }}
           />
-          {!valid ? <span className="ce-field__hint ce-field__hint--warn">Usa /ruta o una URL http(s).</span> : null}
+          {!valid ? <span className="ce-field__hint ce-field__hint--warn">{t('content.field.link_warning')}</span> : null}
         </label>
       );
     }
@@ -411,12 +426,12 @@ export function ContentField({ fieldKey, label, value, onChange }: FieldProps) {
                 className="ce-btn ce-btn--danger"
                 onClick={() => onChange(value.filter((_, i) => i !== index))}
               >
-                Eliminar
+                {t('content.field.delete_item')}
               </button>
             </div>
             <ContentField
               fieldKey={colorList ? `${fieldKey}.color` : `${fieldKey}.item`}
-              label={colorList ? `Color ${index + 1}` : ''}
+              label={colorList ? t('content.field.color_item', { index: index + 1 }) : ''}
               value={item}
               onChange={(next) => onChange(value.map((old, i) => (i === index ? next : old)))}
             />
@@ -427,7 +442,7 @@ export function ContentField({ fieldKey, label, value, onChange }: FieldProps) {
           className="ce-btn ce-btn--add"
           onClick={() => onChange([...value, value.length ? clone(value[value.length - 1]) : ''])}
         >
-          + Agregar elemento
+          {t('content.field.add_item')}
         </button>
       </div>
     );
@@ -440,7 +455,7 @@ export function ContentField({ fieldKey, label, value, onChange }: FieldProps) {
           <ContentField
             key={key}
             fieldKey={key}
-            label={humanize(key)}
+            label={humanize(key, t)}
             value={child}
             onChange={(next) => onChange({ ...value, [key]: next } as JsonValue)}
           />

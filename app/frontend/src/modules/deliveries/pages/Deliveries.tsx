@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, useMemo, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Plus, Satellite } from 'lucide-react';
 import { api } from '../../../shared/api/client';
@@ -35,6 +36,7 @@ type PositionEvent = {
 };
 
 export default function Deliveries({ focusMode = false }: { focusMode?: boolean } = {}) {
+  const { t } = useTranslation('deliveries');
   const { user } = useAuth();
   const { push } = useNotifications();
   const navigate = useNavigate();
@@ -112,7 +114,7 @@ export default function Deliveries({ focusMode = false }: { focusMode?: boolean 
       })
       .catch((err) => {
         console.error(err);
-        setLoadError((err as Error)?.message || 'No se pudieron cargar las entregas.');
+        setLoadError((err as Error)?.message || t('list.load_error_default'));
       })
       .finally(() => setLoading(false));
 
@@ -122,13 +124,13 @@ export default function Deliveries({ focusMode = false }: { focusMode?: boolean 
         .then(setVehicles)
         .catch((err) => {
           console.error('No se pudo cargar la flota de vehículos:', err);
-          setAssignmentLoadError((current) => current || 'No se pudo cargar la flota de vehículos. Intenta actualizar la página.');
+          setAssignmentLoadError((current) => current || t('list.fleet_load_error'));
         });
       api<DriverOption[]>('/deliveries/drivers')
         .then(setDrivers)
         .catch((err) => {
           console.error('No se pudieron cargar los domiciliarios:', err);
-          setAssignmentLoadError((current) => current || 'No se pudieron cargar los domiciliarios. Intenta actualizar la página.');
+          setAssignmentLoadError((current) => current || t('list.drivers_load_error'));
         });
       api<any[]>('/orders').then((allOrders) => {
         if (Array.isArray(allOrders)) {
@@ -136,7 +138,7 @@ export default function Deliveries({ focusMode = false }: { focusMode?: boolean 
         }
       }).catch(() => undefined);
     }
-  }, [canManage]);
+  }, [canManage, t]);
 
   useEffect(() => {
     load();
@@ -197,13 +199,13 @@ export default function Deliveries({ focusMode = false }: { focusMode?: boolean 
         setMyHeading(loc.heading ?? null);
         setGpsStatus('activo');
         push({
-          message: `GPS sincronizado (Precisión: ±${loc.accuracy}m)`,
+          message: t('list.gps_synced', { accuracy: loc.accuracy }),
           at: new Date().toISOString(),
         });
       } else {
         setGpsStatus('error');
         push({
-          message: 'No se pudo obtener la posición GPS exacta. Activa la ubicación de tu teléfono.',
+          message: t('list.gps_error'),
           at: new Date().toISOString(),
         });
       }
@@ -314,7 +316,7 @@ export default function Deliveries({ focusMode = false }: { focusMode?: boolean 
   const changeStatus = async (id: number, status: string) => {
     try {
       await api(`/deliveries/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) });
-      notify(`Estado de la entrega actualizado → ${status.replace('_', ' ')}`);
+      notify(t('list.status_updated', { status: t(`status.${status}`, { defaultValue: status.replace('_', ' ') }) }));
       load();
     } catch (err) {
       notify((err as Error).message);
@@ -328,7 +330,7 @@ export default function Deliveries({ focusMode = false }: { focusMode?: boolean 
         method: 'POST',
         body: JSON.stringify({ confirmation_code: confirmCode }),
       });
-      notify('Entrega confirmada y completada.');
+      notify(t('list.confirmed'));
       setConfirmModal(false);
       setConfirmCode('');
       load();
@@ -347,7 +349,7 @@ export default function Deliveries({ focusMode = false }: { focusMode?: boolean 
           vehicle_id: Number(selectedVehicleId),
         }),
       });
-      notify('Domiciliario asignado.');
+      notify(t('list.driver_assigned'));
       setAssignModal(false);
       load();
     } catch (err) {
@@ -370,7 +372,7 @@ export default function Deliveries({ focusMode = false }: { focusMode?: boolean 
           driver_id: vehicleForm.driver_id ? Number(vehicleForm.driver_id) : null,
         }),
       });
-      notify('Vehículo registrado en la flota.');
+      notify(t('list.vehicle_created'));
       setModalVehicle(false);
       setVehicleForm({ name: '', plate: '', type: 'camion', driver_id: '', driver_name: '', imei: '' });
       load();
@@ -394,7 +396,7 @@ export default function Deliveries({ focusMode = false }: { focusMode?: boolean 
           driver_name: driverName || null,
         }),
       });
-      notify('Vehículo asignado al usuario.');
+      notify(t('list.vehicle_assigned'));
       setAssignVehicleModal(null);
       load();
     } catch (err) {
@@ -452,12 +454,10 @@ export default function Deliveries({ focusMode = false }: { focusMode?: boolean 
       {/* Cabecera */}
       <header className="dlv__hero">
         <div>
-          <p className="dlv__eyebrow">Operaciones · Logística</p>
-          <h1 className="dlv__title">Ruta GPS y entregas</h1>
+          <p className="dlv__eyebrow">{t('list.eyebrow')}</p>
+          <h1 className="dlv__title">{t('list.title')}</h1>
           <p className="dlv__subtitle">
-            {isDriver
-              ? 'Monitoreo en vivo con línea de proximidad hacia tu entrega.'
-              : 'Seguimiento y telemetría de entregas en tiempo real.'}
+            {isDriver ? t('list.subtitle_driver') : t('list.subtitle_manager')}
           </p>
         </div>
 
@@ -473,15 +473,15 @@ export default function Deliveries({ focusMode = false }: { focusMode?: boolean 
                 ? 'dlv__gps--pending'
                 : 'dlv__gps--error'
             }`}
-            title="Haga clic para sincronizar o recalibrar la posición GPS con alta exactitud"
+            title={t('list.gps_title')}
           >
             <Satellite aria-hidden="true" className="w-4 h-4" />
             <span className="dlv__gps-dot" aria-hidden="true" />
             {gpsStatus === 'activo'
-              ? `GPS activo ${gpsAccuracy ? `(±${gpsAccuracy} m)` : ''}`
+              ? (gpsAccuracy ? t('list.gps_active_accuracy', { accuracy: gpsAccuracy }) : t('list.gps_active'))
               : gpsStatus === 'pendiente'
-              ? 'Conectando GPS...'
-              : 'Reconectar GPS'}
+              ? t('list.gps_connecting')
+              : t('list.gps_reconnect')}
           </button>
 
           {canManage && (
@@ -494,7 +494,7 @@ export default function Deliveries({ focusMode = false }: { focusMode?: boolean 
               className="x-btn x-btn--primary"
             >
               <Plus aria-hidden="true" className="w-3.5 h-3.5" />
-              Vehículo
+              {t('list.new_vehicle')}
             </button>
           )}
         </div>
@@ -518,7 +518,7 @@ export default function Deliveries({ focusMode = false }: { focusMode?: boolean 
           loadError={loadError}
           initialFullscreen={focusMode}
           actions={orderActions}
-          onOpenOrder={(delivery) => navigate(`/pedidos/${delivery.order_id}`)}
+          onOpenOrder={(delivery) => navigate(`${user?.role === 'gerente' ? '/mercado/pedidos' : '/pedidos'}/${delivery.order_id}`)}
         />
 
         {/* Lista lateral de entregas (se oculta en el modo repartidor) */}

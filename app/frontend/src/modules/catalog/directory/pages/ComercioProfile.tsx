@@ -12,7 +12,7 @@ import { formatDate } from '../../../../shared/utils/constants';
 export default function ComercioProfile() {
   const { type, id } = useParams();
   const { push } = useNotifications();
-  const { t, i18n } = useTranslation('directory');
+  const { t, i18n } = useTranslation(['directory', 'common']);
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   
@@ -71,7 +71,7 @@ export default function ComercioProfile() {
     }
   };
 
-  if (loading) return <div className="p-8 text-center text-slate-500 font-medium">{t('loading_profile', { ns: 'common', defaultValue: 'Cargando perfil...' })}</div>;
+  if (loading) return <div className="p-8 text-center text-slate-500 font-medium">{t('loading_profile', { ns: 'common' })}</div>;
   if (!data || !data.profile) return <div className="p-8 text-center text-rose-500 font-bold">{t('profile_not_found')}</div>;
 
   const { profile, catalog } = data;
@@ -111,7 +111,7 @@ export default function ComercioProfile() {
           <div className="flex-1 text-center sm:text-left z-10 pb-2 sm:pb-4">
             <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white drop-shadow-sm">{profile.name}</h1>
             <p className="text-sm font-bold text-slate-600 dark:text-slate-300 mt-1">
-              {isSupplier ? t('supplier_wholesale', { ns: 'common', defaultValue: 'Proveedor Mayorista' }) : t('restaurant', { ns: 'common', defaultValue: 'Restaurante' })} • {profile.city || t('unknown_location', { ns: 'common', defaultValue: 'Ubicación Desconocida' })}
+              {isSupplier ? t('supplier_wholesale', { ns: 'common' }) : t('restaurant', { ns: 'common' })} • {profile.city || t('unknown_location', { ns: 'common' })}
             </p>
             {isSupplier && profile.rating && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/30 text-xs font-bold text-amber-700 dark:text-amber-400 mt-3">
@@ -123,7 +123,7 @@ export default function ComercioProfile() {
           
           <div className="flex gap-2 z-10 pb-4">
             <div className={`px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm flex items-center ${profile.is_active ? 'bg-slate-100 text-emerald-600 dark:bg-slate-800' : 'bg-rose-50 text-rose-600 dark:bg-rose-900/20'}`}>
-              {profile.is_active ? t('active', { ns: 'common', defaultValue: 'Activo' }) : t('inactive', { ns: 'common', defaultValue: 'Inactivo' })}
+              {profile.is_active ? t('active', { ns: 'common' }) : t('inactive', { ns: 'common' })}
             </div>
           </div>
         </div>
@@ -135,31 +135,31 @@ export default function ComercioProfile() {
         {/* Left Column: About & Reviews */}
         <div className="xl:col-span-1 space-y-6">
           <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
-            <h2 className="text-lg font-black text-slate-800 dark:text-white mb-4">{t('business_info', { ns: 'common', defaultValue: 'Información del Negocio' })}</h2>
+            <h2 className="text-lg font-black text-slate-800 dark:text-white mb-4">{t('business_info', { ns: 'common' })}</h2>
             <div className="space-y-4 text-sm text-slate-600 dark:text-slate-300">
               {profile.description && (
                 <p className="pb-4 border-b border-slate-100 dark:border-slate-800 leading-relaxed">{profile.description}</p>
               )}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-xs font-bold text-slate-400 uppercase mb-1">{t('nit', { ns: 'common', defaultValue: 'NIT' })}</p>
+                  <p className="text-xs font-bold text-slate-400 uppercase mb-1">{t('nit', { ns: 'common' })}</p>
                   <p className="font-medium text-slate-700 dark:text-slate-200">{profile.nit || '—'}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-slate-400 uppercase mb-1">{t('phone', { ns: 'common', defaultValue: 'Teléfono' })}</p>
+                  <p className="text-xs font-bold text-slate-400 uppercase mb-1">{t('phone', { ns: 'common' })}</p>
                   <p className="font-medium text-slate-700 dark:text-slate-200">{profile.phone || '—'}</p>
                 </div>
                 <div className="col-span-2">
-                  <p className="text-xs font-bold text-slate-400 uppercase mb-1">{t('email', { ns: 'common', defaultValue: 'Email' })}</p>
+                  <p className="text-xs font-bold text-slate-400 uppercase mb-1">{t('email', { ns: 'common' })}</p>
                   <p className="font-medium text-slate-700 dark:text-slate-200">{profile.email || '—'}</p>
                 </div>
                 <div className="col-span-2">
-                  <p className="text-xs font-bold text-slate-400 uppercase mb-1">{t('address', { ns: 'common', defaultValue: 'Dirección' })}</p>
+                  <p className="text-xs font-bold text-slate-400 uppercase mb-1">{t('address', { ns: 'common' })}</p>
                   <p className="font-medium text-slate-700 dark:text-slate-200">{profile.address || '—'}</p>
                 </div>
                 {isSupplier && profile.category && (
                   <div className="col-span-2">
-                    <p className="text-xs font-bold text-slate-400 uppercase mb-1">{t('category', { ns: 'common', defaultValue: 'Categoría' })}</p>
+                    <p className="text-xs font-bold text-slate-400 uppercase mb-1">{t('category', { ns: 'catalog' })}</p>
                     <span className="inline-block bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-lg font-bold text-slate-700 dark:text-slate-300">
                       {profile.category}
                     </span>

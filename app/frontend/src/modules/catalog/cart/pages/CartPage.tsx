@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, MapPin, Minus, Plus, Settings2, ShoppingBasket, Store, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useCart } from '../../../../shared/context/CartContext';
+import { useAuth } from '../../../../shared/context/AuthContext';
 import { useNotifications } from '../../../../shared/context/NotificationContext';
 import { api } from '../../../../shared/api/client';
 import { Order } from '../../../../shared/types';
@@ -14,11 +15,16 @@ import '../../Catalog.css';
 export default function CartPage() {
   const { items, setQuantity, remove, total, clear } = useCart();
   const { push } = useNotifications();
+  const { user } = useAuth();
   const navigate = useNavigate();
-  const { t } = useTranslation('cart');
+  const { t, i18n } = useTranslation('cart');
   const [notes, setNotes] = useState('');
   const [deliveryAddress, setDeliveryAddress] = useState('');
   const [submitting, setSubmitting] = useState(false);
+
+  const isGerente = user?.role === 'gerente';
+  const catalogPath = isGerente ? '/mercado/catalogo' : '/catalogo';
+  const ordersPath = isGerente ? '/mercado/pedidos' : '/pedidos';
 
   const groupBySupplier = () => {
     const map = new Map<number, typeof items>();
@@ -38,7 +44,7 @@ export default function CartPage() {
           .filter((i) => i.customization)
           .map((i) => `• ${i.product.name}: ${i.customization}`)
           .join('\n');
-        const finalNotes = [notes.trim(), itemCustomizations ? `Personalizaciones:\n${itemCustomizations}` : '']
+        const finalNotes = [notes.trim(), itemCustomizations ? `${t('customizations_note')}:\n${itemCustomizations}` : '']
           .filter(Boolean)
           .join('\n\n');
 
@@ -51,11 +57,11 @@ export default function CartPage() {
             items: list.map((i) => ({ product_id: i.product.id, quantity: i.quantity })),
           }),
         });
-        if (!order.id) throw new Error('No se pudo crear el pedido');
+        if (!order.id) throw new Error(t('create_error'));
       }
       push({ message: t('created', { count: groupBySupplier().length }), at: new Date().toISOString() });
       clear();
-      navigate('/pedidos');
+      navigate(ordersPath);
     } catch (err) {
       toast((err as Error).message, 'error');
     } finally {
@@ -70,7 +76,7 @@ export default function CartPage() {
           <div className="x-empty__icon"><ShoppingBasket aria-hidden="true" className="w-6 h-6" /></div>
           <p className="x-empty__title">{t('empty_title')}</p>
           <p className="x-empty__text">{t('empty_text')}</p>
-          <button type="button" onClick={() => navigate('/catalogo')} className="x-btn x-btn--primary">
+          <button type="button" onClick={() => navigate(catalogPath)} className="x-btn x-btn--primary">
             {t('go_catalog')}
           </button>
         </div>
@@ -88,7 +94,7 @@ export default function CartPage() {
             {t('subtitle', { items: items.length, suppliers: groupBySupplier().length })}
           </p>
         </div>
-        <button type="button" onClick={() => navigate('/catalogo')} className="x-btn">
+        <button type="button" onClick={() => navigate(catalogPath)} className="x-btn">
           <ArrowLeft aria-hidden="true" className="w-3.5 h-3.5" />
           {t('continue')}
         </button>
@@ -115,7 +121,7 @@ export default function CartPage() {
                     />
                     <div className="cart__item-info">
                       <p className="cart__item-name">{i.product.name}</p>
-                      <p className="cart__item-price">{formatMoney(i.product.price_per_unit)} / {i.product.unit}</p>
+                      <p className="cart__item-price">{formatMoney(i.product.price_per_unit, i18n.language)} / {i.product.unit}</p>
                       {i.customization && (
                         <span className="cart__custom">
                           <Settings2 aria-hidden="true" className="w-3 h-3" />
@@ -150,7 +156,7 @@ export default function CartPage() {
                           <Plus aria-hidden="true" />
                         </button>
                       </div>
-                      <span className="cart__subtotal">{formatMoney(i.product.price_per_unit * i.quantity)}</span>
+                      <span className="cart__subtotal">{formatMoney(i.product.price_per_unit * i.quantity, i18n.language)}</span>
                       <button
                         type="button"
                         onClick={() => remove(i.product.id)}
@@ -174,7 +180,7 @@ export default function CartPage() {
           <div className="cart__summary-body">
             <div className="cart__total">
               <span>{t('total')}</span>
-              <strong>{formatMoney(total)}</strong>
+              <strong>{formatMoney(total, i18n.language)}</strong>
             </div>
             <p className="cart__hint">{t('hint')}</p>
 

@@ -1,5 +1,12 @@
 {
   "directory_title": "Supplier Directory by Category",
+  "possible_clients_title": "Potential Clients",
+  "possible_clients_subtitle": "Directory of restaurants on the platform so you can offer your products.",
+  "loading_clients": "Loading clients...",
+  "fallback_category": "Restaurant",
+  "fallback_city": "City",
+  "no_clients": "No restaurants found.",
+  "key_supplies": "Key Supplies",
   "general": "General",
   "default_desc": "Supply provider for the food service sector.",
   "view_profile": "View Profile",
@@ -36,5 +43,28 @@
   "view_supplies": "View Supply Catalog",
   "explore_directory": "Explore Directory",
   "recommendation_based": "Recommendation based on cuisine category: {{category}}",
-  "dispatch_area": "Deliveries in Bucaramanga and Santander"
+  "dispatch_area": "Deliveries in Bucaramanga and Santander",
+  "gastronomy": "Gastronomy",
+  "recommended": {
+    "santander": {
+      "category": "Groceries, Oils & Dry Goods",
+      "badge": "98% compatible with your menu",
+      "for": "Vegetable oils, rice, base sauces and packaging with guaranteed morning delivery"
+    },
+    "oriente": {
+      "category": "Beef, Pork & Poultry",
+      "badge": "Recommended for BBQ & Grill",
+      "for": "Aged cuts, filleted chicken breasts, ribs and bulk bacon"
+    },
+    "cumbre": {
+      "category": "Dairy, Cheese & Baking",
+      "badge": "Ideal for Desserts & Brunch",
+      "for": "Mozzarella cheese, cream, artisanal butter and chocolate toppings"
+    },
+    "cosechas": {
+      "category": "Fruits, Vegetables & Herbs",
+      "badge": "Fresh Direct Harvest",
+      "for": "Hass avocados, cleaned vegetables, washed potatoes and selected citrus"
+    }
+  }
 }

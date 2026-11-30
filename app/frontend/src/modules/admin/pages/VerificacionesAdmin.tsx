@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import i18n from '../../../shared/i18n';
 import { api, getApiOrigin, getToken } from '../../../shared/api/client';
 import Modal from '../../../shared/ui/Modal';
 import {
@@ -13,13 +15,20 @@ import {
   formatBytes,
 } from '../../../shared/utils/verification';
 
-const TABS: Array<{ key: VerificationStatus | 'todas'; label: string }> = [
-  { key: 'pendiente', label: 'Pendientes' },
-  { key: 'subsanacion', label: 'Correcciones' },
-  { key: 'rechazado', label: 'Rechazadas' },
-  { key: 'verificado', label: 'Verificadas' },
-  { key: 'todas', label: 'Todas' },
+const TABS: Array<{ key: VerificationStatus | 'todas'; labelKey: string }> = [
+  { key: 'pendiente', labelKey: 'verifications.tabs.pending' },
+  { key: 'subsanacion', labelKey: 'verifications.tabs.correction' },
+  { key: 'rechazado', labelKey: 'verifications.tabs.rejected' },
+  { key: 'verificado', labelKey: 'verifications.tabs.verified' },
+  { key: 'todas', labelKey: 'verifications.tabs.all' },
 ];
+
+const STATUS_I18N_KEY: Record<VerificationStatus, string> = {
+  pendiente: 'verifications.status.pending',
+  subsanacion: 'verifications.status.correction',
+  verificado: 'verifications.status.verified',
+  rechazado: 'verifications.status.rejected',
+};
 
 const DOC_ORDER = ['rut', 'camara_comercio', 'cedula_representante'];
 
@@ -27,7 +36,7 @@ function formatDate(value?: string | null): string {
   if (!value) return '—';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '—';
-  return date.toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' });
+  return date.toLocaleString(i18n.language === 'en' ? 'en-US' : 'es-CO', { dateStyle: 'medium', timeStyle: 'short' });
 }
 
 function daysWaiting(value?: string | null): string {
@@ -41,11 +50,11 @@ function daysWaiting(value?: string | null): string {
   return `${days} d`;
 }
 
-function entityLabel(kind: string): string {
-  return kind === 'restaurante' ? 'Restaurante' : 'Proveedor';
-}
-
 export default function VerificacionesAdmin() {
+  const { t } = useTranslation('admin');
+  const entityLabel = (kind: string) =>
+    kind === 'restaurante' ? t('common.restaurant') : t('common.supplier');
+
   const [tab, setTab] = useState<VerificationStatus | 'todas'>('pendiente');
   const [query, setQuery] = useState('');
   const [items, setItems] = useState<VerificationRequestSummary[]>([]);
@@ -90,11 +99,11 @@ export default function VerificacionesAdmin() {
       setItems(data.items ?? []);
       setTotal(data.total ?? 0);
     } catch (err) {
-      setListError((err as Error).message || 'No se pudieron cargar las solicitudes.');
+      setListError((err as Error).message || t('verifications.error.load_list'));
     } finally {
       setLoading(false);
     }
-  }, [tab, query]);
+  }, [tab, query, t]);
 
   useEffect(() => {
     void loadSummary();
@@ -122,7 +131,7 @@ export default function VerificacionesAdmin() {
       setDetail(data);
       setReason(data.entity.verification_reason ?? '');
     } catch (err) {
-      setDetailError((err as Error).message || 'No se pudo abrir el expediente.');
+      setDetailError((err as Error).message || t('verifications.error.open_detail'));
     } finally {
       setDetailLoading(false);
     }
@@ -159,14 +168,14 @@ export default function VerificacionesAdmin() {
         `${getApiOrigin()}/api/verification/requests/${kind}/${id}/documents/${doc.doc_type}`,
         { headers: token ? { Authorization: `Bearer ${token}` } : {} }
       );
-      if (!res.ok) throw new Error('No se pudo abrir el documento');
+      if (!res.ok) throw new Error(t('verifications.error.open_document'));
       const blob = await res.blob();
       closePreview();
       const url = URL.createObjectURL(blob);
       previewUrlRef.current = url;
       setPreview({ url, mime: doc.mime_type, name: doc.file_name });
     } catch (err) {
-      setDetailError((err as Error).message || 'No se pudo abrir el documento.');
+      setDetailError((err as Error).message || t('verifications.error.open_document_fallback'));
     } finally {
       setPreviewLoading(false);
     }
@@ -175,7 +184,7 @@ export default function VerificacionesAdmin() {
   const submitDecision = async () => {
     if (!selected || !pendingDecision) return;
     if (pendingDecision !== 'aprobar' && reason.trim().length < 5) {
-      setDetailError('Explica el motivo (mínimo 5 caracteres).');
+      setDetailError(t('verifications.error.reason_short'));
       return;
     }
     setSaving(true);
@@ -187,15 +196,15 @@ export default function VerificacionesAdmin() {
       });
       setNotice(
         pendingDecision === 'aprobar'
-          ? 'Cuenta aprobada: ya puede iniciar sesión.'
+          ? t('verifications.notice.approved')
           : pendingDecision === 'rechazar'
-          ? 'Solicitud rechazada y solicitante notificado.'
-          : 'Corrección solicitada y solicitante notificado.'
+          ? t('verifications.notice.rejected')
+          : t('verifications.notice.correction')
       );
       setPendingDecision(null);
       await refreshAll();
     } catch (err) {
-      setDetailError((err as Error).message || 'No se pudo guardar la decisión.');
+      setDetailError((err as Error).message || t('verifications.error.save_decision'));
     } finally {
       setSaving(false);
     }
@@ -216,7 +225,7 @@ export default function VerificacionesAdmin() {
       );
       setDetail(data);
     } catch (err) {
-      setDetailError((err as Error).message || 'No se pudo guardar la nota.');
+      setDetailError((err as Error).message || t('verifications.error.save_note'));
     } finally {
       setSaving(false);
     }
@@ -234,9 +243,9 @@ export default function VerificacionesAdmin() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">Verificación de cuentas</h1>
+          <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">{t('verifications.title')}</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Back office para validar que restaurantes y proveedores existan legalmente antes de operar.
+            {t('verifications.subtitle')}
           </p>
         </div>
         <button
@@ -244,7 +253,7 @@ export default function VerificacionesAdmin() {
           onClick={() => void refreshAll()}
           className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
         >
-          Actualizar
+          {t('common.refresh')}
         </button>
       </div>
 
@@ -265,7 +274,7 @@ export default function VerificacionesAdmin() {
               <div className="flex items-center gap-1.5">
                 <span className={`h-2 w-2 rounded-full ${meta.dot}`} />
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  {meta.label}
+                  {t(STATUS_I18N_KEY[key], { defaultValue: meta.label })}
                 </span>
               </div>
               <p className="mt-1 text-xl font-black text-slate-900 dark:text-white">{summary[key] ?? 0}</p>
@@ -287,14 +296,14 @@ export default function VerificacionesAdmin() {
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
               }`}
             >
-              {item.label}
+              {t(item.labelKey)}
             </button>
           ))}
         </div>
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Buscar por nombre, NIT o correo…"
+          placeholder={t('verifications.search_placeholder')}
           className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 transition focus:outline-none focus:ring-2 focus:ring-brand/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white sm:w-72"
         />
       </div>
@@ -308,9 +317,9 @@ export default function VerificacionesAdmin() {
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center justify-between border-b border-slate-100 px-4 py-2.5 dark:border-slate-800">
           <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Solicitudes ({total})
+            {t('verifications.list.title', { count: total })}
           </p>
-          <p className="text-[11px] text-slate-400">Haz clic en una fila para revisar el expediente</p>
+          <p className="text-[11px] text-slate-400">{t('verifications.list.hint')}</p>
         </div>
 
         {loading ? (
@@ -321,9 +330,9 @@ export default function VerificacionesAdmin() {
           </div>
         ) : items.length === 0 ? (
           <div className="px-4 py-12 text-center">
-            <p className="text-sm font-bold text-slate-700 dark:text-slate-200">No hay solicitudes en este estado.</p>
+            <p className="text-sm font-bold text-slate-700 dark:text-slate-200">{t('verifications.list.empty')}</p>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              {query ? 'Prueba con otra búsqueda.' : 'Cuando alguien se registre aparecerá aquí.'}
+              {query ? t('verifications.list.empty_search') : t('verifications.list.empty_initial')}
             </p>
           </div>
         ) : (
@@ -331,13 +340,13 @@ export default function VerificacionesAdmin() {
             <table className="w-full min-w-[720px] text-left text-xs">
               <thead className="bg-slate-50 text-[10px] uppercase tracking-wider text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
                 <tr>
-                  <th className="px-4 py-2 font-bold">Empresa</th>
-                  <th className="px-4 py-2 font-bold">Tipo</th>
-                  <th className="px-4 py-2 font-bold">NIT</th>
-                  <th className="px-4 py-2 font-bold">Documentos</th>
-                  <th className="px-4 py-2 font-bold">Enviada</th>
-                  <th className="px-4 py-2 font-bold">Espera</th>
-                  <th className="px-4 py-2 font-bold">Estado</th>
+                  <th className="px-4 py-2 font-bold">{t('verifications.list.company')}</th>
+                  <th className="px-4 py-2 font-bold">{t('verifications.list.type')}</th>
+                  <th className="px-4 py-2 font-bold">{t('common.nit')}</th>
+                  <th className="px-4 py-2 font-bold">{t('verifications.list.documents')}</th>
+                  <th className="px-4 py-2 font-bold">{t('verifications.list.submitted')}</th>
+                  <th className="px-4 py-2 font-bold">{t('verifications.list.waiting')}</th>
+                  <th className="px-4 py-2 font-bold">{t('common.status')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -352,7 +361,7 @@ export default function VerificacionesAdmin() {
                       <td className="px-4 py-2.5">
                         <p className="font-bold text-slate-900 dark:text-white">{item.name}</p>
                         <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
-                          {item.email || 'Sin correo'} · {item.city || 'Sin ciudad'}
+                          {item.email || t('verifications.list.no_email')} · {item.city || t('verifications.list.no_city')}
                         </p>
                       </td>
                       <td className="px-4 py-2.5 text-slate-600 dark:text-slate-300">{entityLabel(item.entity_type)}</td>
@@ -378,7 +387,7 @@ export default function VerificacionesAdmin() {
                       </td>
                       <td className="px-4 py-2.5">
                         <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${meta.badge}`}>
-                          {meta.label}
+                          {t(STATUS_I18N_KEY[item.verification_status], { defaultValue: meta.label })}
                         </span>
                       </td>
                     </tr>
@@ -415,21 +424,30 @@ export default function VerificacionesAdmin() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                    NIT {detail.entity.nit || '—'} · {detail.entity.city || '—'} ·{' '}
-                    {detail.entity.category || 'Sin categoría'}
+                    {t('verifications.detail.identity_line', {
+                      nit: detail.entity.nit || '—',
+                      city: detail.entity.city || '—',
+                      category: detail.entity.category || t('verifications.detail.no_category'),
+                    })}
                   </p>
                   <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-                    Dirección: {detail.entity.address || '—'}
+                    {t('verifications.detail.address_line', { address: detail.entity.address || '—' })}
                   </p>
                   <p className="text-xs text-slate-600 dark:text-slate-300">
-                    Representante: {detail.entity.legal_rep_name || '—'} · CC {detail.entity.legal_rep_document || '—'}
+                    {t('verifications.detail.representative_line', {
+                      name: detail.entity.legal_rep_name || '—',
+                      doc: detail.entity.legal_rep_document || '—',
+                    })}
                   </p>
                   <p className="text-xs text-slate-600 dark:text-slate-300">
-                    Contacto: {detail.entity.email || '—'} · {detail.entity.phone || '—'}
+                    {t('verifications.detail.contact_line', {
+                      email: detail.entity.email || '—',
+                      phone: detail.entity.phone || '—',
+                    })}
                   </p>
                 </div>
                 <span className={`rounded-full px-3 py-1 text-xs font-bold ${VERIFICATION_STATUS_META[status].badge}`}>
-                  {VERIFICATION_STATUS_META[status].label}
+                  {t(STATUS_I18N_KEY[status], { defaultValue: VERIFICATION_STATUS_META[status].label })}
                 </span>
               </div>
 
@@ -441,7 +459,7 @@ export default function VerificacionesAdmin() {
                       : 'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300'
                   }`}
                 >
-                  {detail.checks.nit_valid ? 'NIT con DV válido' : 'NIT inválido'}
+                  {detail.checks.nit_valid ? t('verifications.checks.nit_valid') : t('verifications.checks.nit_invalid')}
                 </span>
                 <span
                   className={`rounded-lg px-2 py-1 text-[10px] font-bold ${
@@ -450,23 +468,25 @@ export default function VerificacionesAdmin() {
                       : 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300'
                   }`}
                 >
-                  {detail.checks.documents_complete ? 'Expediente completo' : `Faltan ${detail.missing.length} documento(s)`}
+                  {detail.checks.documents_complete
+                    ? t('verifications.checks.complete')
+                    : t('verifications.checks.missing', { count: detail.missing.length })}
                 </span>
                 {detail.checks.nit_duplicate_other_type && (
                   <span className="rounded-lg bg-amber-100 px-2 py-1 text-[10px] font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
-                    NIT repetido en otro tipo de cuenta
+                    {t('verifications.checks.nit_duplicate')}
                   </span>
                 )}
                 {detail.checks.email_duplicate_count > 0 && (
                   <span className="rounded-lg bg-amber-100 px-2 py-1 text-[10px] font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
-                    Correo en {detail.checks.email_duplicate_count} registro(s) más
+                    {t('verifications.checks.email_duplicate', { count: detail.checks.email_duplicate_count })}
                   </span>
                 )}
               </div>
 
               {detail.entity.verification_reason && (
                 <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
-                  <span className="font-bold">Última observación: </span>
+                  <span className="font-bold">{t('verifications.detail.last_observation')}</span>
                   {detail.entity.verification_reason}
                 </div>
               )}
@@ -474,7 +494,7 @@ export default function VerificacionesAdmin() {
               {/* Expediente */}
               <div className="rounded-xl border border-slate-200 dark:border-slate-700">
                 <p className="border-b border-slate-100 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                  Documentos
+                  {t('verifications.list.documents')}
                 </p>
                 <ul className="divide-y divide-slate-100 dark:divide-slate-800">
                   {DOC_ORDER.map((docType) => {
@@ -483,10 +503,10 @@ export default function VerificacionesAdmin() {
                       <li key={docType} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5">
                         <div className="min-w-0">
                           <p className="text-xs font-bold text-slate-800 dark:text-slate-100">
-                            {VERIFICATION_DOC_LABELS[docType] || docType}
+                            {t(`verifications.doc.${docType}`, { defaultValue: VERIFICATION_DOC_LABELS[docType] || docType })}
                           </p>
                           <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
-                            {doc ? `${doc.file_name} · ${formatBytes(doc.size_bytes)} · ${formatDate(doc.uploaded_at)}` : 'No cargado'}
+                            {doc ? `${doc.file_name} · ${formatBytes(doc.size_bytes)} · ${formatDate(doc.uploaded_at)}` : t('verifications.detail.not_uploaded')}
                           </p>
                         </div>
                         {doc && (
@@ -495,7 +515,7 @@ export default function VerificacionesAdmin() {
                             onClick={() => void loadPreview(detail.entity_type, detail.entity.id, doc)}
                             className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
                           >
-                            {previewLoading ? 'Abriendo…' : 'Ver'}
+                            {previewLoading ? t('verifications.detail.opening') : t('common.view')}
                           </button>
                         )}
                       </li>
@@ -512,11 +532,11 @@ export default function VerificacionesAdmin() {
                         onClick={closePreview}
                         className="text-[11px] font-bold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
                       >
-                        Cerrar vista
+                        {t('verifications.detail.close_preview')}
                       </button>
                     </div>
                     {preview.mime === 'application/pdf' ? (
-                      <iframe title="Documento" src={preview.url} className="h-80 w-full rounded-lg border border-slate-200 dark:border-slate-700" />
+                      <iframe title={t('verifications.detail.document_title')} src={preview.url} className="h-80 w-full rounded-lg border border-slate-200 dark:border-slate-700" />
                     ) : (
                       <img
                         src={preview.url}
@@ -531,7 +551,7 @@ export default function VerificacionesAdmin() {
               {/* Solicitantes */}
               <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-700">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Usuarios de la cuenta
+                  {t('verifications.detail.account_users')}
                 </p>
                 <ul className="mt-1.5 space-y-1">
                   {detail.users.map((user) => (
@@ -540,12 +560,12 @@ export default function VerificacionesAdmin() {
                         {user.name} · @{user.username}
                       </span>
                       <span className="text-slate-500 dark:text-slate-400">
-                        {user.email || 'sin correo'} · {user.is_active ? 'activo' : 'bloqueado'}
+                        {user.email || t('verifications.detail.no_email_lower')} · {user.is_active ? t('verifications.detail.active_lower') : t('verifications.detail.blocked')}
                       </span>
                     </li>
                   ))}
                   {detail.users.length === 0 && (
-                    <li className="text-[11px] text-slate-500 dark:text-slate-400">Sin usuarios asociados.</li>
+                    <li className="text-[11px] text-slate-500 dark:text-slate-400">{t('verifications.detail.no_users')}</li>
                   )}
                 </ul>
               </div>
@@ -553,7 +573,7 @@ export default function VerificacionesAdmin() {
               {/* Historial */}
               <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-700">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Historial
+                  {t('verifications.detail.history')}
                 </p>
                 <ul className="mt-1.5 space-y-1.5">
                   {detail.events.map((event) => (
@@ -563,12 +583,12 @@ export default function VerificacionesAdmin() {
                       {event.reason ? ` · ${event.reason}` : ''}
                       <span className="text-slate-400">
                         {' '}
-                        · {event.actor_name || 'sistema'} · {formatDate(event.created_at)}
+                        · {event.actor_name || t('common.system_lower')} · {formatDate(event.created_at)}
                       </span>
                     </li>
                   ))}
                   {detail.events.length === 0 && (
-                    <li className="text-[11px] text-slate-500 dark:text-slate-400">Sin movimientos todavía.</li>
+                    <li className="text-[11px] text-slate-500 dark:text-slate-400">{t('verifications.detail.no_events')}</li>
                   )}
                 </ul>
               </div>
@@ -577,13 +597,13 @@ export default function VerificacionesAdmin() {
               {canDecide && (
                 <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-700">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Decisión de verificación
+                    {t('verifications.decision.title')}
                   </p>
                   <textarea
                     value={reason}
                     onChange={(event) => setReason(event.target.value)}
                     rows={2}
-                    placeholder="Motivo u observaciones (obligatorio al rechazar o pedir correcciones)…"
+                    placeholder={t('verifications.decision.placeholder')}
                     className="mt-2 w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs text-slate-800 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
                   />
 
@@ -591,10 +611,10 @@ export default function VerificacionesAdmin() {
                     <div className="mt-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs dark:border-amber-500/40 dark:bg-amber-500/10">
                       <p className="font-bold text-amber-900 dark:text-amber-200">
                         {pendingDecision === 'aprobar'
-                          ? '¿Confirmas la aprobación? La cuenta podrá iniciar sesión de inmediato.'
+                          ? t('verifications.decision.confirm_approve')
                           : pendingDecision === 'rechazar'
-                          ? '¿Confirmas el rechazo? El solicitante recibirá el motivo por correo.'
-                          : '¿Confirmas solicitar correcciones? El solicitante recibirá el enlace para volver a cargar documentos.'}
+                          ? t('verifications.decision.confirm_reject')
+                          : t('verifications.decision.confirm_correction')}
                       </p>
                       <div className="mt-2 flex gap-2">
                         <button
@@ -609,7 +629,7 @@ export default function VerificacionesAdmin() {
                               : 'bg-amber-600 hover:bg-amber-700'
                           }`}
                         >
-                          {saving ? 'Guardando…' : 'Confirmar'}
+                          {saving ? t('verifications.decision.saving') : t('verifications.decision.confirm')}
                         </button>
                         <button
                           type="button"
@@ -617,7 +637,7 @@ export default function VerificacionesAdmin() {
                           disabled={saving}
                           className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-600 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
                         >
-                          Cancelar
+                          {t('common.cancel')}
                         </button>
                       </div>
                     </div>
@@ -628,23 +648,23 @@ export default function VerificacionesAdmin() {
                         onClick={() => setPendingDecision('aprobar')}
                         disabled={!detail.checks.documents_complete}
                         className="rounded-xl bg-emerald-600 py-2 text-xs font-bold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
-                        title={detail.checks.documents_complete ? 'Aprobar cuenta' : 'Faltan documentos'}
+                        title={detail.checks.documents_complete ? t('verifications.decision.approve_title') : t('verifications.decision.missing_documents_title')}
                       >
-                        Aprobar
+                        {t('verifications.decision.approve')}
                       </button>
                       <button
                         type="button"
                         onClick={() => setPendingDecision('subsanar')}
                         className="rounded-xl bg-amber-600 py-2 text-xs font-bold text-white transition hover:bg-amber-700"
                       >
-                        Pedir corrección
+                        {t('verifications.decision.request_correction')}
                       </button>
                       <button
                         type="button"
                         onClick={() => setPendingDecision('rechazar')}
                         className="rounded-xl bg-rose-600 py-2 text-xs font-bold text-white transition hover:bg-rose-700"
                       >
-                        Rechazar
+                        {t('verifications.decision.reject')}
                       </button>
                     </div>
                   )}
@@ -654,13 +674,13 @@ export default function VerificacionesAdmin() {
               {/* Nota interna */}
               <div className="rounded-xl border border-dashed border-slate-300 p-3 dark:border-slate-700">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Nota interna (no se envía al solicitante)
+                  {t('verifications.note.title')}
                 </p>
                 <div className="mt-2 flex gap-2">
                   <input
                     value={note}
                     onChange={(event) => setNote(event.target.value)}
-                    placeholder="ej. Llamé al representante y confirmó el RUT"
+                    placeholder={t('verifications.note.placeholder')}
                     className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
                   />
                   <button
@@ -669,7 +689,7 @@ export default function VerificacionesAdmin() {
                     disabled={saving || note.trim().length < 2}
                     className="rounded-xl bg-slate-800 px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-900 disabled:opacity-50 dark:bg-slate-700 dark:hover:bg-slate-600"
                   >
-                    Guardar
+                    {t('common.save')}
                   </button>
                 </div>
               </div>

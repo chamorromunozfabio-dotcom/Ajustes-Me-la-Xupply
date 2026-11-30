@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import type { LandingInteractions } from '../hooks';
 
 type Props = Pick<LandingInteractions, 'content' | 'typewriterText' | 'currentStep' | 'autoStep' | 'simulatedDeliverySuccess' | 'handleManualStep' | 'handleToggleAuto' | 'handleSimulateFastForward' | 'handleCardMouseMove' | 'handleCardMouseLeave'>;
 
 export function LandingHero({ content, typewriterText, currentStep, autoStep, simulatedDeliverySuccess, handleManualStep, handleToggleAuto, handleSimulateFastForward, handleCardMouseMove, handleCardMouseLeave }: Props) {
+  const { t } = useTranslation('ui');
   const { hero, statuses } = content;
   const appearance = content.appearance;
   const status = statuses[currentStep] ?? statuses[0];
@@ -194,10 +196,10 @@ export function LandingHero({ content, typewriterText, currentStep, autoStep, si
                     className="btn ghost sm"
                     style={{ fontSize: '0.76rem', padding: '3px 10px' }}
                     aria-pressed={!autoStep}
-                    aria-label={autoStep ? 'Pausar animación automática' : 'Reanudar animación automática'}
-                    title="Controla el avance automático del estado de la entrega"
+                    aria-label={autoStep ? t('landingControls.pauseAria') : t('landingControls.resumeAria')}
+                    title={t('landingControls.autoTitle')}
                   >
-                    {autoStep ? '⏸ Pausar' : '▶ Reanudar'}
+                    {autoStep ? t('landingControls.pause') : t('landingControls.resume')}
                   </button>
                   <button
                     type="button"

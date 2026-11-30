@@ -1,4 +1,5 @@
 import { Bell, Home, Menu, Moon, Package, Search, ShoppingCart } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { getShellAppearanceStyle } from '../../../shared/lib/shellAppearance';
 import { isExternalHttpUrl } from '../../../shared/lib/safeValues';
 import type { ShellContent } from '../../../shared/lib/shellContent';
@@ -8,6 +9,7 @@ interface Props {
 }
 
 export function ShellPreview({ content }: Props) {
+  const { t } = useTranslation('admin');
   const { brand, appearance, visibility, notice } = content;
   const logo = isExternalHttpUrl(brand.logoImageUrl) ? brand.logoImageUrl : '';
 
@@ -32,9 +34,9 @@ export function ShellPreview({ content }: Props) {
           </div>
           {visibility.showTopNav ? (
             <div className="sp__nav">
-              <span className="sp__active">{content.labels.home || 'Inicio'}</span>
-              <span>{content.labels.catalog || 'Catálogo'}</span>
-              <span>{content.labels.orders || 'Pedidos'}</span>
+              <span className="sp__active">{content.labels.home || t('content.labels.home')}</span>
+              <span>{content.labels.catalog || t('content.labels.catalog')}</span>
+              <span>{content.labels.orders || t('content.labels.orders')}</span>
             </div>
           ) : null}
           <div className="sp__actions">
@@ -42,18 +44,18 @@ export function ShellPreview({ content }: Props) {
             {visibility.showNotifications ? <i><Bell size={11} /></i> : null}
             {visibility.showLanguage ? <i>ES</i> : null}
             {visibility.showTheme ? <i><Moon size={11} /></i> : null}
-            <b>{content.labels.menu || 'Menú'}</b>
+            <b>{content.labels.menu || t('content.labels.menu')}</b>
           </div>
         </div>
 
         <div className="sp__body">
-          <p className="sp__eyebrow">Vista de la app para cualquier rol</p>
+          <p className="sp__eyebrow">{t('content.preview_section.shell_eyebrow')}</p>
           <div className="sp__card">
-            <b>Pedidos recientes</b>
-            <span>Los colores del encabezado, fondo y botones se aplican en todas las vistas.</span>
+            <b>{t('content.preview_section.recent_orders')}</b>
+            <span>{t('content.preview_section.shell_note')}</span>
             <div className="sp__buttons">
-              <i className="sp__button">{content.labels.orders || 'Pedidos'}</i>
-              <i className="sp__button sp__button--ghost">{content.labels.cart || 'Carrito'}</i>
+              <i className="sp__button">{content.labels.orders || t('content.labels.orders')}</i>
+              <i className="sp__button sp__button--ghost">{content.labels.cart || t('content.labels.cart')}</i>
             </div>
           </div>
           <div className="sp__swatches">
@@ -71,10 +73,10 @@ export function ShellPreview({ content }: Props) {
 
         {visibility.showBottomNav ? (
           <div className="sp__bottom">
-            <span className="sp__bottom-active"><Home size={10} /> {content.labels.dashboard || 'Dashboard'}</span>
-            <span><Search size={10} /> {content.labels.catalog || 'Catálogo'}</span>
-            <span><Package size={10} /> {content.labels.orders || 'Pedidos'}</span>
-            <span><Menu size={10} /> {content.labels.menu || 'Menú'}</span>
+            <span className="sp__bottom-active"><Home size={10} /> {content.labels.dashboard || t('content.labels.dashboard')}</span>
+            <span><Search size={10} /> {content.labels.catalog || t('content.labels.catalog')}</span>
+            <span><Package size={10} /> {content.labels.orders || t('content.labels.orders')}</span>
+            <span><Menu size={10} /> {content.labels.menu || t('content.labels.menu')}</span>
           </div>
         ) : null}
       </div>

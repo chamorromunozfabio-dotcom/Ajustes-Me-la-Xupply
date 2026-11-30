@@ -1,0 +1,62 @@
+{
+  "title": "Inventario",
+  "radar_link": "📡 Radar de Stock",
+  "new_item": "+ Nuevo ítem",
+  "alerts": "Alertas de stock ({{count}})",
+  "ai_title": "Predicción IA de inventario",
+  "urgency": "Urgencia",
+  "trend": "Tendencia",
+  "recommend_order": "Pide ~{{qty}} {{unit}}",
+  "prediction": {
+    "urgency": {
+      "high": "alta",
+      "medium": "media",
+      "low": "baja"
+    },
+    "trend": {
+      "increasing": "creciente",
+      "decreasing": "decreciente",
+      "stable": "estable"
+    }
+  },
+  "table": {
+    "item": "Ítem",
+    "category": "Categoría",
+    "stock": "Stock",
+    "minimum": "Mínimo",
+    "status": "Estado",
+    "cost": "Costo",
+    "actions": "Acciones"
+  },
+  "empty": "Sin ítems de inventario.",
+  "modal_title": "Nuevo ítem de inventario",
+  "fields": {
+    "name": "Nombre",
+    "category": "Categoría",
+    "unit": "Unidad",
+    "current_stock": "Stock actual",
+    "min_stock": "Stock mínimo",
+    "max_stock": "Stock máximo",
+    "cost_per_unit": "Costo por unidad"
+  },
+  "units": {
+    "kg": "kg",
+    "libra": "Libra",
+    "unidad": "Unidad",
+    "litro": "Litro"
+  },
+  "save": "Guardar",
+  "status": {
+    "critical": "Crítico",
+    "low": "Bajo",
+    "normal": "Normal"
+  },
+  "movement": {
+    "entrada": "entrada",
+    "salida": "salida"
+  },
+  "feedback": {
+    "movement": "Movimiento {{type}} registrado",
+    "created": "Ítem de inventario creado"
+  }
+}

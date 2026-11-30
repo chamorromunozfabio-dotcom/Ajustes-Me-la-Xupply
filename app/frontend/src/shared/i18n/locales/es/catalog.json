@@ -25,6 +25,8 @@
   "units_available": "{{count}} uds disponibles",
   "min_order": "Mínimo {{count}}",
   "out_of_stock": "Agotado",
+  "general": "General",
+  "available": "Disp",
   "add": "Agregar",
   "customize": "Personalizar y agregar",
   "edit_product": "Editar producto",
@@ -190,6 +192,9 @@
   "all_suppliers": "Todos los proveedores",
   "no_category": "Sin categoría",
   "wholesale_price": "Precio mayorista",
+  "packaging_label": "Empaque",
+  "packaging_standard": "Empaque estándar",
+  "customized_added": "¡{{name}} personalizado agregado al carrito!",
   "quantity": "Cantidad",
   "only_managers_buy": "Solo los gerentes pueden comprar"
 }

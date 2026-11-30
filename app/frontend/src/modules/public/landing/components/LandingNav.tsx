@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import Logo from '../../../../shared/ui/Logo';
 import type { LandingContent } from '../../../../shared/lib/landingContent';
 
 export function LandingNav({ content }: { content: LandingContent }) {
+  const { t } = useTranslation('ui');
   const { nav } = content;
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
@@ -46,7 +48,7 @@ export function LandingNav({ content }: { content: LandingContent }) {
           <button
             type="button"
             className="nav-toggle"
-            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-label={menuOpen ? t('landingControls.closeMenu') : t('landingControls.openMenu')}
             aria-expanded={menuOpen}
             aria-controls="landing-nav-links"
             onClick={() => setMenuOpen((open) => !open)}

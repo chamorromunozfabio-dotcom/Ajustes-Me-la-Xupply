@@ -21,5 +21,16 @@
   "notes_placeholder": "Instrucciones especiales de entrega",
   "creating": "Creando pedido...",
   "create": "Crear pedido",
-  "created": "Pedido creado para {{count}} proveedor(es)"
+  "created": "Pedido creado para {{count}} proveedor(es)",
+  "create_error": "No se pudo crear el pedido",
+  "customizations_note": "Personalizaciones",
+  "close": "Cerrar carrito",
+  "selected_items": "{{count}} artículo(s) seleccionados",
+  "explore_catalog": "Explorar catálogo",
+  "fields_title": "Detalles de entrega",
+  "subtotal": "Subtotal productos",
+  "shipping_label": "Logística y transporte",
+  "shipping_value": "Coordinado en ruta",
+  "submitting": "Transmitiendo Pedido...",
+  "confirm": "Confirmar y Despachar Pedido"
 }

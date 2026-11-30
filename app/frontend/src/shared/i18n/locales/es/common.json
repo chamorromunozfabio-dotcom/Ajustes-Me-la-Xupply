@@ -33,6 +33,7 @@
     "brand_supplier": "Portal Proveedor (Mayorista)",
     "brand_driver": "App Domiciliario",
     "brand_restaurant": "Plataforma Gastronómica B2B",
+    "brand_verifier": "Back office · Verificación",
     "main_modules": "Módulos Principales",
     "ops_supply": "Operaciones & Cadena de Suministro",
     "stock_radar": "Radar de Stock",
@@ -73,6 +74,15 @@
     "es": "Español",
     "en": "English"
   },
+  "drawer": {
+    "close_menu": "Cerrar menú lateral",
+    "toggle_theme": "Alternar modo oscuro",
+    "badge_live": "EN VIVO",
+    "badge_bid": "OFERTAR",
+    "badge_radar": "RADAR",
+    "badge_fleet": "FLOTA",
+    "badge_team": "EQUIPO"
+  },
   "role": {
     "gerente": "Gerente Restaurante",
     "proveedor_admin": "Proveedor Mayorista",
@@ -80,6 +90,12 @@
     "admin": "Administrador",
     "verificador": "Verificador",
     "tecnico": "Técnico"
+  },
+  "role_description": {
+    "admin": "Acceso total al sistema: configuracion, metricas, usuarios",
+    "gerente": "Gestion de pedidos, reportes y facturacion",
+    "proveedor_admin": "Catalogo digital, recepcion de pedidos y despachos",
+    "domiciliario": "Rutas asignadas, entregas y GPS"
   },
   "hub": {
     "title": "Centro de Módulos & Panel",
@@ -105,7 +121,21 @@
     "clear": "Limpiar",
     "empty": "No hay notificaciones",
     "unread": "Sin leer",
-    "dismiss": "Eliminar notificación"
+    "dismiss": "Eliminar notificación",
+    "events": {
+      "order_updated": "Un pedido fue actualizado",
+      "inventory_alert": "Alerta de inventario",
+      "radar_alert": "Radar: \"{{item}}\" en nivel {{level}}",
+      "radar_suggestion": " — sugieren {{qty}}{{unit}}",
+      "radar_critical": "CRÍTICO",
+      "radar_low": "BAJO",
+      "supply": "insumo",
+      "radar_offer": "Oferta entrante en el Radar: \"{{item}}\"",
+      "audit_entry": "Movimiento: {{who}} realizó \"{{action}}\" en {{entity}}",
+      "user": "Usuario",
+      "activity": "actividad",
+      "system": "sistema"
+    }
   },
   "settings": {
     "title": "Configuración & Sistema",
@@ -118,6 +148,7 @@
   "common": {
     "toggle_dark_mode": "Alternar modo oscuro"
   },
+  "loading": "Cargando…",
   "decrease_qty": "Disminuir cantidad",
   "increase_qty": "Aumentar cantidad",
   "qty_to_order": "Cantidad a ordenar",
@@ -135,5 +166,80 @@
   "nit": "NIT",
   "phone": "Teléfono",
   "email": "Email",
-  "address": "Dirección"
+  "address": "Dirección",
+  "category": "Categoría",
+  "errors": {
+    "backend_500": "Error 500 (Vercel): la función backend falló al invocarse."
+  },
+  "not_found": {
+    "title": "Esta página no existe",
+    "description": "Puede que el enlace esté mal escrito o que la sección se haya movido.",
+    "home": "Ir al inicio",
+    "login": "Iniciar sesión"
+  },
+  "ai_assistant": {
+    "title": "Xupply IA",
+    "greeting": "Hola, soy Xupply IA. ¿En qué te ayudo hoy?",
+    "plan": "Plan simulado:",
+    "plan_basico": "Básico",
+    "plan_medio": "Medio",
+    "plan_premium": "Premium",
+    "typing": "Escribiendo...",
+    "placeholder": "Pregunta por pedidos, inventario, facturas, rutas...",
+    "send": "Enviar",
+    "tools": "Herramientas IA",
+    "predict": "Predecir inventario",
+    "report": "Generar reporte",
+    "prediction": "Predicción de inventario",
+    "order": "pedir {{qty}}",
+    "urgency_high": "alta",
+    "urgency_medium": "media",
+    "urgency_low": "baja",
+    "report_created": "Reporte generado con Xupply IA",
+    "user": "Usuario: {{role}}",
+    "role_supplier": "proveedor",
+    "role_restaurant": "restaurante",
+    "model": "(modelo: {{model}})"
+  },
+  "status": {
+    "delivery": {
+      "asignado": "Asignado",
+      "en_camino": "En camino",
+      "llegando": "Llegando",
+      "entregado": "Entregado",
+      "fallido": "Fallido"
+    },
+    "invoice": {
+      "borrador": "Borrador",
+      "emitida": "Emitida",
+      "pagada": "Pagada",
+      "anulada": "Anulada"
+    }
+  },
+  "verification": {
+    "docs": {
+      "rut": "RUT",
+      "camara_comercio": "Cámara de Comercio",
+      "cedula_representante": "Cédula del representante legal"
+    },
+    "status": {
+      "pendiente": { "label": "Pendiente", "description": "En cola de revisión por el equipo de verificación." },
+      "subsanacion": { "label": "Corrección solicitada", "description": "Faltan correcciones o documentos por parte del solicitante." },
+      "verificado": { "label": "Verificado", "description": "La empresa fue validada y puede operar." },
+      "rechazado": { "label": "Rechazado", "description": "La solicitud no fue aprobada." }
+    },
+    "errors": {
+      "format": "Formato no permitido: solo PDF, JPG o PNG",
+      "size": "Cada documento debe pesar máximo 3 MB",
+      "read": "No se pudo leer el archivo"
+    }
+  },
+  "feedback": {
+    "error": "Ocurrió un error inesperado",
+    "confirm_title": "Confirmar acción",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar",
+    "close": "Cerrar aviso",
+    "session_revoked": "Tu sesión fue revocada o actualizada por el administrador."
+  }
 }

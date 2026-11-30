@@ -1,8 +1,16 @@
 import { useState, useEffect, FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { api } from '../../../shared/api/client';
 import Modal from '../../../shared/ui/Modal';
 import ConfirmDialog from '../../../shared/ui/ConfirmDialog';
 import { IconClose } from '../../../shared/ui/Icons';
+import {
+  permissionDescription,
+  permissionModuleName,
+  permissionName,
+  roleDescription,
+  roleDisplayName,
+} from '../../../shared/lib/dbLabels';
 
 interface Role {
   id: number;
@@ -21,6 +29,7 @@ interface Permission {
 }
 
 export default function RolesAdmin() {
+  const { t } = useTranslation('admin');
   const [roles, setRoles] = useState<Role[]>([]);
   const [permissionsList, setPermissionsList] = useState<{ list: Permission[], grouped: Record<string, Permission[]> }>({ list: [], grouped: {} });
   const [loading, setLoading] = useState(true);
@@ -52,7 +61,7 @@ export default function RolesAdmin() {
       setRoles(r);
       setPermissionsList(p);
     } catch (err: any) {
-      setError(err.message || 'Error cargando datos');
+      setError(err.message || t('roles.error.load'));
     } finally {
       setLoading(false);
     }
@@ -82,15 +91,15 @@ export default function RolesAdmin() {
 
       if (editingRole) {
         await api(`/admin/roles/${editingRole.id}`, { method: 'PUT', body: JSON.stringify(payload) });
-        setSuccess('Rol actualizado');
+        setSuccess(t('roles.success.updated'));
       } else {
         await api('/admin/roles', { method: 'POST', body: JSON.stringify(payload) });
-        setSuccess('Rol creado');
+        setSuccess(t('roles.success.created'));
       }
       setShowForm(false);
       loadData();
     } catch (err: any) {
-      setError(err.message || 'Error guardando rol');
+      setError(err.message || t('roles.error.save'));
     }
   };
 
@@ -99,10 +108,10 @@ export default function RolesAdmin() {
     setError(''); setSuccess('');
     try {
       await api(`/admin/roles/${confirmDeleteId}`, { method: 'DELETE' });
-      setSuccess('Rol eliminado');
+      setSuccess(t('roles.success.deleted'));
       loadData();
     } catch (err: any) {
-      setError(err.message || 'Error eliminando rol');
+      setError(err.message || t('roles.error.delete'));
     } finally {
       setConfirmDeleteId(null);
     }
@@ -116,7 +125,7 @@ export default function RolesAdmin() {
       const currentPerms = await api<number[]>(`/admin/roles/${role.id}/permissions`);
       setRolePermissions(new Set(currentPerms));
     } catch (err: any) {
-      setError(err.message || 'Error cargando permisos del rol');
+      setError(err.message || t('roles.error.load_permissions'));
     }
   };
 
@@ -136,10 +145,10 @@ export default function RolesAdmin() {
         method: 'PUT',
         body: JSON.stringify({ permissions: Array.from(rolePermissions) })
       });
-      setSuccess('Permisos asignados con éxito. Los usuarios activos necesitarán re-login.');
+      setSuccess(t('roles.success.permissions_saved'));
       setShowPermsModal(null);
     } catch (err: any) {
-      setError(err.message || 'Error guardando permisos');
+      setError(err.message || t('roles.error.save_permissions'));
     } finally {
       setSavingPerms(false);
     }
@@ -151,14 +160,14 @@ export default function RolesAdmin() {
     <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-4 sm:space-y-6 h-full flex flex-col">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
         <div>
-          <h1 className="text-xl sm:text-2xl font-black text-slate-800 dark:text-white">Gestión de Roles</h1>
-          <p className="text-sm text-slate-500">Configuración de perfiles y asignación de permisos (RBAC)</p>
+          <h1 className="text-xl sm:text-2xl font-black text-slate-800 dark:text-white">{t('roles.title')}</h1>
+          <p className="text-sm text-slate-500">{t('roles.subtitle')}</p>
         </div>
         <button
           onClick={() => handleOpenForm()}
           className="rounded-xl bg-brand px-4 py-2 font-bold text-white shadow-sm hover:bg-brand-dark transition shrink-0"
         >
-          + Nuevo Rol
+          {t('roles.new')}
         </button>
       </div>
 
@@ -176,7 +185,7 @@ export default function RolesAdmin() {
       {/* Grid de Roles */}
       <div className="flex-1 overflow-y-auto min-h-0">
         {loading ? (
-          <div className="text-center py-8 text-slate-400">Cargando roles...</div>
+          <div className="text-center py-8 text-slate-400">{t('roles.loading')}</div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {roles.map(r => (
@@ -184,32 +193,32 @@ export default function RolesAdmin() {
                 <div className="flex justify-between items-start mb-2">
                   <div>
                     <h3 className="font-black text-lg text-slate-800 dark:text-white flex items-center gap-2">
-                      {r.display_name}
-                      {isProtected(r.id) && <span title="Rol base del sistema" className="text-xs bg-slate-200 dark:bg-slate-600 text-slate-700 dark:text-slate-300 px-1.5 py-0.5 rounded uppercase font-bold">Base</span>}
+                      {roleDisplayName(r.display_name)}
+                      {isProtected(r.id) && <span title={t('roles.card.base_tooltip')} className="text-xs bg-slate-200 dark:bg-slate-600 text-slate-700 dark:text-slate-300 px-1.5 py-0.5 rounded uppercase font-bold">{t('roles.card.base')}</span>}
                     </h3>
-                    <p className="font-mono text-xs text-slate-500 mt-1">name: {r.name}</p>
+                    <p className="font-mono text-xs text-slate-500 mt-1">{t('roles.card.name', { name: r.name })}</p>
                   </div>
                   <div className="text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2 py-1 rounded-lg shadow-sm">
-                    ID: {r.id}
+                    {t('common.id_value', { id: r.id })}
                   </div>
                 </div>
                 <p className="text-sm text-slate-600 dark:text-slate-400 mb-4 flex-1">
-                  {r.description || 'Sin descripción'}
+                  {r.description ? roleDescription(r.name, r.description) : t('common.no_description')}
                 </p>
                 <div className="flex flex-wrap gap-2 pt-3 border-t border-slate-200 dark:border-slate-700">
                   <button onClick={() => handleOpenPerms(r)} className="text-xs font-bold px-3 py-1.5 bg-brand text-white rounded-lg hover:bg-brand-dark transition">
-                    Ver Permisos
+                    {t('roles.card.view_permissions')}
                   </button>
                   <button onClick={() => handleOpenForm(r)} className="text-xs font-bold px-3 py-1.5 bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 rounded-lg hover:bg-blue-200 transition">
-                    Editar
+                    {t('common.edit')}
                   </button>
                   <button 
                     onClick={() => setConfirmDeleteId(r.id)} 
                     disabled={isProtected(r.id)}
                     className="text-xs font-bold px-3 py-1.5 bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400 rounded-lg hover:bg-rose-200 transition disabled:opacity-30 disabled:cursor-not-allowed"
-                    title={isProtected(r.id) ? "No se pueden eliminar roles base" : "Eliminar rol"}
+                    title={isProtected(r.id) ? t('roles.card.delete_disabled_tooltip') : t('roles.card.delete_tooltip')}
                   >
-                    Eliminar
+                    {t('common.delete')}
                   </button>
                 </div>
               </div>
@@ -219,54 +228,54 @@ export default function RolesAdmin() {
       </div>
 
       {showForm && (
-        <Modal title={editingRole ? `Editar Rol: ${editingRole.display_name}` : 'Nuevo Rol'} onClose={() => setShowForm(false)}>
+        <Modal title={editingRole ? t('roles.form.edit_title', { name: roleDisplayName(editingRole.display_name) }) : t('roles.form.new_title')} onClose={() => setShowForm(false)}>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-1 block">Identificador Interno (snake_case) *</label>
+              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-1 block">{t('roles.form.identifier_label')}</label>
               <input 
                 value={form.name} onChange={e => setForm({...form, name: e.target.value})} required
                 disabled={editingRole ? isProtected(editingRole.id) : false}
                 className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm disabled:opacity-50 dark:text-white"
-                placeholder="ej: supervisor_ventas"
+                placeholder={t('roles.form.identifier_placeholder')}
               />
-              {editingRole && isProtected(editingRole.id) && <p className="text-[10px] text-orange-500 mt-1">El identificador interno de un rol base no puede modificarse.</p>}
+              {editingRole && isProtected(editingRole.id) && <p className="text-[10px] text-orange-500 mt-1">{t('roles.form.identifier_locked')}</p>}
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-1 block">Nombre a Mostrar *</label>
+              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-1 block">{t('roles.form.display_name_label')}</label>
               <input 
                 value={form.display_name} onChange={e => setForm({...form, display_name: e.target.value})} required
                 className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm dark:text-white"
-                placeholder="ej: Supervisor de Ventas"
+                placeholder={t('roles.form.display_name_placeholder')}
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-1 block">Descripción</label>
+              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-1 block">{t('common.description')}</label>
               <textarea 
                 value={form.description} onChange={e => setForm({...form, description: e.target.value})} rows={3}
                 className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm dark:text-white"
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">
-              <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm font-semibold rounded-xl text-slate-600 hover:bg-slate-100">Cancelar</button>
-              <button type="submit" className="px-4 py-2 text-sm font-bold text-white bg-brand hover:bg-brand-dark rounded-xl">Guardar</button>
+              <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm font-semibold rounded-xl text-slate-600 hover:bg-slate-100">{t('common.cancel')}</button>
+              <button type="submit" className="px-4 py-2 text-sm font-bold text-white bg-brand hover:bg-brand-dark rounded-xl">{t('common.save')}</button>
             </div>
           </form>
         </Modal>
       )}
 
       {showPermsModal && (
-        <Modal title={`Permisos: ${showPermsModal.display_name}`} onClose={() => setShowPermsModal(null)} maxWidth="max-w-4xl">
+        <Modal title={t('roles.perms.modal_title', { name: roleDisplayName(showPermsModal.display_name) })} onClose={() => setShowPermsModal(null)} maxWidth="max-w-4xl">
           {showPermsModal.id === 1 ? (
             <div className="p-8 text-center bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl">
-              <h3 className="text-lg font-black text-blue-800 dark:text-blue-300 mb-2">Acceso Total</h3>
-              <p className="text-sm text-blue-600 dark:text-blue-400">El rol de Administrador tiene acceso global implícito a todos los módulos mediante bypass. No es necesario ni posible editar sus permisos detallados.</p>
+              <h3 className="text-lg font-black text-blue-800 dark:text-blue-300 mb-2">{t('roles.perms.full_access_title')}</h3>
+              <p className="text-sm text-blue-600 dark:text-blue-400">{t('roles.perms.full_access_body')}</p>
             </div>
           ) : (
             <div className="space-y-6">
               <div className="max-h-[60vh] overflow-y-auto pr-2 space-y-6">
                 {Object.entries(permissionsList.grouped).map(([module, perms]) => (
                   <div key={module}>
-                    <h3 className="text-sm font-black text-slate-800 dark:text-slate-300 uppercase tracking-wider mb-3 border-b border-slate-200 dark:border-slate-700 pb-1">{module}</h3>
+                    <h3 className="text-sm font-black text-slate-800 dark:text-slate-300 uppercase tracking-wider mb-3 border-b border-slate-200 dark:border-slate-700 pb-1">{permissionModuleName(module)}</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                       {perms.map(p => (
                         <label key={p.id} className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${rolePermissions.has(p.id) ? 'border-brand bg-brand/5 dark:bg-brand/10' : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}`}>
@@ -277,8 +286,8 @@ export default function RolesAdmin() {
                             className="mt-1 w-4 h-4 text-brand rounded focus:ring-brand accent-brand"
                           />
                           <div>
-                            <p className="font-bold text-sm text-slate-800 dark:text-white">{p.name}</p>
-                            <p className="text-xs text-slate-500 leading-tight mt-0.5">{p.description}</p>
+                            <p className="font-bold text-sm text-slate-800 dark:text-white">{permissionName(p.name)}</p>
+                            <p className="text-xs text-slate-500 leading-tight mt-0.5">{permissionDescription(p.name, p.description)}</p>
                           </div>
                         </label>
                       ))}
@@ -287,11 +296,11 @@ export default function RolesAdmin() {
                 ))}
               </div>
               <div className="flex justify-between items-center pt-4 border-t border-slate-200 dark:border-slate-700">
-                <p className="text-xs text-slate-500 font-bold">{rolePermissions.size} permisos seleccionados</p>
+                <p className="text-xs text-slate-500 font-bold">{t('roles.perms.selected_count', { count: rolePermissions.size })}</p>
                 <div className="flex gap-2">
-                  <button onClick={() => setShowPermsModal(null)} className="px-4 py-2 text-sm font-semibold text-slate-600 rounded-xl hover:bg-slate-100">Cancelar</button>
+                  <button onClick={() => setShowPermsModal(null)} className="px-4 py-2 text-sm font-semibold text-slate-600 rounded-xl hover:bg-slate-100">{t('common.cancel')}</button>
                   <button onClick={handleSavePermissions} disabled={savingPerms} className="px-4 py-2 text-sm font-bold text-white bg-brand hover:bg-brand-dark rounded-xl disabled:opacity-50">
-                    {savingPerms ? 'Guardando...' : 'Guardar Asignación'}
+                    {savingPerms ? t('common.saving') : t('roles.perms.save_assignment')}
                   </button>
                 </div>
               </div>
@@ -302,10 +311,10 @@ export default function RolesAdmin() {
 
       <ConfirmDialog
         isOpen={!!confirmDeleteId}
-        title="Eliminar Rol"
-        message="¿Estás seguro de que deseas eliminar este rol? Fallará si existen usuarios asignados a él."
+        title={t('roles.confirm.title')}
+        message={t('roles.confirm.message')}
         isDestructive
-        confirmText="Eliminar Rol"
+        confirmText={t('roles.confirm.confirm')}
         onConfirm={handleDelete}
         onCancel={() => setConfirmDeleteId(null)}
       />

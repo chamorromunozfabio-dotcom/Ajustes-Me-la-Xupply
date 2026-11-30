@@ -1,0 +1,125 @@
+{
+  "title": "Radar de Stock",
+  "subtitle": "Cuando tu inventario baja de nivel, tus proveedores reciben la señal y te ofertan al instante.",
+  "privacy_tag": "🔒 Solo comparte el semáforo (nunca cifras exactas)",
+  "view_inventory": "Ver mi inventario →",
+  "loading": "Cargando radar...",
+  "unit": "und",
+  "level": {
+    "critical": "CRÍTICO",
+    "low": "BAJO"
+  },
+  "offer_status": {
+    "pendiente": "Pendiente",
+    "aceptada": "Aceptada",
+    "rechazada": "Rechazada",
+    "expirada": "Expirada"
+  },
+  "alert_status": {
+    "abierta": "Abierta",
+    "cerrada": "Cerrada"
+  },
+  "time": {
+    "expired": "vencida",
+    "days": "{{count}}d restantes",
+    "hours": "{{count}}h restantes",
+    "minutes": "{{count}} min restantes"
+  },
+  "incoming": {
+    "title": "💰 Ofertas entrantes",
+    "pending": "{{count}} pendientes",
+    "empty": "Sin ofertas por ahora. Activa el Radar abajo y verás aquí las propuestas de tus proveedores en vivo.",
+    "from": "de",
+    "eta": "⏱ {{hours}}h",
+    "quantity": "Cantidad",
+    "unit_price": "Precio unitario",
+    "total": "Total",
+    "valid_until": "Válida hasta",
+    "accept": "Aceptar → Crear pedido",
+    "reject": "Rechazar",
+    "only_managers": "Solo gerentes/admin pueden aceptar ofertas."
+  },
+  "shares": {
+    "title": "📡 Proveedores con acceso a tu semáforo",
+    "subtitle": "Solo los proveedores que actives aquí reciben alertas cuando tu stock baja.",
+    "activate": "+ Activar Radar",
+    "empty": "El Radar está apagado. Actívalo para que tus proveedores te oferten cuando necesites reposición.",
+    "scope": "Alcance",
+    "scope_all": "todo el inventario",
+    "alert_level": "Alerta al nivel",
+    "active": "ACTIVO",
+    "paused": "PAUSADO",
+    "pause": "Pausar",
+    "resume": "Reactivar"
+  },
+  "history": {
+    "title": "Historial de señales y ofertas",
+    "empty": "Aún no hay ofertas respondidas.",
+    "view_order": "Ver pedido"
+  },
+  "alerts": {
+    "title": "🚨 Señales emitidas a tus proveedores",
+    "open": "{{count}} abiertas",
+    "close": "Cerrar"
+  },
+  "share_modal": {
+    "title": "Activar Radar con un proveedor",
+    "supplier": "Proveedor *",
+    "choose_supplier": "-- Elige un proveedor --",
+    "scope": "Alcance del Radar",
+    "scope_all": "Todo el inventario",
+    "scope_all_desc": "Alerta ante cualquier caída",
+    "scope_category": "Solo una categoría",
+    "scope_category_desc": "Ej: Carnes, Bebidas...",
+    "category": "Categoría *",
+    "category_placeholder": "Ej: Res, Pollo, Bebidas",
+    "alert_on": "Alertar cuando el stock esté en",
+    "alert_critical": "Solo CRÍTICO",
+    "alert_critical_desc": "Menos ruido, alertas fuertes",
+    "alert_low": "CRÍTICO o BAJO",
+    "alert_low_desc": "Avisos anticipados",
+    "privacy": "El proveedor verá un semáforo (crítico/bajo) y una cantidad sugerida calculada de tu consumo promedio. Nunca verá tus existencias exactas ni tus ventas.",
+    "submit": "Activar Radar"
+  },
+  "offer_modal": {
+    "title": "Ofertar: {{item}}",
+    "needs": "{{restaurant}} necesita {{qty}} {{unit}} (nivel {{level}}).",
+    "quantity": "Cantidad a ofrecer *",
+    "price": "Precio unitario ($) *",
+    "price_placeholder": "Ej: 16500",
+    "eta": "Entrega en (horas)",
+    "eta_options": {
+      "6": "6 horas (urgente)",
+      "12": "12 horas",
+      "24": "24 horas",
+      "48": "48 horas"
+    },
+    "notes": "Nota para el restaurante",
+    "notes_placeholder": "Ej: Precio válido hasta mañana, entrega misma tarde",
+    "total": "Total de la oferta:",
+    "submit": "Enviar Oferta al Restaurante"
+  },
+  "supplier": {
+    "title": "Radar de Necesidades",
+    "subtitle": "Tus clientes necesitan insumos ahora mismo. Oferta antes que la competencia.",
+    "privacy": "🔒 Por privacidad solo ves el semáforo de criticidad y la cantidad sugerida — nunca el stock exacto ni las ventas del restaurante.",
+    "needs": "Necesidades entrantes",
+    "no_offer": "{{count}} sin oferta",
+    "empty": "No hay restaurantes con stock crítico en tu radar. Te avisaremos en vivo cuando alguien baje de nivel.",
+    "suggested_qty": "Cantidad sugerida",
+    "offer": "Ofertar",
+    "my_offers": "Mis ofertas enviadas",
+    "offers_total": "{{count}} en total",
+    "empty_offers": "Aún no has enviado ofertas desde el Radar.",
+    "default_restaurant": "Restaurante",
+    "eta": "ETA {{hours}}h",
+    "view_order": "Ver pedido"
+  },
+  "feedback": {
+    "offer_sent": "Oferta enviada al restaurante",
+    "offer_accepted": "Oferta aceptada: pedido {{code}} creado por {{total}}",
+    "offer_rejected": "Oferta rechazada",
+    "alert_closed": "Alerta cerrada",
+    "share_created": "Radar activado: ese proveedor recibirá tus alertas de stock"
+  }
+}

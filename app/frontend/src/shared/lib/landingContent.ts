@@ -7,8 +7,15 @@
  * textos duplicados entre el editor y la página pública.
  *
  * Si no hay contenido publicado (o falla la API) se usa este objeto tal cual:
- * la landing nunca queda vacía.
+ * la landing nunca queda vacía. Los textos por defecto viven en el namespace
+ * `ui` (claves `landing.*`); el CMS puede sobrescribir cualquiera de ellos.
  */
+
+import i18n from '../i18n';
+
+// Los valores por defecto se resuelven con el singleton para que también
+// puedan usarse fuera de un componente React (editor de contenido, merges...).
+const t = (key: string): string => i18n.t(`ui:${key}`);
 
 export interface SimulatorProduct {
   id: number;
@@ -209,308 +216,317 @@ export const DEFAULT_LANDING_APPEARANCE: LandingAppearance = {
   particleCount: 65,
 };
 
+/**
+ * Los textos por defecto se construyen con el idioma activo. Se recalculan al
+ * cambiar de idioma para que la landing no conserve el idioma anterior.
+ */
+function buildDefaultLandingContent(): LandingContent {
 const productsByType: Record<string, SimulatorProduct[]> = {
   burger: [
-    { id: 101, name: 'Carne de Res Angus (Corte Parrilla)', unit: 'Kg', price: 34000, supplier: 'Cárnicos del Oriente', fefoDiscount: 0.15, defaultQty: 0 },
-    { id: 102, name: 'Queso Cheddar Americano Tajado', unit: 'Bloque 1Kg', price: 26000, supplier: 'Lácteos Santander', fefoDiscount: 0.10, defaultQty: 0 },
-    { id: 103, name: 'Pan Brioche Artesanal', unit: 'Bolsa x30', price: 28000, supplier: 'Panadería La Gran Vía', fefoDiscount: 0.20, defaultQty: 0 },
-    { id: 104, name: 'Aceite Vegetal de Cocina', unit: 'Bidón 20L', price: 92000, supplier: 'Distribuciones Bucaramanga', fefoDiscount: 0.05, defaultQty: 0 },
-    { id: 105, name: 'Tocineta Ahumada Tajada', unit: 'Paquete 1Kg', price: 31000, supplier: 'Avícola & Porcinos del Oriente', fefoDiscount: 0.12, defaultQty: 0 },
+    { id: 101, name: t('simulator.products.burger.p1.name'), unit: t('simulator.units.kg'), price: 34000, supplier: t('simulator.suppliers.carnicosOriente'), fefoDiscount: 0.15, defaultQty: 0 },
+    { id: 102, name: t('simulator.products.burger.p2.name'), unit: t('simulator.units.block1kg'), price: 26000, supplier: t('simulator.suppliers.lacteosSantander'), fefoDiscount: 0.10, defaultQty: 0 },
+    { id: 103, name: t('simulator.products.burger.p3.name'), unit: t('simulator.units.bag30'), price: 28000, supplier: t('simulator.suppliers.panaderiaGranVia'), fefoDiscount: 0.20, defaultQty: 0 },
+    { id: 104, name: t('simulator.products.burger.p4.name'), unit: t('simulator.units.canister20l'), price: 92000, supplier: t('simulator.suppliers.distribucionesBucaramanga'), fefoDiscount: 0.05, defaultQty: 0 },
+    { id: 105, name: t('simulator.products.burger.p5.name'), unit: t('simulator.units.pack1kg'), price: 31000, supplier: t('simulator.suppliers.avicolaPorcinosOriente'), fefoDiscount: 0.12, defaultQty: 0 },
   ],
   pizza: [
-    { id: 201, name: 'Harina de Trigo Especial Pizza 00', unit: 'Bulto 25Kg', price: 78000, supplier: 'Molinos del Oriente', fefoDiscount: 0.15, defaultQty: 0 },
-    { id: 202, name: 'Queso Mozzarella en Bloque', unit: 'Barra 2.5Kg', price: 46000, supplier: 'Lácteos Santander', fefoDiscount: 0.10, defaultQty: 0 },
-    { id: 203, name: 'Pasta de Tomate / Salsa Pizzera', unit: 'Bidón 5Kg', price: 32000, supplier: 'Salsas & Conservas Andinas', fefoDiscount: 0.12, defaultQty: 0 },
-    { id: 204, name: 'Orégano Entero Seco Aromático', unit: 'Bolsa 1Kg', price: 18000, supplier: 'Especias & Aromas BGA', fefoDiscount: 0.20, defaultQty: 0 },
-    { id: 205, name: 'Pepperoni Madurado Tajado', unit: 'Paquete 1Kg', price: 38000, supplier: 'Embutidos del Oriente', fefoDiscount: 0.08, defaultQty: 0 },
+    { id: 201, name: t('simulator.products.pizza.p1.name'), unit: t('simulator.units.bag25kg'), price: 78000, supplier: t('simulator.suppliers.molinosOriente'), fefoDiscount: 0.15, defaultQty: 0 },
+    { id: 202, name: t('simulator.products.pizza.p2.name'), unit: t('simulator.units.bar25kg'), price: 46000, supplier: t('simulator.suppliers.lacteosSantander'), fefoDiscount: 0.10, defaultQty: 0 },
+    { id: 203, name: t('simulator.products.pizza.p3.name'), unit: t('simulator.units.canister5kg'), price: 32000, supplier: t('simulator.suppliers.salsasAndinas'), fefoDiscount: 0.12, defaultQty: 0 },
+    { id: 204, name: t('simulator.products.pizza.p4.name'), unit: t('simulator.units.bag1kg'), price: 18000, supplier: t('simulator.suppliers.especiasBGA'), fefoDiscount: 0.20, defaultQty: 0 },
+    { id: 205, name: t('simulator.products.pizza.p5.name'), unit: t('simulator.units.pack1kg'), price: 38000, supplier: t('simulator.suppliers.embutidosOriente'), fefoDiscount: 0.08, defaultQty: 0 },
   ],
   cafe: [
-    { id: 301, name: 'Café Especial Grano Tostado', unit: 'Bolsa 2.5Kg', price: 65000, supplier: 'Café Mesa de los Santos', fefoDiscount: 0.15, defaultQty: 0 },
-    { id: 302, name: 'Leche Entera Barista Especial', unit: 'Caja x12 Litros', price: 42000, supplier: 'Lácteos Santander', fefoDiscount: 0.10, defaultQty: 0 },
-    { id: 303, name: 'Harina de Trigo Pastelera Fina', unit: 'Bulto 25Kg', price: 72000, supplier: 'Molinos del Oriente', fefoDiscount: 0.15, defaultQty: 0 },
-    { id: 304, name: 'Mantequilla Sin Sal Pura', unit: 'Bloque 5Kg', price: 58000, supplier: 'Lácteos del Oriente', fefoDiscount: 0.10, defaultQty: 0 },
-    { id: 305, name: 'Azúcar Refinada de Alta Pureza', unit: 'Bulto 25Kg', price: 62000, supplier: 'Distribuciones Bucaramanga', fefoDiscount: 0.05, defaultQty: 0 },
+    { id: 301, name: t('simulator.products.cafe.p1.name'), unit: t('simulator.units.bag25kgCoffee'), price: 65000, supplier: t('simulator.suppliers.cafeMesaSantos'), fefoDiscount: 0.15, defaultQty: 0 },
+    { id: 302, name: t('simulator.products.cafe.p2.name'), unit: t('simulator.units.box12l'), price: 42000, supplier: t('simulator.suppliers.lacteosSantander'), fefoDiscount: 0.10, defaultQty: 0 },
+    { id: 303, name: t('simulator.products.cafe.p3.name'), unit: t('simulator.units.bag25kg'), price: 72000, supplier: t('simulator.suppliers.molinosOriente'), fefoDiscount: 0.15, defaultQty: 0 },
+    { id: 304, name: t('simulator.products.cafe.p4.name'), unit: t('simulator.units.block5kg'), price: 58000, supplier: t('simulator.suppliers.lacteosOriente'), fefoDiscount: 0.10, defaultQty: 0 },
+    { id: 305, name: t('simulator.products.cafe.p5.name'), unit: t('simulator.units.bag25kg'), price: 62000, supplier: t('simulator.suppliers.distribucionesBucaramanga'), fefoDiscount: 0.05, defaultQty: 0 },
   ],
   grill: [
-    { id: 401, name: 'Punta de Anca / Picanha Premium', unit: 'Kg', price: 42000, supplier: 'Cárnicos del Oriente', fefoDiscount: 0.15, defaultQty: 0 },
-    { id: 402, name: 'Bife de Chorizo Angus', unit: 'Kg', price: 45000, supplier: 'Cárnicos del Oriente', fefoDiscount: 0.12, defaultQty: 0 },
-    { id: 403, name: 'Costilla de Cerdo Especial BBQ', unit: 'Kg', price: 26000, supplier: 'Porcinos del Oriente', fefoDiscount: 0.18, defaultQty: 0 },
-    { id: 404, name: 'Carbón Vegetal de Quebracho', unit: 'Bulto 15Kg', price: 28000, supplier: 'Distribuciones del Oriente', fefoDiscount: 0.05, defaultQty: 0 },
-    { id: 405, name: 'Sal Marina Gruesa Parrillera', unit: 'Bolsa 5Kg', price: 14000, supplier: 'Especias & Sales BGA', fefoDiscount: 0.10, defaultQty: 0 },
+    { id: 401, name: t('simulator.products.grill.p1.name'), unit: t('simulator.units.kg'), price: 42000, supplier: t('simulator.suppliers.carnicosOriente'), fefoDiscount: 0.15, defaultQty: 0 },
+    { id: 402, name: t('simulator.products.grill.p2.name'), unit: t('simulator.units.kg'), price: 45000, supplier: t('simulator.suppliers.carnicosOriente'), fefoDiscount: 0.12, defaultQty: 0 },
+    { id: 403, name: t('simulator.products.grill.p3.name'), unit: t('simulator.units.kg'), price: 26000, supplier: t('simulator.suppliers.porcinosOriente'), fefoDiscount: 0.18, defaultQty: 0 },
+    { id: 404, name: t('simulator.products.grill.p4.name'), unit: t('simulator.units.bag15kg'), price: 28000, supplier: t('simulator.suppliers.distribucionesOriente'), fefoDiscount: 0.05, defaultQty: 0 },
+    { id: 405, name: t('simulator.products.grill.p5.name'), unit: t('simulator.units.bag5kg'), price: 14000, supplier: t('simulator.suppliers.especiasSalesBGA'), fefoDiscount: 0.10, defaultQty: 0 },
   ],
 };
 
 const rolesData: LandingRole[] = [
   {
     key: 'admin',
-    name: 'Administrador',
-    summary: 'Gobierna todo el ecosistema con telemetría de sistema, auditoría de eventos y supervisión financiera.',
-    highlights: ['Auditoría completa de transacciones', 'Gestión de roles y permisos RBAC', 'Supervisión de comercios y usuarios'],
+    name: t('roles.data.admin.name'),
+    summary: t('roles.data.admin.summary'),
+    highlights: [t('roles.data.admin.highlights.h1'), t('roles.data.admin.highlights.h2'), t('roles.data.admin.highlights.h3')],
     mockupData: {
-      title: 'Panel de Control Maestro',
+      title: t('roles.data.admin.mockup.title'),
       metrics: [
-        { label: 'Volumen Facturado', val: '$54.820.000 COP' },
-        { label: 'Comercios Activos', val: '48 Establecimientos' },
-        { label: 'Tasa SLA Entregas', val: '99.4%' },
+        { label: t('roles.data.admin.mockup.metrics.m1.label'), val: t('roles.data.admin.mockup.metrics.m1.val') },
+        { label: t('roles.data.admin.mockup.metrics.m2.label'), val: t('roles.data.admin.mockup.metrics.m2.val') },
+        { label: t('roles.data.admin.mockup.metrics.m3.label'), val: t('roles.data.admin.mockup.metrics.m3.val') },
       ],
-      actionText: 'Inspeccionar auditoría',
+      actionText: t('roles.data.admin.mockup.actionText'),
     },
   },
   {
     key: 'restaurante',
-    name: 'Restaurante',
-    summary: 'Abastece tu cocina en 3 clics con precios mayoristas directos, control de stock y seguimiento del camión en el mapa.',
-    highlights: ['Catálogo multi-proveedor centralizado', 'Reordenamiento inteligente semanal', 'Alerta de bajo stock por porción'],
+    name: t('roles.data.restaurante.name'),
+    summary: t('roles.data.restaurante.summary'),
+    highlights: [t('roles.data.restaurante.highlights.h1'), t('roles.data.restaurante.highlights.h2'), t('roles.data.restaurante.highlights.h3')],
     mockupData: {
-      title: 'Gestor de Abastecimiento',
+      title: t('roles.data.restaurante.mockup.title'),
       metrics: [
-        { label: 'Última Orden', val: 'PO-742 (24 productos)' },
-        { label: 'Ahorro Lote FEFO', val: '$148.000 COP' },
-        { label: 'Tiempo de Entrega', val: '18 min restantes' },
+        { label: t('roles.data.restaurante.mockup.metrics.m1.label'), val: t('roles.data.restaurante.mockup.metrics.m1.val') },
+        { label: t('roles.data.restaurante.mockup.metrics.m2.label'), val: t('roles.data.restaurante.mockup.metrics.m2.val') },
+        { label: t('roles.data.restaurante.mockup.metrics.m3.label'), val: t('roles.data.restaurante.mockup.metrics.m3.val') },
       ],
-      actionText: 'Generar pedido rápido',
+      actionText: t('roles.data.restaurante.mockup.actionText'),
     },
   },
   {
     key: 'proveedor',
-    name: 'Proveedor',
-    summary: 'Publica inventario, recibe pedidos confirmados, asigna conductores y despacha con trazabilidad de lotes.',
-    highlights: ['Priorización FEFO en bodega', 'Asignación inmediata de rutas', 'Factura DIAN automática al despachar'],
+    name: t('roles.data.proveedor.name'),
+    summary: t('roles.data.proveedor.summary'),
+    highlights: [t('roles.data.proveedor.highlights.h1'), t('roles.data.proveedor.highlights.h2'), t('roles.data.proveedor.highlights.h3')],
     mockupData: {
-      title: 'Centro de Despacho Mayorista',
+      title: t('roles.data.proveedor.mockup.title'),
       metrics: [
-        { label: 'Pedidos por Despachar', val: '9 órdenes' },
-        { label: 'Lotes FEFO en Rotación', val: '42 SKU activos' },
-        { label: 'Flujo de Caja Hoy', val: '$18.450.000 COP' },
+        { label: t('roles.data.proveedor.mockup.metrics.m1.label'), val: t('roles.data.proveedor.mockup.metrics.m1.val') },
+        { label: t('roles.data.proveedor.mockup.metrics.m2.label'), val: t('roles.data.proveedor.mockup.metrics.m2.val') },
+        { label: t('roles.data.proveedor.mockup.metrics.m3.label'), val: t('roles.data.proveedor.mockup.metrics.m3.val') },
       ],
-      actionText: 'Asignar flota de reparto',
+      actionText: t('roles.data.proveedor.mockup.actionText'),
     },
   },
   {
     key: 'conductor',
-    name: 'Conductor',
-    summary: 'Consola táctil con optimización de ruta GPS, tiempos estimados de llegada (ETA) y confirmación digital de entrega.',
-    highlights: ['Navegación paso a paso en Bucaramanga', 'Prueba de entrega con firma o foto', 'Notificación inmediata al restaurante'],
+    name: t('roles.data.conductor.name'),
+    summary: t('roles.data.conductor.summary'),
+    highlights: [t('roles.data.conductor.highlights.h1'), t('roles.data.conductor.highlights.h2'), t('roles.data.conductor.highlights.h3')],
     mockupData: {
-      title: 'Consola Móvil de Ruta',
+      title: t('roles.data.conductor.mockup.title'),
       metrics: [
-        { label: 'Destino Actual', val: 'Cra 33 con Calle 48 - Cabecera' },
-        { label: 'Velocidad Promedio', val: '42 km/h' },
-        { label: 'Entrega Estimada', val: '10:48 AM' },
+        { label: t('roles.data.conductor.mockup.metrics.m1.label'), val: t('roles.data.conductor.mockup.metrics.m1.val') },
+        { label: t('roles.data.conductor.mockup.metrics.m2.label'), val: '42 km/h' },
+        { label: t('roles.data.conductor.mockup.metrics.m3.label'), val: '10:48 AM' },
       ],
-      actionText: 'Confirmar llegada a destino',
+      actionText: t('roles.data.conductor.mockup.actionText'),
     },
   },
   {
     key: 'cajero',
-    name: 'Cajero / POS',
-    summary: 'Facturación rápida de mostrador con generación de CUFE, cálculo de propina voluntaria e impresión de tirilla fiscal.',
-    highlights: ['Integración directa con caja', 'Dispersión de impuestos IVA e INC', 'Arqueo de turnos automático'],
+    name: t('roles.data.cajero.name'),
+    summary: t('roles.data.cajero.summary'),
+    highlights: [t('roles.data.cajero.highlights.h1'), t('roles.data.cajero.highlights.h2'), t('roles.data.cajero.highlights.h3')],
     mockupData: {
-      title: 'Terminal POS Electrónico',
+      title: t('roles.data.cajero.mockup.title'),
       metrics: [
-        { label: 'Ventas del Turno', val: '$3.890.000 COP' },
-        { label: 'Facturas DIAN Emitidas', val: '64 tirillas' },
-        { label: 'Tiempo por Transacción', val: '12 segundos' },
+        { label: t('roles.data.cajero.mockup.metrics.m1.label'), val: t('roles.data.cajero.mockup.metrics.m1.val') },
+        { label: t('roles.data.cajero.mockup.metrics.m2.label'), val: t('roles.data.cajero.mockup.metrics.m2.val') },
+        { label: t('roles.data.cajero.mockup.metrics.m3.label'), val: t('roles.data.cajero.mockup.metrics.m3.val') },
       ],
-      actionText: 'Emitir factura con CUFE',
+      actionText: t('roles.data.cajero.mockup.actionText'),
     },
   },
 ];
 
 const statuses: DeliveryStatus[] = [
-  { id: 'recibido', label: 'Pedido recibido', time: '10:14 AM', desc: 'Restaurante confirma compra', speed: '0 km/h', eta: '28 min' },
-  { id: 'confirmado', label: 'Proveedor confirma', time: '10:18 AM', desc: 'Stock FEFO validado', speed: '0 km/h (Bodega)', eta: '24 min' },
-  { id: 'despacho', label: 'Despacho y lote', time: '10:25 AM', desc: 'Asignado a conductor', speed: '15 km/h', eta: '19 min' },
-  { id: 'en_ruta', label: 'Conductor en ruta', time: '10:32 AM', desc: 'GPS satelital activo', speed: '44 km/h', eta: '8 min' },
-  { id: 'entregado', label: 'Entregado y factura', time: '10:48 AM', desc: 'CUFE DIAN emitido', speed: '0 km/h (Destino)', eta: 'Entregado' },
+  { id: 'recibido', label: t('statuses.recibido.label'), time: '10:14 AM', desc: t('statuses.recibido.desc'), speed: '0 km/h', eta: '28 min' },
+  { id: 'confirmado', label: t('statuses.confirmado.label'), time: '10:18 AM', desc: t('statuses.confirmado.desc'), speed: t('statuses.confirmado.speed'), eta: '24 min' },
+  { id: 'despacho', label: t('statuses.despacho.label'), time: '10:25 AM', desc: t('statuses.despacho.desc'), speed: '15 km/h', eta: '19 min' },
+  { id: 'en_ruta', label: t('statuses.en_ruta.label'), time: '10:32 AM', desc: t('statuses.en_ruta.desc'), speed: '44 km/h', eta: '8 min' },
+  { id: 'entregado', label: t('statuses.entregado.label'), time: '10:48 AM', desc: t('statuses.entregado.desc'), speed: t('statuses.entregado.speed'), eta: t('statuses.entregado.eta') },
 ];
 
-export const DEFAULT_LANDING_CONTENT: LandingContent = {
+return {
   appearance: DEFAULT_LANDING_APPEARANCE,
   nav: {
-    features: 'Características',
-    simulator: 'Simulador',
-    roles: 'Roles',
-    howItWorks: 'Cómo Funciona',
-    benefits: 'Beneficios',
-    login: 'Iniciar Sesión',
-    register: 'Registrarse',
+    features: t('nav.features'),
+    simulator: t('nav.simulator'),
+    roles: t('nav.roles'),
+    howItWorks: t('nav.howItWorks'),
+    benefits: t('nav.benefits'),
+    login: t('nav.login'),
+    register: t('nav.register'),
   },
   hero: {
-    title: 'Pide, rastrea y factura',
-    subtitle: 'La plataforma B2B que sincroniza restaurantes y proveedores de alimentos: pedidos en segundos, control de inventario FEFO sin mermas, facturación electrónica DIAN y rastreo satelital GPS.',
-    primaryCta: 'Abrir Aplicación',
-    secondaryCta: 'Probar Simulador',
-    subtext: 'Más de 50 restaurantes y distribuidores operando en Bucaramanga y Santander',
-    mapTitle: 'Telemetría GPS en Vivo',
-    velLabel: 'Vel:',
-    etaLabel: 'ETA:',
-    mapAriaLabel: 'Mapa interactivo con ruta de entrega en Bucaramanga',
+    title: t('hero.title'),
+    subtitle: t('hero.subtitle'),
+    primaryCta: t('hero.primaryCta'),
+    secondaryCta: t('hero.secondaryCta'),
+    subtext: t('hero.subtext'),
+    mapTitle: t('hero.mapTitle'),
+    velLabel: t('hero.velLabel'),
+    etaLabel: t('hero.etaLabel'),
+    mapAriaLabel: t('hero.mapAriaLabel'),
     mapLabels: {
-      warehouse: 'Bodega Central (Girón)',
-      restaurant: 'Restaurante (Cabecera)',
-      viaduct: 'Viaducto García Cadena',
+      warehouse: t('hero.mapLabels.warehouse'),
+      restaurant: t('hero.mapLabels.restaurant'),
+      viaduct: t('hero.mapLabels.viaduct'),
     },
-    simulateCta: 'Simular Entrega',
-    completeCta: '¡Entrega Completada!',
+    simulateCta: t('hero.simulateCta'),
+    completeCta: t('hero.completeCta'),
   },
   marquee: {
     chips: [
-      'GPS satelital en tiempo real',
-      'Inventario inteligente FEFO',
-      'Facturación electrónica DIAN',
-      'Validación CUFE y QR',
-      'Bucaramanga y Santander',
-      'Copiloto XupAI para compras',
-      'Seguridad RBAC y auditoría',
-      'Punto de venta POS integrado',
-      'Conexión directa Restaurante - Proveedor',
+      t('marquee.c1'),
+      t('marquee.c2'),
+      t('marquee.c3'),
+      t('marquee.c4'),
+      t('marquee.c5'),
+      t('marquee.c6'),
+      t('marquee.c7'),
+      t('marquee.c8'),
+      t('marquee.c9'),
     ],
   },
   stats: {
     items: [
-      { value: '5', label: 'Roles con permisos configurables' },
-      { value: '99.8%', label: 'Entregas a tiempo con ruta optimizada' },
-      { value: '100%', label: 'Cumplimiento normativo DIAN y CUFE' },
-      { value: '0%', label: 'Mermas por vencimiento con FEFO' },
+      { value: '5', label: t('stats.s1') },
+      { value: '99.8%', label: t('stats.s2') },
+      { value: '100%', label: t('stats.s3') },
+      { value: '0%', label: t('stats.s4') },
     ],
   },
   features: {
-    title: 'Todo lo que tu cadena de suministros necesita',
-    subtitle: 'Diseñado especialmente para el sector gastronómico y distribuidor en Colombia. Del pedido al plato, sin hojas de cálculo.',
+    title: t('features.title'),
+    subtitle: t('features.subtitle'),
     items: [
-      { title: 'Seguimiento GPS satelital', description: 'Rastreo en vivo sobre el área metropolitana de Bucaramanga con consola móvil para repartidores y telemetría de ruta.' },
-      { title: 'Facturación electrónica DIAN', description: 'Emisión automática de factura electrónica con CUFE, código QR, IVA y cálculo de Impoconsumo según normativa colombiana.' },
-      { title: 'Control de inventario FEFO', description: 'First Expire, First Out: prioriza automáticamente los lotes de alimentos próximos a vencer, minimizando pérdidas y mermas a cero.' },
-      { title: 'Copiloto XupAI', description: 'Asistente inteligente para análisis de food cost, pronóstico de demanda, sugerencia de compras por histórico y optimización de menú.' },
-      { title: 'Control de acceso por roles', description: 'Permisos granulares para Administradores, Gerentes de restaurante, Proveedores mayoristas, Repartidores y Cajeros.' },
-      { title: 'Pensado para Colombia', description: 'Soporte nativo para NIT, RUT, municipios de Santander, catálogos en pesos colombianos (COP) y despacho puerta a puerta.' },
+      { title: t('features.i1.title'), description: t('features.i1.description') },
+      { title: t('features.i2.title'), description: t('features.i2.description') },
+      { title: t('features.i3.title'), description: t('features.i3.description') },
+      { title: t('features.i4.title'), description: t('features.i4.description') },
+      { title: t('features.i5.title'), description: t('features.i5.description') },
+      { title: t('features.i6.title'), description: t('features.i6.description') },
     ],
   },
   simulator: {
-    title: 'Simula un Pedido con Descuento FEFO y Facturación DIAN',
-    subtitle: 'Calcula en tiempo real el ahorro por rotación FEFO y comprueba la emisión de la factura electrónica.',
-    typeLabel: '1. Tipo de establecimiento:',
-    ingredientsLabel: '2. Configurar insumos requeridos:',
+    title: t('simulator.title'),
+    subtitle: t('simulator.subtitle'),
+    typeLabel: t('simulator.typeLabel'),
+    ingredientsLabel: t('simulator.ingredientsLabel'),
     types: [
-      { key: 'burger', label: 'Hamburguesería' },
-      { key: 'pizza', label: 'Pizzería' },
-      { key: 'cafe', label: 'Café y Panadería' },
-      { key: 'grill', label: 'Parrilla y Carnes' },
+      { key: 'burger', label: t('simulator.types.burger') },
+      { key: 'pizza', label: t('simulator.types.pizza') },
+      { key: 'cafe', label: t('simulator.types.cafe') },
+      { key: 'grill', label: t('simulator.types.grill') },
     ],
     productsByType,
     receipt: {
-      title: 'Factura Electrónica de Venta',
-      stamp: 'Vigente DIAN',
-      issuer: 'Emisor: Xupply Mayorista B2B (NIT 901.482.193-4)',
-      buyer: 'Adquirente: Restaurante Asociado Bucaramanga',
-      date: 'Fecha: Hoy • Régimen Común',
-      subtotal: 'Subtotal Bruto',
-      savings: 'Ahorro Inteligente FEFO',
-      taxes: 'Impoconsumo (8%) / IVA',
-      total: 'Total a Pagar',
-      cufeLabel: 'CUFE (Código Único de Factura Electrónica):',
-      submit: 'Emitir Pedido y Factura Demo',
-      success: '¡Orden PO Transmitida con CUFE!',
-      decreaseLabel: 'Disminuir',
-      increaseLabel: 'Aumentar',
+      title: t('simulator.receipt.title'),
+      stamp: t('simulator.receipt.stamp'),
+      issuer: t('simulator.receipt.issuer'),
+      buyer: t('simulator.receipt.buyer'),
+      date: t('simulator.receipt.date'),
+      subtotal: t('simulator.receipt.subtotal'),
+      savings: t('simulator.receipt.savings'),
+      taxes: t('simulator.receipt.taxes'),
+      total: t('simulator.receipt.total'),
+      cufeLabel: t('simulator.receipt.cufeLabel'),
+      submit: t('simulator.receipt.submit'),
+      success: t('simulator.receipt.success'),
+      decreaseLabel: t('simulator.receipt.decreaseLabel'),
+      increaseLabel: t('simulator.receipt.increaseLabel'),
     },
   },
   roles: {
-    title: 'Una experiencia dedicada para cada rol',
-    subtitle: 'Consolas especializadas para cada usuario dentro de la cadena de suministro.',
-    ctaPrefix: 'Probar vista de',
-    actionLabel: 'Acción principal en consola:',
+    title: t('roles.title'),
+    subtitle: t('roles.subtitle'),
+    ctaPrefix: t('roles.ctaPrefix'),
+    actionLabel: t('roles.actionLabel'),
     data: rolesData,
   },
   steps: {
-    title: 'Cómo funciona Xupply',
-    subtitle: 'Cuatro etapas simples sincronizadas en una sola fuente de verdad.',
+    title: t('steps.title'),
+    subtitle: t('steps.subtitle'),
     items: [
-      { number: '01', title: 'El restaurante arma su pedido', description: 'Selecciona insumos frescos con precios de distribuidor y aplica descuentos por lotes FEFO disponibles.' },
-      { number: '02', title: 'El proveedor confirma y prepara', description: 'Bodega valida stock, descuenta inventario por lote de vencimiento y emite la orden de despacho.' },
-      { number: '03', title: 'El repartidor viaja con GPS en vivo', description: 'Ruta satelital transmitida segundo a segundo. Ambos lados ven el recorrido exacto por la ciudad.' },
-      { number: '04', title: 'Recepción y factura electrónica', description: 'El restaurante inspecciona la mercancía, valida con firma digital y recibe la factura DIAN con CUFE.' },
+      { number: '01', title: t('steps.i1.title'), description: t('steps.i1.description') },
+      { number: '02', title: t('steps.i2.title'), description: t('steps.i2.description') },
+      { number: '03', title: t('steps.i3.title'), description: t('steps.i3.description') },
+      { number: '04', title: t('steps.i4.title'), description: t('steps.i4.description') },
     ],
   },
   comparison: {
-    title: 'Comparativa Operativa',
-    subtitle: 'Compara la operación tradicional frente a la plataforma Xupply.',
-    headers: { aspect: 'Aspecto Operativo', traditional: 'Método Tradicional', xupply: 'Con Xupply B2B' },
+    title: t('comparison.title'),
+    subtitle: t('comparison.subtitle'),
+    headers: {
+      aspect: t('comparison.headers.aspect'),
+      traditional: t('comparison.headers.traditional'),
+      xupply: t('comparison.headers.xupply'),
+    },
     rows: [
-      { aspect: 'Pedidos y Compras', traditional: 'Llamadas telefónicas y chats de mensajería dispersos', xupply: 'Catálogo digital con confirmación instantánea' },
-      { aspect: 'Control de Vencimiento', traditional: 'Alimentos vencen en bodega; mermas del 8% al 15%', xupply: 'Algoritmo FEFO estricto: rotación prioritaria y 0% mermas' },
-      { aspect: 'Rastreo de Entregas', traditional: 'Llamadas frecuentes al conductor durante la ruta', xupply: 'GPS satelital en vivo con telemetría y ETA en tiempo real' },
-      { aspect: 'Facturación e Impuestos', traditional: 'Facturas manuales en papel, errores en IVA e INC', xupply: 'Facturación electrónica DIAN con CUFE y QR al instante' },
-      { aspect: 'Decisiones de Compra', traditional: 'Estimaciones sin datos históricos de rotación', xupply: 'Copiloto XupAI analiza consumos históricos y sugiere la orden' },
+      { aspect: t('comparison.rows.r1.aspect'), traditional: t('comparison.rows.r1.traditional'), xupply: t('comparison.rows.r1.xupply') },
+      { aspect: t('comparison.rows.r2.aspect'), traditional: t('comparison.rows.r2.traditional'), xupply: t('comparison.rows.r2.xupply') },
+      { aspect: t('comparison.rows.r3.aspect'), traditional: t('comparison.rows.r3.traditional'), xupply: t('comparison.rows.r3.xupply') },
+      { aspect: t('comparison.rows.r4.aspect'), traditional: t('comparison.rows.r4.traditional'), xupply: t('comparison.rows.r4.xupply') },
+      { aspect: t('comparison.rows.r5.aspect'), traditional: t('comparison.rows.r5.traditional'), xupply: t('comparison.rows.r5.xupply') },
     ],
-    scrollHint: 'Desliza horizontalmente para ver la tabla completa',
+    scrollHint: t('comparison.scrollHint'),
   },
   testimonials: {
-    title: 'Respaldado por el sector gastronómico de Bucaramanga',
+    title: t('testimonials.title'),
     items: [
       {
-        quote: '"Antes perdíamos hasta un 12% en mermas por vencimiento. Con el inventario FEFO de Xupply y el seguimiento GPS, las compras llegan justo a tiempo y las mermas bajaron a cero."',
+        quote: t('testimonials.i1.quote'),
         author: 'Chef Andrés Montoya',
-        role: 'Fundador, Hamburguesería Angus & Co (Cabecera)',
+        role: t('testimonials.i1.role'),
       },
       {
-        quote: '"La facturación DIAN integrada nos ahorró 3 horas diarias de papeleo. Ahora los pedidos de 40 restaurantes se despachan con un solo clic."',
+        quote: t('testimonials.i2.quote'),
         author: 'Claudia Valenzuela',
-        role: 'Gerente Comercial, Distribuidora Avícola Santander',
+        role: t('testimonials.i2.role'),
       },
     ],
   },
   cta: {
-    titleLead: 'Lleva tu operación al',
-    titleHighlight: 'siguiente nivel',
-    subtitle: 'Comienza a operar hoy mismo. Conéctate con los mejores distribuidores y gestiona tu cocina con precisión digital.',
-    register: 'Registrarse',
-    download: 'Descargar APK Android',
+    titleLead: t('cta.titleLead'),
+    titleHighlight: t('cta.titleHighlight'),
+    subtitle: t('cta.subtitle'),
+    register: t('cta.register'),
+    download: t('cta.download'),
   },
   footer: {
-    copyright: 'Xupply © 2026 • Plataforma B2B para Restaurantes y Proveedores',
-    creditsBefore: 'Creado por',
+    copyright: t('footer.copyright'),
+    creditsBefore: t('footer.creditsBefore'),
     authorOne: 'Juan Berroteran',
-    creditsBetween: 'y',
+    creditsBetween: t('footer.creditsBetween'),
     authorTwo: 'Fabio Chamorro',
-    contactLabel: 'Contacto:',
+    contactLabel: t('footer.contactLabel'),
     contactEmail: 'jdbpberroteran@gmail.com',
-    location: 'Bucaramanga, Santander, Colombia • Proyecto de Innovación Tecnológica • ADSO SENA',
+    location: t('footer.location'),
     links: {
-      features: 'Características',
-      simulator: 'Simulador',
-      roles: 'Roles',
-      login: 'Iniciar Sesión',
-      register: 'Registro',
+      features: t('footer.links.features'),
+      simulator: t('footer.links.simulator'),
+      roles: t('footer.links.roles'),
+      login: t('footer.links.login'),
+      register: t('footer.links.register'),
     },
   },
   banners: {
     items: [
       {
-        label: 'Novedad',
-        title: 'Inventario FEFO y trazabilidad en cada pedido',
-        body: 'Publica tus lotes, prioriza los próximos a vencer y despacha con factura electrónica DIAN.',
+        label: t('banners.i1.label'),
+        title: t('banners.i1.title'),
+        body: t('banners.i1.body'),
         image_url: '',
         link_url: '/register',
       },
     ],
   },
   news: {
-    title: 'Novedades de Xupply',
-    subtitle: 'Actualizaciones y noticias para restaurantes y proveedores.',
+    title: t('news.title'),
+    subtitle: t('news.subtitle'),
     items: [
       {
-        title: 'Rastreo GPS en tiempo real',
-        summary: 'Sigue cada entrega desde la bodega hasta el restaurante con telemetría y ETA en vivo.',
+        title: t('news.i1.title'),
+        summary: t('news.i1.summary'),
         date: '2026-09-01',
         image_url: '',
         link_url: '',
       },
       {
-        title: 'Facturación electrónica integrada',
-        summary: 'Emite facturas con CUFE y QR directamente desde la orden de compra.',
+        title: t('news.i2.title'),
+        summary: t('news.i2.summary'),
         date: '2026-09-15',
         image_url: '',
         link_url: '',
@@ -518,8 +534,22 @@ export const DEFAULT_LANDING_CONTENT: LandingContent = {
     ],
   },
   statuses,
-  words: ['en tiempo real', 'sin mermas (FEFO)', 'con factura DIAN y CUFE', 'con GPS satelital', 'en Bucaramanga'],
+  words: [t('words.w1'), t('words.w2'), t('words.w3'), t('words.w4'), t('words.w5')],
 };
+}
+
+let cachedLanguage: string | undefined;
+let cachedDefaults: LandingContent | undefined;
+
+/** Defaults de la landing ya traducidos al idioma activo. */
+export function getDefaultLandingContent(): LandingContent {
+  const language = i18n.resolvedLanguage ?? i18n.language;
+  if (!cachedDefaults || cachedLanguage !== language) {
+    cachedLanguage = language;
+    cachedDefaults = buildDefaultLandingContent();
+  }
+  return cachedDefaults;
+}
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -545,6 +575,6 @@ function deepMerge<T>(defaults: T, published: Record<string, unknown>): T {
 
 /** Combina el contenido publicado con los valores por defecto. */
 export function mergeLandingContent(published: unknown): LandingContent {
-  if (!isPlainObject(published)) return DEFAULT_LANDING_CONTENT;
-  return deepMerge(DEFAULT_LANDING_CONTENT, published);
+  if (!isPlainObject(published)) return getDefaultLandingContent();
+  return deepMerge(getDefaultLandingContent(), published);
 }

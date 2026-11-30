@@ -1,5 +1,6 @@
 import { errorMessage, toast } from '../../../shared/utils/feedback';
 import { useState, useEffect, FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { api } from '../../../shared/api/client';
 import { IconClose } from '../../../shared/ui/Icons';
 import PasswordResetModal from '../../../shared/ui/PasswordResetModal';
@@ -20,6 +21,7 @@ function scopeForRoleName(name?: string): RoleScope {
 }
 
 export default function UsuariosAdmin() {
+  const { t } = useTranslation('admin');
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [roles, setRoles] = useState<Role[]>([]);
   const [restaurants, setRestaurants] = useState<TenantOpt[]>([]);
@@ -100,7 +102,7 @@ export default function UsuariosAdmin() {
       setRestaurants(rest);
       setSuppliers(sup);
     } catch (err: any) {
-      setError(err.message || 'Error cargando catálogos');
+      setError(err.message || t('users.error.load_catalogs'));
     }
   };
 
@@ -130,7 +132,7 @@ export default function UsuariosAdmin() {
       setTotalPages(res.meta.pages);
       setTotalRecords(res.meta.total);
     } catch (err: any) {
-      setError(err.message || 'Error cargando usuarios');
+      setError(err.message || t('users.error.load_users'));
     } finally {
       setLoading(false);
     }
@@ -228,7 +230,7 @@ export default function UsuariosAdmin() {
           method: 'PUT',
           body: JSON.stringify(payload)
         });
-        setSuccess('Usuario actualizado con éxito');
+        setSuccess(t('users.success.updated'));
       } else {
         payload.username = form.username.trim();
         payload.password = form.password;
@@ -236,12 +238,12 @@ export default function UsuariosAdmin() {
           method: 'POST',
           body: JSON.stringify(payload)
         });
-        setSuccess('Usuario creado con éxito');
+        setSuccess(t('users.success.created'));
       }
       setShowForm(false);
       loadUsers();
     } catch (err: any) {
-      setError(err.message || 'Error guardando usuario');
+      setError(err.message || t('users.error.save'));
     }
   };
 
@@ -251,10 +253,10 @@ export default function UsuariosAdmin() {
     setSuccess('');
     try {
       await api(`/admin/users/${confirmDeleteId}`, { method: 'DELETE' });
-      setSuccess('Usuario eliminado definitivamente');
+      setSuccess(t('users.success.deleted'));
       loadUsers();
     } catch (err: any) {
-      setError(err.message || 'Error eliminando usuario');
+      setError(err.message || t('users.error.delete'));
     } finally {
       setConfirmDeleteId(null);
     }
@@ -267,10 +269,12 @@ export default function UsuariosAdmin() {
     try {
       const action = confirmToggleId.is_active ? 'deactivate' : 'activate';
       await api(`/admin/users/${confirmToggleId.id}/${action}`, { method: 'PATCH' });
-      setSuccess(`Usuario ${confirmToggleId.is_active ? 'desactivado' : 'activado'} con éxito`);
+      setSuccess(t('users.success.toggled', {
+        action: confirmToggleId.is_active ? t('common.deactivated') : t('common.activated'),
+      }));
       loadUsers();
     } catch (err: any) {
-      setError(err.message || 'Error cambiando estado');
+      setError(err.message || t('users.error.toggle'));
     } finally {
       setConfirmToggleId(null);
     }
@@ -286,7 +290,7 @@ export default function UsuariosAdmin() {
   const submitResetPassword = async () => {
     if (!resetUser) return;
     if (resetPasswordValue.length < 8) {
-      toast('La contraseña debe tener al menos 8 caracteres', 'error');
+      toast(t('users.error.password_short'), 'error');
       return;
     }
     setSavingReset(true);
@@ -296,13 +300,13 @@ export default function UsuariosAdmin() {
         method: 'PATCH',
         body: JSON.stringify({ password: resetPasswordValue }),
       });
-      setSuccess(`Contraseña actualizada para ${resetUser.name}`);
-      toast('Contraseña actualizada correctamente', 'success');
+      setSuccess(t('users.success.password_updated_for', { name: resetUser.name }));
+      toast(t('users.success.password_updated'), 'success');
       setResetUser(null);
       setResetPasswordValue('');
     } catch (err: any) {
-      setError(errorMessage(err, 'Error reseteando contraseña'));
-      toast(errorMessage(err, 'Error reseteando contraseña'), 'error');
+      setError(errorMessage(err, t('users.error.reset_password')));
+      toast(errorMessage(err, t('users.error.reset_password')), 'error');
     } finally {
       setSavingReset(false);
     }
@@ -313,15 +317,15 @@ export default function UsuariosAdmin() {
       const u = await api<AdminUser>(`/admin/users/${id}`);
       setShowDetail(u);
     } catch (err: any) {
-      setError(err.message || 'Error cargando detalle');
+      setError(err.message || t('users.error.load_detail'));
     }
   };
 
   // Ayudante para nombre de inquilino
   const getTenantName = (u: AdminUser) => {
-    if (u.restaurant_id) return u.restaurant_name || `Restaurante #${u.restaurant_id}`;
-    if (u.supplier_id) return u.supplier_name || `Proveedor #${u.supplier_id}`;
-    return 'Plataforma (Global)';
+    if (u.restaurant_id) return u.restaurant_name || t('users.tenant.restaurant', { id: u.restaurant_id });
+    if (u.supplier_id) return u.supplier_name || t('users.tenant.supplier', { id: u.supplier_id });
+    return t('users.tenant.platform');
   };
 
   return (
@@ -331,15 +335,15 @@ export default function UsuariosAdmin() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl sm:text-2xl font-black text-slate-800 dark:text-white flex items-center gap-2">
-            Gestión de Usuarios
+            {t('users.title')}
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">Total: {totalRecords} registros</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400">{t('users.subtitle', { count: totalRecords })}</p>
         </div>
         <button
           onClick={() => handleOpenForm()}
           className="rounded-xl bg-brand px-4 py-2 font-bold text-white shadow-sm hover:bg-brand-dark transition shrink-0"
         >
-          + Nuevo Usuario
+          {t('users.new')}
         </button>
       </div>
 
@@ -419,23 +423,23 @@ export default function UsuariosAdmin() {
       {/* ConfirmDialogs */}
       <ConfirmDialog
         isOpen={!!confirmDeleteId}
-        title="Eliminar Usuario"
-        message="¿Estás seguro de que deseas eliminar permanentemente este usuario? Esta acción no se puede deshacer y fallará si el usuario tiene información vinculada (pedidos, facturas)."
+        title={t('users.confirm.delete_title')}
+        message={t('users.confirm.delete_message')}
         isDestructive
-        confirmText="Eliminar Definitivamente"
+        confirmText={t('users.confirm.delete_confirm')}
         onConfirm={handleDelete}
         onCancel={() => setConfirmDeleteId(null)}
       />
 
       <ConfirmDialog
         isOpen={!!confirmToggleId}
-        title={confirmToggleId?.is_active ? 'Desactivar Usuario' : 'Activar Usuario'}
+        title={confirmToggleId?.is_active ? t('users.confirm.deactivate_title') : t('users.confirm.activate_title')}
         message={
           confirmToggleId?.is_active
-            ? `¿Deseas desactivar a ${confirmToggleId.name}? No podrá iniciar sesión hasta que sea reactivado.`
-            : `¿Deseas reactivar a ${confirmToggleId?.name}? Volverá a tener acceso al sistema.`
+            ? t('users.confirm.deactivate_message', { name: confirmToggleId.name })
+            : t('users.confirm.activate_message', { name: confirmToggleId?.name ?? '' })
         }
-        confirmText={confirmToggleId?.is_active ? 'Sí, Desactivar' : 'Sí, Activar'}
+        confirmText={confirmToggleId?.is_active ? t('users.confirm.deactivate_confirm') : t('users.confirm.activate_confirm')}
         onConfirm={handleToggleActive}
         onCancel={() => setConfirmToggleId(null)}
       />

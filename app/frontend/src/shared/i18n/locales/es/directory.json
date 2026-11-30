@@ -1,5 +1,12 @@
 {
   "directory_title": "Directorio de Proveedores por Categoría",
+  "possible_clients_title": "Posibles Clientes",
+  "possible_clients_subtitle": "Directorio de restaurantes en la plataforma para ofrecer tus productos.",
+  "loading_clients": "Cargando clientes...",
+  "fallback_category": "Restaurante",
+  "fallback_city": "Ciudad",
+  "no_clients": "No se encontraron restaurantes.",
+  "key_supplies": "Insumos Clave",
   "general": "General",
   "default_desc": "Proveedor de insumos para el sector gastronómico.",
   "view_profile": "Ver Perfil",
@@ -36,5 +43,28 @@
   "view_supplies": "Ver Catálogo de Insumos",
   "explore_directory": "Explorar Directorio",
   "recommendation_based": "Recomendación basada en categoría de cocina: {{category}}",
-  "dispatch_area": "Despachos en Bucaramanga y Santander"
+  "dispatch_area": "Despachos en Bucaramanga y Santander",
+  "gastronomy": "Gastronomía",
+  "recommended": {
+    "santander": {
+      "category": "Abarrotes, Aceites & Carga Seca",
+      "badge": "98% Compatibilidad con tu Menú",
+      "for": "Aceites vegetales, arroces, salsas base y empaques con entrega matutina garantizada"
+    },
+    "oriente": {
+      "category": "Carnes de Res, Cerdo & Aves",
+      "badge": "Recomendado para BBQ & Parrilla",
+      "for": "Cortes madurados, pechugas fileteadas, costillas y tocineta al por mayor"
+    },
+    "cumbre": {
+      "category": "Lácteos, Quesos & Repostería",
+      "badge": "Ideal para Postres & Brunch",
+      "for": "Quesos mozzarella, crema de leche, mantequilla artesanal y coberturas de chocolate"
+    },
+    "cosechas": {
+      "category": "Frutas, Vegetales & Hierbas",
+      "badge": "Cosecha Directa Fresca",
+      "for": "Aguacates hass, verduras limpias, papas lavadas y cítricos seleccionados"
+    }
+  }
 }

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import VehicleBadge from '../../../../shared/ui/VehicleBadge';
 import { TeamUser } from '../types';
 import RoleBadge from './RoleBadge';
@@ -15,6 +16,8 @@ export default function MobileUserCards({
   onDeactivate: (user: TeamUser) => void;
   onOpenLogistics: () => void;
 }) {
+  const { t } = useTranslation('identity');
+
   return (
     <div className="grid grid-cols-1 gap-3 md:hidden">
       {users.map((u) => {
@@ -53,7 +56,7 @@ export default function MobileUserCards({
 
             <div className="mt-3 grid grid-cols-2 gap-2 text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl">
               <div>
-                <span className="text-[10px] text-slate-400 block font-semibold">TELÉFONO</span>
+                <span className="text-[10px] text-slate-400 block font-semibold">{t('team.mobile.phone')}</span>
                 {u.phone ? (
                   <a href={`tel:${u.phone}`} className="text-brand font-medium inline-flex items-center gap-1">
                     <svg className="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -62,11 +65,11 @@ export default function MobileUserCards({
                     <span>{u.phone}</span>
                   </a>
                 ) : (
-                  <span className="text-slate-400">Sin teléfono</span>
+                  <span className="text-slate-400">{t('team.mobile.noPhone')}</span>
                 )}
               </div>
               <div>
-                <span className="text-[10px] text-slate-400 block font-semibold">ESTADO</span>
+                <span className="text-[10px] text-slate-400 block font-semibold">{t('team.mobile.status')}</span>
                 <span
                   className={`inline-flex items-center gap-1 font-bold ${
                     u.is_active ? 'text-emerald-700' : 'text-rose-600'
@@ -77,7 +80,7 @@ export default function MobileUserCards({
                       u.is_active ? 'bg-emerald-500' : 'bg-rose-500'
                     }`}
                   />
-                  {u.is_active ? 'Activo' : 'Inactivo'}
+                  {u.is_active ? t('common.status.active') : t('common.status.inactive')}
                 </span>
               </div>
             </div>
@@ -92,7 +95,7 @@ export default function MobileUserCards({
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
                   </svg>
-                  <span>Asignar Pedido / Ver en Mapa GPS</span>
+                  <span>{t('team.mobile.assignMap')}</span>
                 </button>
               </div>
             )}
@@ -103,19 +106,19 @@ export default function MobileUserCards({
                 onClick={() => onEdit(u)}
                 className="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700 hover:bg-blue-100"
               >
-                Editar
+                {t('common.action.edit')}
               </button>
               <button
                 onClick={() => onResetPassword(u)}
                 className="rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 hover:bg-amber-100"
               >
-                Clave
+                {t('common.action.password')}
               </button>
               <button
                 onClick={() => onDeactivate(u)}
                 className="rounded-lg bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100"
               >
-                {u.is_active ? 'Desactivar' : 'Activar'}
+                {u.is_active ? t('common.action.deactivate') : t('common.action.activate')}
               </button>
             </div>
           </div>
@@ -129,8 +132,8 @@ export default function MobileUserCards({
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </div>
-          <p className="font-bold text-slate-800">No se encontraron usuarios</p>
-          <p className="text-xs text-slate-400 mt-1">Prueba con otra pestaña o limpia el buscador.</p>
+          <p className="font-bold text-slate-800">{t('team.mobile.emptyTitle')}</p>
+          <p className="text-xs text-slate-400 mt-1">{t('team.mobile.emptyHint')}</p>
         </div>
       )}
     </div>

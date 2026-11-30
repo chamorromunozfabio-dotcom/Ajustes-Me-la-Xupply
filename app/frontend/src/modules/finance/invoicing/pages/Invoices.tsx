@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { toast } from '../../../../shared/utils/feedback';
 import { useEffect, useState } from 'react';
 import { api } from '../../../../shared/api/client';
@@ -14,6 +15,8 @@ interface Row {
 }
 
 export default function Invoices() {
+  const { t, i18n } = useTranslation('finance');
+  const locale = i18n.language === 'en' ? 'en-US' : 'es-CO';
   const { user } = useAuth();
   const { push } = useNotifications();
   const [invoices, setInvoices] = useState<Invoice[]>([]);
@@ -38,13 +41,17 @@ export default function Invoices() {
     load();
   }, []);
 
+  const paymentMethods = ['Efectivo', 'Tarjeta', 'Nequi', 'PSE', 'Daviplata', 'Credito'];
+  const statusLabel = (status: string) =>
+    t(`invoices.status.${status}`, { defaultValue: INVOICE_STATUS[status]?.label ?? status });
+
   const submit = async () => {
     try {
       const items = rows
         .filter((r) => r.description.trim())
         .map((r) => ({ description: r.description, quantity: Number(r.quantity), unit_price: Number(r.unit_price) }));
       if (items.length === 0) {
-        toast('Agrega al menos un ítem antes de emitir la factura', 'error');
+        toast(t('invoices.feedback.need_item'), 'error');
         return;
       }
       await api('/invoices', {
@@ -57,7 +64,7 @@ export default function Invoices() {
           items,
         }),
       });
-      push({ message: 'Factura emitida', at: new Date().toISOString() });
+      push({ message: t('invoices.feedback.issued'), at: new Date().toISOString() });
       setModal(false);
       load();
     } catch (err) {
@@ -71,7 +78,7 @@ export default function Invoices() {
       if (motivoStr !== undefined) body.motivo = motivoStr;
       await api(`/invoices/${id}/status`, { method: 'PATCH', body: JSON.stringify(body) });
       if (status === 'anulada') {
-        push({ message: 'Factura anulada', at: new Date().toISOString() });
+        push({ message: t('invoices.feedback.cancelled'), at: new Date().toISOString() });
         setAnularId(null);
         setMotivo('');
       }
@@ -87,20 +94,25 @@ export default function Invoices() {
   if (invoiceMode) {
     return (
       <div className="rounded-lg border bg-white p-6 text-center">
-        <h2 className="text-lg font-semibold">Facturación</h2>
-        <p className="text-sm text-gray-600">Las facturas las emiten los restaurantes. Aquí puedes consultarlas.</p>
+        <h2 className="text-lg font-semibold">{t('invoices.supplier_title')}</h2>
+        <p className="text-sm text-gray-600">{t('invoices.supplier_note')}</p>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-sm">
-            <thead><tr className="border-b text-left text-gray-500"><th className="px-3 py-2">Factura</th><th className="px-3 py-2">Cliente</th><th className="px-3 py-2 text-right">Total</th><th className="px-3 py-2">Estado</th></tr></thead>
+            <thead><tr className="border-b text-left text-gray-500">
+              <th className="px-3 py-2">{t('invoices.table.invoice')}</th>
+              <th className="px-3 py-2">{t('invoices.table.client')}</th>
+              <th className="px-3 py-2 text-right">{t('invoices.table.total')}</th>
+              <th className="px-3 py-2">{t('invoices.table.status')}</th>
+            </tr></thead>
             <tbody>
               {invoices.map((inv) => (
                 <tr key={inv.id} className="border-b">
                   <td className="px-3 py-2">{inv.invoice_code}</td>
                   <td className="px-3 py-2">{inv.client_name ?? '—'}</td>
-                  <td className="px-3 py-2 text-right">{formatMoney(inv.total)}</td>
+                  <td className="px-3 py-2 text-right">{formatMoney(inv.total, locale)}</td>
                   <td className="px-3 py-2">
                     <span className={`rounded-full px-2 py-0.5 text-xs ${INVOICE_STATUS[inv.status]?.color ?? ''}`}>
-                      {INVOICE_STATUS[inv.status]?.label ?? inv.status}
+                      {statusLabel(inv.status)}
                     </span>
                   </td>
                 </tr>
@@ -115,21 +127,23 @@ export default function Invoices() {
   return (
     <div>
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-xl font-bold">Facturación electrónica</h2>
-        <button onClick={() => setModal(true)} className="rounded bg-brand px-4 py-2 text-sm text-white">+ Nueva factura</button>
+        <h2 className="text-xl font-bold">{t('invoices.title')}</h2>
+        <button onClick={() => setModal(true)} className="rounded bg-brand px-4 py-2 text-sm text-white">
+          {t('invoices.new')}
+        </button>
       </div>
       <div className="overflow-x-auto rounded-lg border bg-white">
         <table className="w-full text-sm">
           <thead className="border-b bg-gray-50 text-left text-gray-500">
             <tr>
-              <th className="px-3 py-2">Factura</th>
-              <th className="px-3 py-2">Cliente</th>
-              <th className="px-3 py-2 text-right">Subtotal</th>
-              <th className="px-3 py-2 text-right">IVA</th>
-              <th className="px-3 py-2 text-right">Total</th>
-              <th className="px-3 py-2">Estado</th>
-              <th className="px-3 py-2">Fecha</th>
-              <th className="px-3 py-2">Acciones</th>
+              <th className="px-3 py-2">{t('invoices.table.invoice')}</th>
+              <th className="px-3 py-2">{t('invoices.table.client')}</th>
+              <th className="px-3 py-2 text-right">{t('invoices.table.subtotal')}</th>
+              <th className="px-3 py-2 text-right">{t('invoices.table.iva')}</th>
+              <th className="px-3 py-2 text-right">{t('invoices.table.total')}</th>
+              <th className="px-3 py-2">{t('invoices.table.status')}</th>
+              <th className="px-3 py-2">{t('invoices.table.date')}</th>
+              <th className="px-3 py-2">{t('invoices.table.actions')}</th>
             </tr>
           </thead>
           <tbody>
@@ -137,28 +151,34 @@ export default function Invoices() {
               <tr key={inv.id} className="border-b">
                 <td className="px-3 py-2">{inv.invoice_code}</td>
                 <td className="px-3 py-2">{inv.client_name ?? '—'}</td>
-                <td className="px-3 py-2 text-right">{formatMoney(inv.subtotal)}</td>
-                <td className="px-3 py-2 text-right">{formatMoney(inv.iva_amount)}</td>
-                <td className="px-3 py-2 text-right font-semibold">{formatMoney(inv.total)}</td>
+                <td className="px-3 py-2 text-right">{formatMoney(inv.subtotal, locale)}</td>
+                <td className="px-3 py-2 text-right">{formatMoney(inv.iva_amount, locale)}</td>
+                <td className="px-3 py-2 text-right font-semibold">{formatMoney(inv.total, locale)}</td>
                 <td className="px-3 py-2">
                   <span className={`rounded-full px-2 py-0.5 text-xs ${INVOICE_STATUS[inv.status]?.color ?? ''}`}>
-                    {INVOICE_STATUS[inv.status]?.label ?? inv.status}
+                    {statusLabel(inv.status)}
                   </span>
                 </td>
-                <td className="px-3 py-2 text-xs">{formatDate(inv.created_at)}</td>
+                <td className="px-3 py-2 text-xs">{formatDate(inv.created_at, locale)}</td>
                 <td className="px-3 py-2 space-x-2">
                   {INVOICE_TRANSITIONS[inv.status]?.includes('emitida') && (
-                    <button onClick={() => changeStatus(inv.id, 'emitida')} className="rounded border border-blue-600 px-2 py-1 text-xs text-blue-600 mr-2">Emitir</button>
+                    <button onClick={() => changeStatus(inv.id, 'emitida')} className="rounded border border-blue-600 px-2 py-1 text-xs text-blue-600 mr-2">
+                      {t('invoices.actions.issue')}
+                    </button>
                   )}
                   {INVOICE_TRANSITIONS[inv.status]?.includes('pagada') && (
-                    <button onClick={() => changeStatus(inv.id, 'pagada')} className="rounded border border-green-600 px-2 py-1 text-xs text-green-600 mr-2">Pagar</button>
+                    <button onClick={() => changeStatus(inv.id, 'pagada')} className="rounded border border-green-600 px-2 py-1 text-xs text-green-600 mr-2">
+                      {t('invoices.actions.pay')}
+                    </button>
                   )}
                   {INVOICE_TRANSITIONS[inv.status]?.includes('anulada') && (
-                    <button onClick={() => setAnularId(inv.id)} className="rounded border border-rose-600 px-2 py-1 text-xs text-rose-600">Anular</button>
+                    <button onClick={() => setAnularId(inv.id)} className="rounded border border-rose-600 px-2 py-1 text-xs text-rose-600">
+                      {t('invoices.actions.cancel')}
+                    </button>
                   )}
                   {inv.status === 'anulada' && inv.motivo && (
                     <div className="text-xs text-slate-500 mt-1 max-w-[150px] truncate" title={inv.motivo}>
-                      Motivo: {inv.motivo}
+                      {t('invoices.actions.reason')} {inv.motivo}
                     </div>
                   )}
                 </td>
@@ -169,53 +189,55 @@ export default function Invoices() {
       </div>
 
       {modal && (
-        <Modal title="Nueva factura" onClose={() => setModal(false)}>
+        <Modal title={t('invoices.modal.title')} onClose={() => setModal(false)}>
           <div className="space-y-3">
             <div>
-              <label className="mb-1 block text-sm font-medium">Pedido (opcional)</label>
+              <label className="mb-1 block text-sm font-medium">{t('invoices.modal.order')}</label>
               <select value={form.order_id} onChange={(e) => setForm({ ...form, order_id: e.target.value })} className={input}>
-                <option value="">Sin pedido asociado</option>
+                <option value="">{t('invoices.modal.no_order')}</option>
                 {orders.map((o) => (
-                  <option key={o.id} value={o.id}>{o.order_code} · {formatMoney(o.total)}</option>
+                  <option key={o.id} value={o.id}>{o.order_code} · {formatMoney(o.total, locale)}</option>
                 ))}
               </select>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1 block text-sm font-medium">Cliente</label>
+                <label className="mb-1 block text-sm font-medium">{t('invoices.modal.client')}</label>
                 <input value={form.client_name} onChange={(e) => setForm({ ...form, client_name: e.target.value })} className={input} />
               </div>
               <div>
-                <label className="mb-1 block text-sm font-medium">Email (para enviar)</label>
+                <label className="mb-1 block text-sm font-medium">{t('invoices.modal.email')}</label>
                 <input type="email" value={form.client_email} onChange={(e) => setForm({ ...form, client_email: e.target.value })} className={input} />
               </div>
             </div>
             <div>
-              <label className="mb-1 block text-sm font-medium">Método de pago</label>
+              <label className="mb-1 block text-sm font-medium">{t('invoices.modal.payment_method')}</label>
               <select value={form.payment_method} onChange={(e) => setForm({ ...form, payment_method: e.target.value })} className={input}>
-                {['Efectivo', 'Tarjeta', 'Nequi', 'PSE', 'Daviplata', 'Credito'].map((m) => (
-                  <option key={m} value={m}>{m}</option>
+                {paymentMethods.map((m) => (
+                  <option key={m} value={m}>{t(`invoices.payment_methods.${m}`, { defaultValue: m })}</option>
                 ))}
               </select>
             </div>
             <div className="space-y-2">
               {rows.map((r, idx) => (
                 <div key={idx} className="grid grid-cols-3 gap-2">
-                  <input value={r.description} onChange={(e) => setRows(rows.map((x, i) => i === idx ? { ...x, description: e.target.value } : x))} placeholder="Descripción" className={input} />
+                  <input value={r.description} onChange={(e) => setRows(rows.map((x, i) => i === idx ? { ...x, description: e.target.value } : x))} placeholder={t('invoices.modal.description')} className={input} />
                   <input type="number" value={r.quantity} onChange={(e) => setRows(rows.map((x, i) => i === idx ? { ...x, quantity: e.target.value } : x))} className={input} />
                   <input type="number" value={r.unit_price} onChange={(e) => setRows(rows.map((x, i) => i === idx ? { ...x, unit_price: e.target.value } : x))} className={input} />
                 </div>
               ))}
-              <button onClick={() => setRows([...rows, { description: '', quantity: '1', unit_price: '0' }])} className="text-sm text-brand">+ Agregar ítem</button>
+              <button onClick={() => setRows([...rows, { description: '', quantity: '1', unit_price: '0' }])} className="text-sm text-brand">
+                {t('invoices.modal.add_item')}
+              </button>
             </div>
-            <button onClick={submit} className="w-full rounded bg-brand py-2 text-white">Emitir factura</button>
+            <button onClick={submit} className="w-full rounded bg-brand py-2 text-white">{t('invoices.modal.issue')}</button>
           </div>
         </Modal>
       )}
 
       {anularId !== null && (
-        <Modal 
-          title="Confirmar anulación" 
+        <Modal
+          title={t('invoices.modal.cancel_title')}
           onClose={() => {
             setAnularId(null);
             setMotivo('');
@@ -224,19 +246,19 @@ export default function Invoices() {
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
-                Motivo de la anulación
+                {t('invoices.modal.cancel_reason')}
               </label>
               <textarea
                 value={motivo}
                 onChange={(e) => setMotivo(e.target.value)}
                 className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-rose-500 focus:outline-none focus:ring-1 focus:ring-rose-500 min-h-[100px]"
-                placeholder="Explica brevemente por qué anulas esta factura..."
+                placeholder={t('invoices.modal.cancel_placeholder')}
               />
               <p className={`text-xs mt-1 ${motivo.trim().length < 5 ? 'text-rose-500' : 'text-slate-500'}`}>
-                {motivo.trim().length} / 5 caracteres mínimos obligatorios.
+                {t('invoices.modal.cancel_hint', { count: motivo.trim().length })}
               </p>
             </div>
-            
+
             <div className="flex gap-3 justify-end pt-2">
               <button
                 onClick={() => {
@@ -245,14 +267,14 @@ export default function Invoices() {
                 }}
                 className="px-4 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
               >
-                Cancelar
+                {t('invoices.modal.cancel')}
               </button>
               <button
                 onClick={() => changeStatus(anularId, 'anulada', motivo)}
                 disabled={motivo.trim().length < 5}
                 className="px-4 py-2 rounded-lg text-sm font-medium text-white bg-rose-600 hover:bg-rose-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
-                Confirmar anulación
+                {t('invoices.modal.confirm_cancel')}
               </button>
             </div>
           </div>

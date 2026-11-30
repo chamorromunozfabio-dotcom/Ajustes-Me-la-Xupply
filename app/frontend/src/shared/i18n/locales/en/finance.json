@@ -1,0 +1,297 @@
+{
+  "invoices": {
+    "title": "Electronic invoicing",
+    "supplier_title": "Invoicing",
+    "supplier_note": "Invoices are issued by restaurants. You can review them here.",
+    "new": "+ New invoice",
+    "table": {
+      "invoice": "Invoice",
+      "client": "Client",
+      "subtotal": "Subtotal",
+      "iva": "VAT",
+      "total": "Total",
+      "status": "Status",
+      "date": "Date",
+      "actions": "Actions"
+    },
+    "actions": {
+      "issue": "Issue",
+      "pay": "Pay",
+      "cancel": "Cancel",
+      "reason": "Reason:"
+    },
+    "status": {
+      "borrador": "Draft",
+      "emitida": "Issued",
+      "pagada": "Paid",
+      "anulada": "Cancelled"
+    },
+    "payment_methods": {
+      "Efectivo": "Cash",
+      "Tarjeta": "Card",
+      "Nequi": "Nequi",
+      "PSE": "PSE",
+      "Daviplata": "Daviplata",
+      "Credito": "Credit"
+    },
+    "modal": {
+      "title": "New invoice",
+      "order": "Order (optional)",
+      "no_order": "No associated order",
+      "client": "Client",
+      "email": "Email (for delivery)",
+      "payment_method": "Payment method",
+      "description": "Description",
+      "add_item": "+ Add item",
+      "issue": "Issue invoice",
+      "cancel_title": "Confirm cancellation",
+      "cancel_reason": "Cancellation reason",
+      "cancel_placeholder": "Briefly explain why you are cancelling this invoice...",
+      "cancel_hint": "{{count}} / 5 minimum characters required.",
+      "cancel": "Cancel",
+      "confirm_cancel": "Confirm cancellation"
+    },
+    "feedback": {
+      "issued": "Invoice issued",
+      "cancelled": "Invoice cancelled",
+      "need_item": "Add at least one item before issuing the invoice"
+    }
+  },
+  "accounting": {
+    "title": "Accounting",
+    "new": "+ New entry",
+    "income": "Income",
+    "expenses": "Expenses",
+    "balance": "Balance",
+    "table": {
+      "date": "Date",
+      "type": "Type",
+      "description": "Description",
+      "category": "Category",
+      "amount": "Amount"
+    },
+    "type": {
+      "ingreso": "Income",
+      "egreso": "Expense"
+    },
+    "payment_methods": {
+      "Efectivo": "Cash",
+      "Tarjeta": "Card",
+      "Nequi": "Nequi",
+      "PSE": "PSE",
+      "Daviplata": "Daviplata",
+      "Credito": "Credit"
+    },
+    "empty": "No entries recorded.",
+    "modal": {
+      "title": "New entry",
+      "type": "Type",
+      "amount": "Amount",
+      "description": "Description",
+      "category": "Category",
+      "payment_method": "Payment method",
+      "save": "Save entry"
+    },
+    "feedback": {
+      "created": "Accounting entry recorded"
+    }
+  },
+  "plans": {
+    "eyebrow": "Xupply Hybrid B2B Model",
+    "title": "Xupply Subscription Plans",
+    "subtitle": "Scale your restaurant or distributor. Choose the access level you need: from essential basic operations to AI-powered demand forecasting.",
+    "current_plan": "Your Current Active Plan:",
+    "names": {
+      "basico": "Basic Plan",
+      "medio": "Growth Plan",
+      "premium": "Premium Plan"
+    },
+    "full_names": {
+      "basico": "Basic Plan (Essential)",
+      "medio": "Growth Plan (Growth)",
+      "premium": "Premium Plan (Full Access)"
+    },
+    "subtitles": {
+      "basico": "Essential Features",
+      "medio": "Growth and Efficiency",
+      "premium": "Full Control and Automation"
+    },
+    "prices": {
+      "basico": "$0",
+      "medio": "$250,000",
+      "premium": "$500,000"
+    },
+    "billing": {
+      "basico": "Free forever",
+      "medio": "COP / month",
+      "premium": "COP / month"
+    },
+    "badges": {
+      "basico": "Starter",
+      "medio": "Most Popular",
+      "premium": "Full VIP Access"
+    },
+    "active_badge": "Currently Active Plan",
+    "tier": "Tier: {{tier}}",
+    "features_title": "Features and Access:",
+    "features": {
+      "basico": {
+        "catalog": "B2B supplies catalog and orders",
+        "history": "Purchase history and details",
+        "delivery": "Secure delivery confirmation with code",
+        "ai": "AI assistant in basic query mode",
+        "recipes": "Dish recipes and automatic costing",
+        "reorder": "Reorder point alerts (minimum stock)",
+        "suppliers": "Supplier recommendations by cuisine",
+        "team": "Team and staff management",
+        "predictions": "AI-powered inventory forecasting",
+        "analytics": "Financial analytics and profitability reports"
+      },
+      "medio": {
+        "catalog": "B2B supplies catalog and orders",
+        "history": "Purchase history and details",
+        "delivery": "Secure delivery confirmation with code",
+        "ai": "Full AI assistant (costs, waste, suppliers)",
+        "recipes": "Dish recipes and automatic costing",
+        "reorder": "Reorder point alerts (minimum stock)",
+        "suppliers": "Supplier recommendations by cuisine",
+        "team": "Team and staff management",
+        "predictions": "AI-powered inventory forecasting",
+        "analytics": "Financial analytics and profitability reports"
+      },
+      "premium": {
+        "catalog": "B2B supplies catalog and orders",
+        "history": "Purchase history and details",
+        "delivery": "Secure delivery confirmation with code",
+        "ai": "Advanced AI assistant for complex cases",
+        "recipes": "Dish recipes and automatic costing",
+        "reorder": "Reorder point alerts (minimum stock)",
+        "suppliers": "Supplier recommendations by cuisine",
+        "team": "Team and staff management",
+        "predictions": "AI-powered inventory forecasting",
+        "analytics": "Financial analytics and profitability reports"
+      }
+    },
+    "buttons": {
+      "active": "Plan Active on Your Account",
+      "basico": "Switch to Basic Plan",
+      "paid": "Pay {{price}} / month with Wompi"
+    },
+    "success": "You have activated {{plan}}! Your permissions and access have been updated.",
+    "updated": "Plan updated to {{plan}}",
+    "close": "Close",
+    "matrix": {
+      "title": "Access Matrix by Subscription Level",
+      "subtitle": "Compare in detail how platform features are enabled for each plan.",
+      "columns": {
+        "module": "Module / Feature",
+        "basico": "Basic Plan",
+        "medio": "Growth Plan",
+        "premium": "Premium Plan"
+      },
+      "rows": {
+        "orders": {
+          "label": "B2B Orders and Supplies Catalog",
+          "basico": "Essential",
+          "basico_tone": "check",
+          "medio": "Unlimited",
+          "medio_tone": "check",
+          "premium": "Unlimited",
+          "premium_tone": "check"
+        },
+        "delivery": {
+          "label": "Secure Delivery with Manager/Driver Key or Code",
+          "basico": "Included",
+          "basico_tone": "check",
+          "medio": "Included",
+          "medio_tone": "check",
+          "premium": "Included",
+          "premium_tone": "check"
+        },
+        "team": {
+          "label": "Team Management (Employees / Drivers)",
+          "basico": "Locked",
+          "basico_tone": "close",
+          "medio": "Up to 5 users",
+          "medio_tone": "check",
+          "premium": "Unlimited fleet",
+          "premium_tone": "check"
+        },
+        "suppliers": {
+          "label": "Supplier Recommendations by Cuisine",
+          "basico": "Locked",
+          "basico_tone": "close",
+          "medio": "Active",
+          "medio_tone": "check",
+          "premium": "VIP priority",
+          "premium_tone": "check"
+        },
+        "recipes": {
+          "label": "Recipe Book and Dish Costing",
+          "basico": "Locked",
+          "basico_tone": "close",
+          "medio": "Active",
+          "medio_tone": "check",
+          "premium": "Unlimited",
+          "premium_tone": "check"
+        },
+        "reorder": {
+          "label": "Smart Reorder Alerts (ROP)",
+          "basico": "Locked",
+          "basico_tone": "close",
+          "medio": "Active",
+          "medio_tone": "check",
+          "premium": "Real time",
+          "premium_tone": "check"
+        },
+        "ai": {
+          "label": "Xupply AI Assistant (Floating Window)",
+          "basico": "Basic queries",
+          "basico_tone": "warn",
+          "medio": "Full",
+          "medio_tone": "check",
+          "premium": "Ultra Expert Mode",
+          "premium_tone": "star"
+        },
+        "predictions": {
+          "label": "AI Inventory and Future Demand Forecasting",
+          "basico": "Locked",
+          "basico_tone": "close",
+          "medio": "Locked",
+          "medio_tone": "close",
+          "premium": "Neural Algorithm",
+          "premium_tone": "star"
+        }
+      }
+    }
+  },
+  "payments": {
+    "missing_id": "The payment identifier is missing.",
+    "approved": "Payment approved",
+    "not_completed": "The payment was not completed",
+    "confirming": "Confirming your payment…",
+    "pending": "Payment pending",
+    "approved_text": "The transaction was confirmed by Wompi.",
+    "rejected_text": "Wompi rejected or cancelled the transaction.",
+    "verifying": "We are verifying the transaction with the payment gateway. Do not close this page.",
+    "waiting": "This may take a few seconds while Wompi confirms the transaction.",
+    "concept": "Concept",
+    "value": "Value",
+    "reference": "Reference",
+    "status": "Status",
+    "subscription": "Subscription {{plan}}",
+    "order": "Order {{code}}",
+    "status_labels": {
+      "creado": "Created",
+      "pendiente": "Pending",
+      "aprobado": "Approved",
+      "rechazado": "Rejected",
+      "expirado": "Expired",
+      "reembolsado": "Refunded",
+      "fallido": "Failed"
+    },
+    "view_order": "View order",
+    "view_plan": "View my plan",
+    "go_home": "Go to home"
+  }
+}

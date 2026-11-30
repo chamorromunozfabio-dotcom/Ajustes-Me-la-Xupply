@@ -1,0 +1,297 @@
+{
+  "invoices": {
+    "title": "Facturación electrónica",
+    "supplier_title": "Facturación",
+    "supplier_note": "Las facturas las emiten los restaurantes. Aquí puedes consultarlas.",
+    "new": "+ Nueva factura",
+    "table": {
+      "invoice": "Factura",
+      "client": "Cliente",
+      "subtotal": "Subtotal",
+      "iva": "IVA",
+      "total": "Total",
+      "status": "Estado",
+      "date": "Fecha",
+      "actions": "Acciones"
+    },
+    "actions": {
+      "issue": "Emitir",
+      "pay": "Pagar",
+      "cancel": "Anular",
+      "reason": "Motivo:"
+    },
+    "status": {
+      "borrador": "Borrador",
+      "emitida": "Emitida",
+      "pagada": "Pagada",
+      "anulada": "Anulada"
+    },
+    "payment_methods": {
+      "Efectivo": "Efectivo",
+      "Tarjeta": "Tarjeta",
+      "Nequi": "Nequi",
+      "PSE": "PSE",
+      "Daviplata": "Daviplata",
+      "Credito": "Crédito"
+    },
+    "modal": {
+      "title": "Nueva factura",
+      "order": "Pedido (opcional)",
+      "no_order": "Sin pedido asociado",
+      "client": "Cliente",
+      "email": "Email (para enviar)",
+      "payment_method": "Método de pago",
+      "description": "Descripción",
+      "add_item": "+ Agregar ítem",
+      "issue": "Emitir factura",
+      "cancel_title": "Confirmar anulación",
+      "cancel_reason": "Motivo de la anulación",
+      "cancel_placeholder": "Explica brevemente por qué anulas esta factura...",
+      "cancel_hint": "{{count}} / 5 caracteres mínimos obligatorios.",
+      "cancel": "Cancelar",
+      "confirm_cancel": "Confirmar anulación"
+    },
+    "feedback": {
+      "issued": "Factura emitida",
+      "cancelled": "Factura anulada",
+      "need_item": "Agrega al menos un ítem antes de emitir la factura"
+    }
+  },
+  "accounting": {
+    "title": "Contabilidad",
+    "new": "+ Nuevo movimiento",
+    "income": "Ingresos",
+    "expenses": "Egresos",
+    "balance": "Balance",
+    "table": {
+      "date": "Fecha",
+      "type": "Tipo",
+      "description": "Descripción",
+      "category": "Categoría",
+      "amount": "Monto"
+    },
+    "type": {
+      "ingreso": "Ingreso",
+      "egreso": "Egreso"
+    },
+    "payment_methods": {
+      "Efectivo": "Efectivo",
+      "Tarjeta": "Tarjeta",
+      "Nequi": "Nequi",
+      "PSE": "PSE",
+      "Daviplata": "Daviplata",
+      "Credito": "Crédito"
+    },
+    "empty": "Sin movimientos registrados.",
+    "modal": {
+      "title": "Nuevo movimiento",
+      "type": "Tipo",
+      "amount": "Monto",
+      "description": "Descripción",
+      "category": "Categoría",
+      "payment_method": "Método de pago",
+      "save": "Guardar movimiento"
+    },
+    "feedback": {
+      "created": "Movimiento contable registrado"
+    }
+  },
+  "plans": {
+    "eyebrow": "Modelo Híbrido Xupply B2B",
+    "title": "Planes de Suscripción Xupply",
+    "subtitle": "Escala tu restaurante o distribuidora. Elige el nivel de acceso que necesitas: desde operaciones básicas esenciales hasta analítica predictiva de demanda con Inteligencia Artificial.",
+    "current_plan": "Tu Plan Activo Actual:",
+    "names": {
+      "basico": "Plan Básico",
+      "medio": "Plan Medio",
+      "premium": "Plan Premium"
+    },
+    "full_names": {
+      "basico": "Plan Básico (Esencial)",
+      "medio": "Plan Medio (Crecimiento)",
+      "premium": "Plan Premium (Acceso Total)"
+    },
+    "subtitles": {
+      "basico": "Funcionalidades Esenciales",
+      "medio": "Crecimiento y Eficiencia",
+      "premium": "Control Total y Automatización"
+    },
+    "prices": {
+      "basico": "$0",
+      "medio": "$250.000",
+      "premium": "$500.000"
+    },
+    "billing": {
+      "basico": "Gratis de por vida",
+      "medio": "COP / mes",
+      "premium": "COP / mes"
+    },
+    "badges": {
+      "basico": "Inicial",
+      "medio": "Más Popular",
+      "premium": "Acceso Total VIP"
+    },
+    "active_badge": "Plan Actual Activo",
+    "tier": "Tier: {{tier}}",
+    "features_title": "Funcionalidades y Accesos:",
+    "features": {
+      "basico": {
+        "catalog": "Catálogo de insumos y pedidos B2B",
+        "history": "Historial y detalle de compras",
+        "delivery": "Confirmación segura de entregas con código",
+        "ai": "Asistente IA en modo consulta básica",
+        "recipes": "Recetas de platos y costeo automático",
+        "reorder": "Alertas de punto de reorden (Stock mínimo)",
+        "suppliers": "Recomendaciones de proveedores por gastronomía",
+        "team": "Gestión de equipo y colaboradores",
+        "predictions": "Predicción de inventario con Inteligencia Artificial",
+        "analytics": "Analítica financiera y reportes de rentabilidad"
+      },
+      "medio": {
+        "catalog": "Catálogo de insumos y pedidos B2B",
+        "history": "Historial y detalle de compras",
+        "delivery": "Confirmación segura de entregas con código",
+        "ai": "Asistente IA completo (costos, mermas, proveedores)",
+        "recipes": "Recetas de platos y costeo automático",
+        "reorder": "Alertas de punto de reorden (Stock mínimo)",
+        "suppliers": "Recomendaciones de proveedores por gastronomía",
+        "team": "Gestión de equipo y colaboradores",
+        "predictions": "Predicción de inventario con Inteligencia Artificial",
+        "analytics": "Analítica financiera y reportes de rentabilidad"
+      },
+      "premium": {
+        "catalog": "Catálogo de insumos y pedidos B2B",
+        "history": "Historial y detalle de compras",
+        "delivery": "Confirmación segura de entregas con código",
+        "ai": "Asistente IA Avanzado con resolución de casos complejos",
+        "recipes": "Recetas de platos y costeo automático",
+        "reorder": "Alertas de punto de reorden (Stock mínimo)",
+        "suppliers": "Recomendaciones de proveedores por gastronomía",
+        "team": "Gestión de equipo y colaboradores",
+        "predictions": "Predicción de inventario con Inteligencia Artificial",
+        "analytics": "Analítica financiera y reportes de rentabilidad"
+      }
+    },
+    "buttons": {
+      "active": "Plan Activo en tu Cuenta",
+      "basico": "Cambiar a Plan Básico",
+      "paid": "Pagar {{price}} / mes con Wompi"
+    },
+    "success": "¡Has activado el {{plan}}! Tus permisos y accesos se han actualizado.",
+    "updated": "Plan actualizado a {{plan}}",
+    "close": "Cerrar",
+    "matrix": {
+      "title": "Matriz de Acceso por Nivel de Suscripción",
+      "subtitle": "Compara detalladamente cómo se habilitan las funciones en la plataforma según el plan contratado.",
+      "columns": {
+        "module": "Módulo / Característica",
+        "basico": "Plan Básico",
+        "medio": "Plan Medio",
+        "premium": "Plan Premium"
+      },
+      "rows": {
+        "orders": {
+          "label": "Órdenes B2B y Catálogo de Insumos",
+          "basico": "Esencial",
+          "basico_tone": "check",
+          "medio": "Ilimitado",
+          "medio_tone": "check",
+          "premium": "Ilimitado",
+          "premium_tone": "check"
+        },
+        "delivery": {
+          "label": "Entrega Segura con Llave/Código Gerente-Domiciliario",
+          "basico": "Incluido",
+          "basico_tone": "check",
+          "medio": "Incluido",
+          "medio_tone": "check",
+          "premium": "Incluido",
+          "premium_tone": "check"
+        },
+        "team": {
+          "label": "Gestión de Equipo (Empleados / Domiciliarios)",
+          "basico": "Bloqueado",
+          "basico_tone": "close",
+          "medio": "Hasta 5 usuarios",
+          "medio_tone": "check",
+          "premium": "Flota Ilimitada",
+          "premium_tone": "check"
+        },
+        "suppliers": {
+          "label": "Recomendaciones de Proveedores según Gastronomía",
+          "basico": "Bloqueado",
+          "basico_tone": "close",
+          "medio": "Activo",
+          "medio_tone": "check",
+          "premium": "Prioridad VIP",
+          "premium_tone": "check"
+        },
+        "recipes": {
+          "label": "Recetario y Escandallo de Platos",
+          "basico": "Bloqueado",
+          "basico_tone": "close",
+          "medio": "Activo",
+          "medio_tone": "check",
+          "premium": "Ilimitado",
+          "premium_tone": "check"
+        },
+        "reorder": {
+          "label": "Alertas Inteligentes de Reorden (ROP)",
+          "basico": "Bloqueado",
+          "basico_tone": "close",
+          "medio": "Activo",
+          "medio_tone": "check",
+          "premium": "En Tiempo Real",
+          "premium_tone": "check"
+        },
+        "ai": {
+          "label": "Xupply Asistente IA (Ventana Flotante)",
+          "basico": "Consultas Básicas",
+          "basico_tone": "warn",
+          "medio": "Completo",
+          "medio_tone": "check",
+          "premium": "Modo Experto Ultra",
+          "premium_tone": "star"
+        },
+        "predictions": {
+          "label": "Predicción de Inventario y Demanda Futura con IA",
+          "basico": "Bloqueado",
+          "basico_tone": "close",
+          "medio": "Bloqueado",
+          "medio_tone": "close",
+          "premium": "Algoritmo Neuronal",
+          "premium_tone": "star"
+        }
+      }
+    }
+  },
+  "payments": {
+    "missing_id": "Falta el identificador del pago.",
+    "approved": "Pago aprobado",
+    "not_completed": "El pago no se completó",
+    "confirming": "Confirmando tu pago…",
+    "pending": "Pago pendiente",
+    "approved_text": "La transacción fue confirmada por Wompi.",
+    "rejected_text": "Wompi rechazó o anuló la transacción.",
+    "verifying": "Estamos verificando la transacción con la pasarela. No cierres esta página.",
+    "waiting": "Esto puede tardar unos segundos mientras Wompi confirma la transacción.",
+    "concept": "Concepto",
+    "value": "Valor",
+    "reference": "Referencia",
+    "status": "Estado",
+    "subscription": "Suscripción {{plan}}",
+    "order": "Pedido {{code}}",
+    "status_labels": {
+      "creado": "Creado",
+      "pendiente": "Pendiente",
+      "aprobado": "Aprobado",
+      "rechazado": "Rechazado",
+      "expirado": "Expirado",
+      "reembolsado": "Reembolsado",
+      "fallido": "Fallido"
+    },
+    "view_order": "Ver pedido",
+    "view_plan": "Ver mi plan",
+    "go_home": "Ir al inicio"
+  }
+}

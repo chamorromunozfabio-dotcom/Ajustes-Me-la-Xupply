@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { getApkDownloadUrl } from '../../../../shared/api/client';
 import { IconDownload, IconAndroid } from '../../../../shared/ui/Icons';
 import { ArrowLeft } from 'lucide-react';
 
 export default function DownloadApp() {
+  const { t } = useTranslation('ui');
   const [downloadStarted, setDownloadStarted] = useState(false);
   const [showRetry, setShowRetry] = useState(false);
 
@@ -44,7 +46,7 @@ export default function DownloadApp() {
       
       <div className="absolute top-4 left-4 z-10">
         <Link to="/" className="flex items-center gap-2 text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors bg-white/50 dark:bg-slate-900/50 backdrop-blur-md px-4 py-2 rounded-full font-medium">
-          <ArrowLeft className="w-5 h-5" /> Volver al inicio
+          <ArrowLeft className="w-5 h-5" /> {t('appDownload.back')}
         </Link>
       </div>
 
@@ -62,23 +64,23 @@ export default function DownloadApp() {
         </div>
 
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">
-          {!downloadStarted ? 'Preparando descarga...' : 'Descargando aplicación'}
+          {downloadStarted ? t('appDownload.downloading') : t('appDownload.preparing')}
         </h1>
         
         <p className="text-slate-500 dark:text-slate-400 mb-8 font-medium">
-          La descarga del instalador oficial Xupply.apk comenzará en un momento.
+          {t('appDownload.pageDescription')}
         </p>
 
         <div className={`transition-all duration-500 ${showRetry ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}`}>
           <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
             <p className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">
-              ¿No se ha descargado todavía?
+              {t('appDownload.retryQuestion')}
             </p>
             <button 
               onClick={triggerDownload}
               className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-black transition shadow-md"
             >
-              <IconDownload className="w-5 h-5" /> Presiona y hazlo de nuevo
+              <IconDownload className="w-5 h-5" /> {t('appDownload.retryButton')}
             </button>
           </div>
         </div>

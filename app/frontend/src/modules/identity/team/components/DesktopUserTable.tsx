@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import VehicleBadge from '../../../../shared/ui/VehicleBadge';
 import { TeamUser } from '../types';
 import RoleBadge from './RoleBadge';
@@ -15,18 +16,20 @@ export default function DesktopUserTable({
   onDeactivate: (user: TeamUser) => void;
   onOpenLogistics: () => void;
 }) {
+  const { t } = useTranslation('identity');
+
   return (
     <div className="hidden md:block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
       <table className="w-full text-left text-sm">
         <thead className="bg-slate-50 text-xs uppercase font-extrabold text-slate-500 border-b">
           <tr>
-            <th className="px-5 py-3.5">Usuario</th>
-            <th className="px-5 py-3.5">Nombre</th>
-            <th className="px-5 py-3.5">Rol</th>
-            <th className="px-5 py-3.5">Vehículo</th>
-            <th className="px-5 py-3.5">Contacto</th>
-            <th className="px-5 py-3.5">Estado</th>
-            <th className="px-5 py-3.5 text-right">Acciones</th>
+            <th className="px-5 py-3.5">{t('team.table.user')}</th>
+            <th className="px-5 py-3.5">{t('team.table.name')}</th>
+            <th className="px-5 py-3.5">{t('team.table.role')}</th>
+            <th className="px-5 py-3.5">{t('team.table.vehicle')}</th>
+            <th className="px-5 py-3.5">{t('team.table.contact')}</th>
+            <th className="px-5 py-3.5">{t('team.table.status')}</th>
+            <th className="px-5 py-3.5 text-right">{t('team.table.actions')}</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-slate-100">
@@ -40,7 +43,7 @@ export default function DesktopUserTable({
                 </td>
                 <td className="px-5 py-3.5">
                   <div className="font-semibold text-slate-800">{u.name}</div>
-                  <div className="text-[11px] text-slate-400">{u.email || 'Sin correo'}</div>
+                  <div className="text-[11px] text-slate-400">{u.email || t('team.table.noEmail')}</div>
                 </td>
                 <td className="px-5 py-3.5"><RoleBadge roleId={u.role_id} roleName={u.role_name} /></td>
                 <td className="px-5 py-3.5">
@@ -69,7 +72,7 @@ export default function DesktopUserTable({
                     }`}
                   >
                     <span className={`h-1.5 w-1.5 rounded-full ${u.is_active ? 'bg-emerald-500' : 'bg-rose-500'}`} />
-                    {u.is_active ? 'Activo' : 'Inactivo'}
+                    {u.is_active ? t('common.status.active') : t('common.status.inactive')}
                   </span>
                 </td>
                 <td className="px-5 py-3.5 text-right">
@@ -78,31 +81,31 @@ export default function DesktopUserTable({
                       <button
                         onClick={onOpenLogistics}
                         className="rounded-lg bg-sky-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-sky-700 shadow-sm inline-flex items-center gap-1"
-                        title="Ver en mapa GPS y asignar pedidos"
+                        title={t('team.table.gpsTitle')}
                       >
                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
                         </svg>
-                        <span>Asignar Pedido</span>
+                        <span>{t('team.table.assign')}</span>
                       </button>
                     )}
                     <button
                       onClick={() => onEdit(u)}
                       className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-200"
                     >
-                      Editar
+                      {t('common.action.edit')}
                     </button>
                     <button
                       onClick={() => onResetPassword(u)}
                       className="rounded-lg bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800 hover:bg-amber-200"
                     >
-                      Clave
+                      {t('common.action.password')}
                     </button>
                     <button
                       onClick={() => onDeactivate(u)}
                       className="rounded-lg bg-rose-100 px-2.5 py-1 text-xs font-semibold text-rose-800 hover:bg-rose-200"
                     >
-                      {u.is_active ? 'Desactivar' : 'Activar'}
+                      {u.is_active ? t('common.action.deactivate') : t('common.action.activate')}
                     </button>
                   </div>
                 </td>
@@ -112,7 +115,7 @@ export default function DesktopUserTable({
           {users.length === 0 && (
             <tr>
               <td colSpan={7} className="px-5 py-10 text-center text-slate-500 font-medium">
-                No hay usuarios registrados en esta categoría
+                {t('team.table.empty')}
               </td>
             </tr>
           )}

@@ -2,6 +2,7 @@ import { createContext, useContext, useState, ReactNode, useEffect } from 'react
 import { api, getToken, setToken, clearToken } from '../api/client';
 import { connectSocket, disconnectSocket, getSocket } from '../api/socket';
 import { User, TenantInfo } from '../types';
+import i18n from '../i18n';
 
 export interface RegisterData {
   username: string;
@@ -85,7 +86,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // al cambio de página, pero no a un alert bloqueante).
       sessionStorage.setItem(
         'xupply_flash',
-        data?.message || 'Tu sesión fue revocada o actualizada por el administrador.'
+        data?.message || i18n.t('feedback.session_revoked')
       );
       window.location.href = '/login';
     };

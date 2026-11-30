@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../../../../shared/api/client';
 import { useAuth } from '../../../../shared/context/AuthContext';
@@ -19,16 +20,18 @@ interface PaymentIntentView {
 const FINAL_STATES = ['aprobado', 'rechazado', 'fallido', 'expirado', 'reembolsado'];
 
 export default function PaymentResult() {
+  const { t, i18n } = useTranslation('finance');
+  const locale = i18n.language === 'en' ? 'en-US' : 'es-CO';
   const [params] = useSearchParams();
   const intentId = params.get('intent');
-  const { refreshTenant } = useAuth();
+  const { refreshTenant, user } = useAuth();
   const [intent, setIntent] = useState<PaymentIntentView | null>(null);
   const [error, setError] = useState('');
   const [polling, setPolling] = useState(true);
 
   useEffect(() => {
     if (!intentId) {
-      setError('Falta el identificador del pago.');
+      setError(t('payments.missing_id'));
       setPolling(false);
       return;
     }
@@ -108,19 +111,19 @@ export default function PaymentResult() {
 
           <h1 className="text-2xl font-black tracking-tight">
             {approved
-              ? 'Pago aprobado'
+              ? t('payments.approved')
               : rejected
-                ? 'El pago no se completó'
+                ? t('payments.not_completed')
                 : polling
-                  ? 'Confirmando tu pago…'
-                  : 'Pago pendiente'}
+                  ? t('payments.confirming')
+                  : t('payments.pending')}
           </h1>
           <p className="mt-1 text-sm text-white/80">
             {approved
-              ? 'La transacción fue confirmada por Wompi.'
+              ? t('payments.approved_text')
               : rejected
-                ? intent?.failure_reason || 'Wompi rechazó o anuló la transacción.'
-                : 'Estamos verificando la transacción con la pasarela. No cierres esta página.'}
+                ? intent?.failure_reason || t('payments.rejected_text')
+                : t('payments.verifying')}
           </p>
         </div>
 
@@ -134,26 +137,28 @@ export default function PaymentResult() {
           {intent && (
             <dl className="divide-y divide-slate-100 text-sm dark:divide-slate-800">
               <div className="flex items-center justify-between py-2">
-                <dt className="text-slate-500 dark:text-slate-400">Concepto</dt>
+                <dt className="text-slate-500 dark:text-slate-400">{t('payments.concept')}</dt>
                 <dd className="font-semibold text-slate-800 dark:text-slate-100">
                   {intent.kind === 'suscripcion'
-                    ? `Suscripción ${intent.metadata?.plan ?? ''}`
-                    : `Pedido ${intent.metadata?.order_code ?? intent.order_id ?? ''}`}
+                    ? t('payments.subscription', { plan: intent.metadata?.plan ?? '' })
+                    : t('payments.order', { code: intent.metadata?.order_code ?? intent.order_id ?? '' })}
                 </dd>
               </div>
               <div className="flex items-center justify-between py-2">
-                <dt className="text-slate-500 dark:text-slate-400">Valor</dt>
+                <dt className="text-slate-500 dark:text-slate-400">{t('payments.value')}</dt>
                 <dd className="font-semibold text-slate-800 dark:text-slate-100">
-                  {formatMoney(intent.amount_cop)} {intent.currency}
+                  {formatMoney(intent.amount_cop, locale)} {intent.currency}
                 </dd>
               </div>
               <div className="flex items-center justify-between py-2">
-                <dt className="text-slate-500 dark:text-slate-400">Referencia</dt>
+                <dt className="text-slate-500 dark:text-slate-400">{t('payments.reference')}</dt>
                 <dd className="font-mono text-xs text-slate-600 dark:text-slate-300">{intent.reference}</dd>
               </div>
               <div className="flex items-center justify-between py-2">
-                <dt className="text-slate-500 dark:text-slate-400">Estado</dt>
-                <dd className="font-semibold capitalize text-slate-800 dark:text-slate-100">{intent.status}</dd>
+                <dt className="text-slate-500 dark:text-slate-400">{t('payments.status')}</dt>
+                <dd className="font-semibold capitalize text-slate-800 dark:text-slate-100">
+                  {t(`payments.status_labels.${intent.status}`, { defaultValue: intent.status })}
+                </dd>
               </div>
             </dl>
           )}
@@ -161,30 +166,30 @@ export default function PaymentResult() {
           <div className="flex flex-col gap-2 pt-2 sm:flex-row">
             {intent?.kind === 'pedido' && intent.order_id ? (
               <Link
-                to={`/pedidos/${intent.order_id}`}
+                to={`${user?.role === 'gerente' ? '/mercado/pedidos' : '/pedidos'}/${intent.order_id}`}
                 className="flex-1 rounded-xl bg-slate-900 px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600"
               >
-                Ver pedido
+                {t('payments.view_order')}
               </Link>
             ) : (
               <Link
                 to="/gestion/planes"
                 className="flex-1 rounded-xl bg-slate-900 px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600"
               >
-                Ver mi plan
+                {t('payments.view_plan')}
               </Link>
             )}
             <Link
               to="/"
               className="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-center text-sm font-bold text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
             >
-              Ir al inicio
+              {t('payments.go_home')}
             </Link>
           </div>
 
           {!intent && !error && (
             <p className="text-center text-xs text-slate-500 dark:text-slate-400">
-              Esto puede tardar unos segundos mientras Wompi confirma la transacción.
+              {t('payments.waiting')}
             </p>
           )}
         </div>

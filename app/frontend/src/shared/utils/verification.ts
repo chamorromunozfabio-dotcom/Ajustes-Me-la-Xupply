@@ -1,10 +1,11 @@
 import { api } from '../api/client';
 import { VerificationStatus } from '../types';
+import i18n from '../i18n';
 
 export const VERIFICATION_DOC_LABELS: Record<string, string> = {
-  rut: 'RUT',
-  camara_comercio: 'Cámara de Comercio',
-  cedula_representante: 'Cédula del representante legal',
+  get rut() { return i18n.t('verification.docs.rut'); },
+  get camara_comercio() { return i18n.t('verification.docs.camara_comercio'); },
+  get cedula_representante() { return i18n.t('verification.docs.cedula_representante'); },
 };
 
 export const VERIFICATION_DOCS = ['rut', 'camara_comercio', 'cedula_representante'] as const;
@@ -18,28 +19,28 @@ export const VERIFICATION_STATUS_META: Record<
   { label: string; badge: string; dot: string; description: string }
 > = {
   pendiente: {
-    label: 'Pendiente',
+    get label() { return i18n.t('verification.status.pendiente.label'); },
     badge: 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300',
     dot: 'bg-amber-500',
-    description: 'En cola de revisión por el equipo de verificación.',
+    get description() { return i18n.t('verification.status.pendiente.description'); },
   },
   subsanacion: {
-    label: 'Corrección solicitada',
+    get label() { return i18n.t('verification.status.subsanacion.label'); },
     badge: 'bg-sky-100 text-sky-800 dark:bg-sky-500/15 dark:text-sky-300',
     dot: 'bg-sky-500',
-    description: 'Faltan correcciones o documentos por parte del solicitante.',
+    get description() { return i18n.t('verification.status.subsanacion.description'); },
   },
   verificado: {
-    label: 'Verificado',
+    get label() { return i18n.t('verification.status.verificado.label'); },
     badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300',
     dot: 'bg-emerald-500',
-    description: 'La empresa fue validada y puede operar.',
+    get description() { return i18n.t('verification.status.verificado.description'); },
   },
   rechazado: {
-    label: 'Rechazado',
+    get label() { return i18n.t('verification.status.rechazado.label'); },
     badge: 'bg-rose-100 text-rose-800 dark:bg-rose-500/15 dark:text-rose-300',
     dot: 'bg-rose-500',
-    description: 'La solicitud no fue aprobada.',
+    get description() { return i18n.t('verification.status.rechazado.description'); },
   },
 };
 
@@ -53,15 +54,15 @@ export function formatBytes(bytes: number): string {
 export function fileToBase64(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     if (!ALLOWED_DOC_TYPES.includes(file.type)) {
-      reject(new Error('Formato no permitido: solo PDF, JPG o PNG'));
+      reject(new Error(i18n.t('verification.errors.format')));
       return;
     }
     if (file.size > MAX_DOC_BYTES) {
-      reject(new Error('Cada documento debe pesar máximo 3 MB'));
+      reject(new Error(i18n.t('verification.errors.size')));
       return;
     }
     const reader = new FileReader();
-    reader.onerror = () => reject(new Error('No se pudo leer el archivo'));
+    reader.onerror = () => reject(new Error(i18n.t('verification.errors.read')));
     reader.onload = () => resolve(String(reader.result ?? ''));
     reader.readAsDataURL(file);
   });

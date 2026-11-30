@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ChevronRight, Info, Menu, RefreshCw } from 'lucide-react';
 import './Dashboard.css';
@@ -8,6 +9,8 @@ import { useCart } from '../../../../shared/context/CartContext';
 import { useLanguage } from '../../../../shared/context/LanguageContext';
 import { Order, Product } from '../../../../shared/types';
 import { ORDER_STATUS, formatMoney, formatDate } from '../../../../shared/utils/constants';
+import { getActivePlan } from '../../../finance/plans/utils/planAccess';
+import { roleDisplayName } from '../../../../shared/lib/dbLabels';
 import RecommendedSuppliersGallery from '../../../../shared/ui/RecommendedSuppliersGallery';
 import AppDownloadNotice from '../../../../shared/ui/AppDownloadNotice';
 import {
@@ -261,7 +264,7 @@ const DEFAULT_DASHBOARD_DATA: DashboardData = {
     },
   ],
   today_deliveries: [],
-  announcements: DEFAULT_ANNOUNCEMENTS,
+  announcements: [],
 };
 
 /** Solo define el tono de la etiqueta; el texto mostrado sigue viniendo de ORDER_STATUS. */
@@ -276,7 +279,25 @@ function statusBadgeClass(status: string): string {
 export default function Dashboard() {
   const { user } = useAuth();
   const { add } = useCart();
-  const { t, lang } = useLanguage();
+  const { lang } = useLanguage();
+  const { t } = useTranslation(['dashboard', 'common', 'orders', 'finance']);
+
+  const announcementKeys = ['gps', 'community', 'inventory'] as const;
+  const localizedAnnouncements = useMemo(
+    () =>
+      DEFAULT_ANNOUNCEMENTS.map((item, index) => {
+        const key = `announcements.${announcementKeys[index]}`;
+        return {
+          ...item,
+          title: t(`${key}.title`),
+          tag: t(`${key}.tag`),
+          date: t(`${key}.date`),
+          summary: t(`${key}.summary`),
+          action_label: t(`${key}.action`),
+        };
+      }),
+    [t],
+  );
   const [data, setData] = useState<DashboardData>(DEFAULT_DASHBOARD_DATA);
   const [fetchNotice, setFetchNotice] = useState(false);
 
@@ -298,7 +319,7 @@ export default function Dashboard() {
             monthly_history: res.monthly_history && res.monthly_history.length > 0 ? res.monthly_history : prev.monthly_history,
             daily_suggestions: res.daily_suggestions && res.daily_suggestions.length > 0 ? res.daily_suggestions : prev.daily_suggestions,
             daily_discounts: res.daily_discounts && res.daily_discounts.length > 0 ? res.daily_discounts : prev.daily_discounts,
-            announcements: res.announcements && res.announcements.length > 0 ? res.announcements : prev.announcements,
+            announcements: res.announcements && res.announcements.length > 0 ? res.announcements : [],
             stock_alerts: res.stock_alerts || [],
             emerging_restaurants: res.emerging_restaurants && res.emerging_restaurants.length > 0 ? res.emerging_restaurants : prev.emerging_restaurants,
           }));
@@ -318,13 +339,14 @@ export default function Dashboard() {
   }, [user]);
 
   // Rotación automática del Banner Carrusel
+  const announcements = data.announcements.length > 0 ? data.announcements : localizedAnnouncements;
   useEffect(() => {
-    if (!data.announcements || data.announcements.length === 0 || isPaused) return;
+    if (!announcements.length || isPaused) return;
     const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % data.announcements.length);
+      setCurrentSlide((prev) => (prev + 1) % announcements.length);
     }, 6000);
     return () => clearInterval(interval);
-  }, [data.announcements, isPaused]);
+  }, [announcements, isPaused]);
 
   const isAdmin = user?.role === 'admin';
   const isSupplier = user?.role === 'proveedor_admin';
@@ -376,38 +398,38 @@ export default function Dashboard() {
     return Math.max(...data.monthly_history.map((m) => m.total_amount), 1);
   }, [data.monthly_history]);
 
-  const activeAnnouncement = data.announcements && data.announcements[currentSlide];
+  const activeAnnouncement = announcements[currentSlide] ?? announcements[0];
 
 return (
     <div className="dash x-page">
       <header className="dash__hero">
         <div className="dash__intro">
-          <p className="dash__eyebrow">{t('nav.dropdown_dashboard')}</p>
+          <p className="dash__eyebrow">{t('nav.dropdown_dashboard', { ns: 'common' })}</p>
           <h1 className="dash__title">
-            {lang === 'es' ? 'Bienvenido' : 'Welcome'}, {user?.name || user?.username || 'Usuario'}
+            {t('welcome')}, {user?.name || user?.username || t('user')}
           </h1>
           <p className="dash__subtitle">
-            <span>{t('nav.dropdown_dashboard')}</span>
+            <span>{t('nav.dropdown_dashboard', { ns: 'common' })}</span>
             <span className="dash__subtitle-sep">•</span>
-            <span className="dash__role"><span className="dash__role-dot" />{user?.role?.replace('_', ' ')}</span>
+            <span className="dash__role"><span className="dash__role-dot" />{roleDisplayName(user?.role)}</span>
           </p>
         </div>
 
         <div className="dash__actions">
           <Link to="/ajustes" className="x-btn">
             <Menu size={15} />
-            {lang === 'es' ? 'Ajustes' : 'Settings'}
+            {t('settings')}
           </Link>
 
           {isAdmin ? (
             <Link to="/admin" className="x-btn x-btn--primary">
               <IconKey className="w-4 h-4" />
-              {t('dashboard.admin_panel', lang === 'es' ? 'Panel Maestro Administrador' : 'Master Admin Panel')}
+              {t('admin_panel')}
             </Link>
           ) : !isDomiciliario && !isSupplier ? (
             <Link to="/mercado/catalogo" className="x-btn x-btn--primary">
               <IconBox className="w-4 h-4" />
-              {t('dashboard.new_b2b_order', lang === 'es' ? 'Nueva Orden B2B' : 'New B2B Order')}
+              {t('new_b2b_order')}
             </Link>
           ) : null}
         </div>
@@ -416,54 +438,72 @@ return (
       {fetchNotice && (
         <div className="dash__notice" role="status">
           <span className="dash__notice-icon"><Info size={16} /></span>
-          <span>{t('dashboard.connection_notice', lang === 'es' ? 'Conexión optimizada en segundo plano. Los datos podrían tardar en actualizarse.' : 'Background connection optimized. Data may take a moment to refresh.')}</span>
+          <span>{t('connection_notice')}</span>
           <button
             type="button"
             onClick={() => window.location.reload()}
             className="dash__notice-btn"
           >
             <RefreshCw size={13} />
-            {t('dashboard.refresh', lang === 'es' ? 'Actualizar' : 'Refresh')}
+            {t('refresh')}
           </button>
         </div>
       )}
 
-      <nav className="dash__tabs" aria-label={t('dashboard.operational_summary', lang === 'es' ? 'Resumen operativo' : 'Operational summary')}>
-        <span className="dash__tab dash__tab--active" aria-current="page">{t('dashboard.operational_summary', lang === 'es' ? 'Resumen Operativo' : 'Operational Summary')}</span>
+      <nav className="dash__tabs" aria-label={t('operational_summary')}>
+        <span className="dash__tab dash__tab--active" aria-current="page">{t('operational_summary')}</span>
         {isRestaurant && (
           <Link to="/gestion/inventario" className="dash__tab">
-            {t('dashboard.stock_alerts', lang === 'es' ? 'Alertas de Stock' : 'Stock Alerts')} ({data.stock_alerts.length})
+            {t('stock_alerts')} ({data.stock_alerts.length})
           </Link>
         )}
         {isDomiciliario && (
-          <Link to="/logistica" className="dash__tab">{t('dashboard.gps_map', lang === 'es' ? 'Mapa GPS' : 'GPS Map')}</Link>
+          <Link to="/logistica" className="dash__tab">{t('gps_map')}</Link>
         )}
       </nav>
+
+        {isRestaurant && (
+          <Link
+            to="/gestion/planes"
+            className="mb-4 flex flex-col gap-2 rounded-2xl border border-brand/20 bg-white p-4 shadow-sm transition hover:border-brand/50 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wide text-brand">{t('plan.eyebrow')}</p>
+              <p className="text-sm font-semibold text-slate-900">
+                {t('plan.active', { plan: t(`plans.names.${getActivePlan()}`, { ns: 'finance' }) })}
+              </p>
+              <p className="text-xs text-slate-500">{t('plan.summary')}</p>
+            </div>
+            <span className="shrink-0 rounded-xl bg-brand px-4 py-2 text-center text-sm font-bold text-white">
+              {t('plan.cta')}
+            </span>
+          </Link>
+        )}
 
         {isDomiciliario ? (
           <div className="dash__kpis dash__kpis--driver">
             <section className="dash__kpi dash__kpi--success">
               <div className="dash__kpi-head">
-                <h2 className="dash__kpi-title">{t('dashboard.assigned_deliveries', lang === 'es' ? 'Entregas Asignadas' : 'Assigned Deliveries')}</h2>
+                <h2 className="dash__kpi-title">{t('assigned_deliveries')}</h2>
                 <span className="dash__kpi-icon dash__kpi-icon--success"><IconMotorcycle className="w-5 h-5" /></span>
               </div>
               <strong className="dash__kpi-value">{(data.driver_deliveries || []).length}</strong>
               <div className="dash__kpi-foot">
-                <Link to="/mercado/pedidos" className="dash__kpi-link">{t('dashboard.view_delivery_details', lang === 'es' ? 'Ver detalles de entrega →' : 'View delivery details →')}</Link>
+                <Link to="/mercado/pedidos" className="dash__kpi-link">{t('view_delivery_details')}</Link>
               </div>
             </section>
 
             <section className="dash__kpi">
               <div className="dash__kpi-head">
-                <h2 className="dash__kpi-title">{t('dashboard.gps_telemetry', lang === 'es' ? 'Telemetría GPS' : 'GPS Telemetry')}</h2>
+                <h2 className="dash__kpi-title">{t('gps_telemetry')}</h2>
                 <span className="dash__kpi-icon"><IconGps className="w-5 h-5" /></span>
               </div>
               <div className="dash__kpi-foot">
                 <span className="dash__dot" />
-                <span className="dash__live">{t('dashboard.gps_live', lang === 'es' ? 'Conectado y Transmitiendo' : 'Connected and Streaming')}</span>
+                <span className="dash__live">{t('gps_live')}</span>
               </div>
               <div className="dash__kpi-foot">
-                <Link to="/logistica" className="dash__kpi-link">{t('dashboard.open_satellite_map', lang === 'es' ? 'Abrir Mapa Satelital →' : 'Open Satellite Map →')}</Link>
+                <Link to="/logistica" className="dash__kpi-link">{t('open_satellite_map')}</Link>
               </div>
             </section>
           </div>
@@ -471,61 +511,61 @@ return (
           <div className="dash__kpis">
             <section className="dash__kpi">
               <div className="dash__kpi-head">
-                <h2 className="dash__kpi-title">{isSupplier ? t('dashboard.incoming_orders', lang === 'es' ? 'Pedidos Entrantes' : 'Incoming Orders') : t('dashboard.active_orders', lang === 'es' ? 'Pedidos Activos' : 'Active Orders')}</h2>
+                <h2 className="dash__kpi-title">{isSupplier ? t('incoming_orders') : t('active_orders')}</h2>
                 <span className="dash__kpi-icon"><IconOrders className="w-5 h-5" /></span>
               </div>
               <strong className="dash__kpi-value">{data.orders?.activos || 0}</strong>
               <div className="dash__kpi-foot">
-                <span className="dash__kpi-positive">{data.orders?.nuevos || 0} {t('dashboard.new', lang === 'es' ? 'Nuevos' : 'New')}</span>
-                <span>• {data.orders?.total || 0} {t('dashboard.historical', lang === 'es' ? 'Históricos' : 'Historical')}</span>
+                <span className="dash__kpi-positive">{data.orders?.nuevos || 0} {t('new')}</span>
+                <span>• {data.orders?.total || 0} {t('historical')}</span>
               </div>
             </section>
 
             {isAdmin ? (
               <section className="dash__kpi dash__kpi--violet">
                 <div className="dash__kpi-head">
-                  <h2 className="dash__kpi-title">{t('dashboard.audit_traceability', lang === 'es' ? 'Auditoría & Trazabilidad' : 'Audit & Traceability')}</h2>
+                  <h2 className="dash__kpi-title">{t('audit_traceability')}</h2>
                   <span className="dash__kpi-icon dash__kpi-icon--violet"><IconKey className="w-5 h-5" /></span>
                 </div>
-                <strong className="dash__kpi-value dash__kpi-value--text">{t('dashboard.live_supervision', lang === 'es' ? 'Supervisión en Vivo' : 'Live Supervision')}</strong>
-                <div className="dash__kpi-foot">{t('dashboard.audit_desc', lang === 'es' ? 'Movimientos y auditoría de cada usuario en tiempo real.' : 'Real-time user movements and audit.')}</div>
+                <strong className="dash__kpi-value dash__kpi-value--text">{t('live_supervision')}</strong>
+                <div className="dash__kpi-foot">{t('audit_desc')}</div>
                 <div className="dash__kpi-foot">
-                  <Link to="/admin" className="dash__kpi-link">{t('dashboard.view_full_audit', lang === 'es' ? 'Ver auditoría completa →' : 'View full audit →')}</Link>
+                  <Link to="/admin" className="dash__kpi-link">{t('view_full_audit')}</Link>
                 </div>
               </section>
             ) : isRestaurant ? (
               <section className="dash__kpi dash__kpi--warn">
                 <div className="dash__kpi-head">
-                  <h2 className="dash__kpi-title">{t('dashboard.critical_stock', lang === 'es' ? 'Stock Crítico (ROP)' : 'Critical Stock (ROP)')}</h2>
+                  <h2 className="dash__kpi-title">{t('critical_stock')}</h2>
                   <span className="dash__kpi-icon dash__kpi-icon--warn"><IconInventory className="w-5 h-5" /></span>
                 </div>
                 <strong className="dash__kpi-value">{data.stock_alerts?.length || 0}</strong>
-                <div className="dash__kpi-foot">{t('dashboard.supplies', lang === 'es' ? 'insumos' : 'supplies')}</div>
-                <div className="dash__kpi-foot">{t('dashboard.reorder_soon', lang === 'es' ? 'Requieren orden de compra pronto.' : 'Require purchase order soon.')}</div>
+                <div className="dash__kpi-foot">{t('supplies')}</div>
+                <div className="dash__kpi-foot">{t('reorder_soon')}</div>
               </section>
             ) : (
               <section className="dash__kpi">
                 <div className="dash__kpi-head">
-                  <h2 className="dash__kpi-title">{t('dashboard.my_catalog', lang === 'es' ? 'Mi Catálogo' : 'My Catalog')}</h2>
+                  <h2 className="dash__kpi-title">{t('my_catalog')}</h2>
                   <span className="dash__kpi-icon"><IconBox className="w-5 h-5" /></span>
                 </div>
                 <strong className="dash__kpi-value">{data.products || 0}</strong>
                 <div className="dash__kpi-foot">SKUs</div>
                 <div className="dash__kpi-foot">
-                  <Link to="/gestion/inventario" className="dash__kpi-link">{t('dashboard.manage_products', lang === 'es' ? 'Gestionar productos →' : 'Manage products →')}</Link>
+                  <Link to="/gestion/inventario" className="dash__kpi-link">{t('manage_products')}</Link>
                 </div>
               </section>
             )}
 
             <section className="dash__kpi">
               <div className="dash__kpi-head">
-                <h2 className="dash__kpi-title">{isSupplier ? t('dashboard.month_sales', lang === 'es' ? 'Ventas del Mes' : 'Monthly Sales') : t('dashboard.month_investment', lang === 'es' ? 'Inversión del Mes' : 'Monthly Investment')}</h2>
+                <h2 className="dash__kpi-title">{isSupplier ? t('month_sales') : t('month_investment')}</h2>
                 <span className="dash__kpi-icon"><IconChart className="w-5 h-5" /></span>
               </div>
-              <strong className="dash__kpi-value">{formatMoney(data.orders?.monto_total || 0)}</strong>
+              <strong className="dash__kpi-value">{formatMoney(data.orders?.monto_total || 0, lang)}</strong>
               <div className="dash__kpi-foot">
-                <span className="dash__kpi-positive">{t('dashboard.in_progress', lang === 'es' ? 'En curso' : 'In progress')}</span>
-                <span>• {t('dashboard.data_for', lang === 'es' ? 'Datos de' : 'Data for')} {new Date().toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', { month: 'long' })}</span>
+                <span className="dash__kpi-positive">{t('in_progress')}</span>
+                <span>• {t('data_for')} {new Date().toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', { month: 'long' })}</span>
               </div>
             </section>
           </div>
@@ -534,27 +574,27 @@ return (
         <div className="dash__lower">
           <section className="dash__panel">
             <div className="dash__panel-head">
-              <h3 className="dash__panel-title">{t('dashboard.quick_access', lang === 'es' ? 'Accesos Rápidos' : 'Quick Access')}</h3>
+              <h3 className="dash__panel-title">{t('quick_access')}</h3>
             </div>
             <div className="dash__panel-body">
               <div className="dash__quick">
                 {(isSupplier || isDomiciliario || user?.role === 'admin') && (
                   <Link to="/logistica" className="dash__quick-link">
-                    <span className="dash__quick-label"><span className="dash__quick-glyph"><IconGps className="w-5 h-5" /></span>{t('dashboard.live_gps_tracking', lang === 'es' ? 'Rastreo GPS en Vivo' : 'Live GPS Tracking')}</span>
+                    <span className="dash__quick-label"><span className="dash__quick-glyph"><IconGps className="w-5 h-5" /></span>{t('live_gps_tracking')}</span>
                     <ChevronRight size={15} className="dash__quick-icon" />
                   </Link>
                 )}
 
                 {!isDomiciliario && (
                   <Link to={isSupplier ? '/proveedores' : '/mercado/proveedores'} className="dash__quick-link">
-                    <span className="dash__quick-label"><span className="dash__quick-glyph"><IconSuppliers className="w-5 h-5" /></span>{isSupplier ? t('dashboard.supplier_directory', lang === 'es' ? 'Directorio de Proveedores' : 'Supplier Directory') : t('nav.suppliers')}</span>
+                    <span className="dash__quick-label"><span className="dash__quick-glyph"><IconSuppliers className="w-5 h-5" /></span>{isSupplier ? t('supplier_directory') : t('nav.suppliers', { ns: 'common' })}</span>
                     <ChevronRight size={15} className="dash__quick-icon" />
                   </Link>
                 )}
 
                 {(user?.role === 'gerente' || isSupplier) && (
                   <Link to="/xupply-ia" className="dash__quick-link">
-                    <span className="dash__quick-label"><span className="dash__quick-glyph"><IconAi className="w-5 h-5" /></span>{t('dashboard.xupply_ai_assistant', lang === 'es' ? 'Asistente Xupply IA' : 'Xupply AI Assistant')}</span>
+                    <span className="dash__quick-label"><span className="dash__quick-glyph"><IconAi className="w-5 h-5" /></span>{t('xupply_ai_assistant')}</span>
                     <ChevronRight size={15} className="dash__quick-icon" />
                   </Link>
                 )}
@@ -564,7 +604,7 @@ return (
 
           <section className="dash__panel">
             <div className="dash__panel-head">
-              <h3 className="dash__panel-title">{t('dashboard.recent_orders', lang === 'es' ? 'Órdenes Recientes' : 'Recent Orders')}</h3>
+              <h3 className="dash__panel-title">{t('recent_orders')}</h3>
               <span className="x-badge x-badge--primary">{data.recent?.length || 0}</span>
             </div>
             <div className="dash__panel-body">
@@ -581,9 +621,9 @@ return (
                       </div>
                       <div className="dash__feed-end">
                         <span className={statusBadgeClass(order.status)}>
-                          {ORDER_STATUS[order.status as keyof typeof ORDER_STATUS]?.label || order.status}
+                          {t(`status.${order.status}`, { ns: 'orders', defaultValue: ORDER_STATUS[order.status as keyof typeof ORDER_STATUS]?.label || order.status })}
                         </span>
-                        <Link to={`${isSupplier ? '/pedidos' : '/mercado/pedidos'}/${order.id}`} className="dash__feed-link">{t('dashboard.view', lang === 'es' ? 'Ver' : 'View')}</Link>
+                        <Link to={`${isSupplier ? '/pedidos' : '/mercado/pedidos'}/${order.id}`} className="dash__feed-link">{t('view')}</Link>
                       </div>
                     </div>
                   ))}
@@ -591,7 +631,7 @@ return (
               ) : (
                 <div className="x-empty dash__empty">
                   <span className="x-empty__icon"><IconOrders className="w-5 h-5" /></span>
-                  <span className="x-empty__title">{t('dashboard.no_recent_activity', lang === 'es' ? 'No hay actividad reciente.' : 'No recent activity.')}</span>
+                  <span className="x-empty__title">{t('no_recent_activity')}</span>
                 </div>
               )}
             </div>

@@ -16,10 +16,21 @@
   "total": "Estimated total",
   "hint": "Shipping is coordinated with the supplier upon confirmation.",
   "address": "Delivery address",
-  "address_placeholder": "Carrera 27 # 45-12, Bucaramanga",
+  "address_placeholder": "123 Main St, Springfield",
   "notes": "Order notes",
   "notes_placeholder": "Special delivery instructions",
   "creating": "Creating order...",
   "create": "Create order",
-  "created": "Order created for {{count}} supplier(s)"
+  "created": "Order created for {{count}} supplier(s)",
+  "create_error": "The order could not be created",
+  "customizations_note": "Customizations",
+  "close": "Close cart",
+  "selected_items": "{{count}} item(s) selected",
+  "explore_catalog": "Explore catalog",
+  "fields_title": "Delivery details",
+  "subtotal": "Products subtotal",
+  "shipping_label": "Shipping and transport",
+  "shipping_value": "Arranged during delivery",
+  "submitting": "Submitting order...",
+  "confirm": "Confirm and place order"
 }

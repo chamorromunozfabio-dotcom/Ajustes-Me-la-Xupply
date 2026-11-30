@@ -1,5 +1,12 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { api } from '../../../shared/api/client';
+import {
+  permissionDescription,
+  permissionModuleName,
+  permissionName,
+  roleDisplayName,
+} from '../../../shared/lib/dbLabels';
 
 interface Role {
   id: number;
@@ -17,6 +24,7 @@ interface Permission {
 }
 
 export default function PermisosAdmin() {
+  const { t } = useTranslation('admin');
   const [roles, setRoles] = useState<Role[]>([]);
   const [selectedRoleId, setSelectedRoleId] = useState<number | null>(null);
   const [assignedPerms, setAssignedPerms] = useState<Set<number>>(new Set());
@@ -55,7 +63,7 @@ export default function PermisosAdmin() {
         await loadRolePermissions(defaultRole.id);
       }
     } catch (err: any) {
-      setError(err.message || 'Error cargando datos de roles y permisos');
+      setError(err.message || t('permissions.error.load'));
     } finally {
       setLoading(false);
     }
@@ -68,7 +76,7 @@ export default function PermisosAdmin() {
       const perms = await api<number[]>(`/admin/roles/${roleId}/permissions`);
       setAssignedPerms(new Set(perms));
     } catch (err: any) {
-      setError(err.message || 'Error cargando permisos asignados al rol');
+      setError(err.message || t('permissions.error.load_assigned'));
     } finally {
       setLoadingPerms(false);
     }
@@ -120,7 +128,7 @@ export default function PermisosAdmin() {
   const handleSavePermissions = async () => {
     if (!selectedRoleId) return;
     if (selectedRoleId === 1) {
-      setSuccess('El rol Administrador cuenta con bypass total e irrestricto del sistema.');
+      setSuccess(t('permissions.success.admin_bypass'));
       return;
     }
 
@@ -136,10 +144,10 @@ export default function PermisosAdmin() {
 
       const selectedRoleObj = roles.find((r) => r.id === selectedRoleId);
       setSuccess(
-        `Permisos guardados con éxito para "${selectedRoleObj?.display_name}". Los usuarios activos fueron actualizados por WebSocket.`
+        t('permissions.success.saved', { role: roleDisplayName(selectedRoleObj?.display_name) })
       );
     } catch (err: any) {
-      setError(err.message || 'Error guardando permisos para el rol');
+      setError(err.message || t('permissions.error.save'));
     } finally {
       setSaving(false);
     }
@@ -155,14 +163,14 @@ export default function PermisosAdmin() {
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-xl sm:text-2xl font-black text-slate-800 dark:text-white">
-              Gestión de Permisos (RBAC)
+              {t('permissions.title')}
             </h1>
             <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-              Control de Accesos
+              {t('permissions.badge')}
             </span>
           </div>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Concede y revoca privilegios a cada perfil del sistema. Las modificaciones se sincronizan en vivo.
+            {t('permissions.subtitle')}
           </p>
         </div>
 
@@ -176,7 +184,7 @@ export default function PermisosAdmin() {
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
             }`}
           >
-            Asignar por Rol
+            {t('permissions.mode.manage')}
           </button>
           <button
             onClick={() => setViewMode('catalog')}
@@ -186,7 +194,7 @@ export default function PermisosAdmin() {
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
             }`}
           >
-            Catálogo Global ({allPerms.length})
+            {t('permissions.mode.catalog', { count: allPerms.length })}
           </button>
         </div>
       </div>
@@ -207,20 +215,20 @@ export default function PermisosAdmin() {
       )}
 
       {loading ? (
-        <div className="text-center py-12 text-slate-400 font-medium">Cargando roles y permisos...</div>
+        <div className="text-center py-12 text-slate-400 font-medium">{t('permissions.loading')}</div>
       ) : viewMode === 'catalog' ? (
         /* VISTA: CATÁLOGO GLOBAL */
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row gap-3 items-center justify-between">
             <input
               type="text"
-              placeholder="Buscar en el catálogo de permisos..."
+              placeholder={t('permissions.catalog.search_placeholder')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full sm:max-w-md rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm dark:text-white"
             />
             <span className="text-xs text-slate-400 font-bold">
-              Total: {allPerms.length} permisos del sistema
+              {t('permissions.catalog.total', { count: allPerms.length })}
             </span>
           </div>
 
@@ -228,27 +236,27 @@ export default function PermisosAdmin() {
             {Object.entries(groupedPerms).map(([module, perms]) => {
               const filtered = perms.filter(
                 (p) =>
-                  p.name.toLowerCase().includes(search.toLowerCase()) ||
-                  p.description.toLowerCase().includes(search.toLowerCase())
+                  permissionName(p.name).toLowerCase().includes(search.toLowerCase()) ||
+                  permissionDescription(p.name, p.description).toLowerCase().includes(search.toLowerCase())
               );
               if (filtered.length === 0) return null;
 
               return (
                 <div key={module} className="bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
                   <h2 className="text-xs font-black text-slate-700 dark:text-slate-300 uppercase tracking-widest mb-3 border-b border-slate-200 dark:border-slate-700 pb-2">
-                    {module}
+                    {permissionModuleName(module)}
                   </h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                     {filtered.map((p) => (
                       <div key={p.id} className="p-3 bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs flex flex-col justify-between">
                         <div>
-                          <p className="font-bold text-slate-900 dark:text-white text-sm">{p.name}</p>
-                          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{p.description}</p>
+                          <p className="font-bold text-slate-900 dark:text-white text-sm">{permissionName(p.name)}</p>
+                          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{permissionDescription(p.name, p.description)}</p>
                         </div>
                         <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-700/60 flex justify-between items-center text-[10px]">
-                          <span className="font-mono text-slate-400">ID: {p.id}</span>
+                          <span className="font-mono text-slate-400">{t('common.id_value', { id: p.id })}</span>
                           <span className="font-bold bg-brand/10 text-brand px-2 py-0.5 rounded-full">
-                            Asignado a {p.roles_count || 0} rol(es)
+                            {t('permissions.catalog.assigned_to', { count: p.roles_count || 0 })}
                           </span>
                         </div>
                       </div>
@@ -267,7 +275,7 @@ export default function PermisosAdmin() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <label className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">
-                  Seleccionar Rol para Configurar
+                  {t('permissions.manage.select_role')}
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {roles.map((r) => {
@@ -282,11 +290,11 @@ export default function PermisosAdmin() {
                             : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300'
                         }`}
                       >
-                        <span>{r.display_name}</span>
+                        <span>{roleDisplayName(r.display_name)}</span>
                         {r.id === 1 ? (
-                          <span className="text-[9px] bg-white/20 px-1.5 py-0.2 rounded uppercase">Bypass</span>
+                          <span className="text-[9px] bg-white/20 px-1.5 py-0.2 rounded uppercase">{t('permissions.manage.bypass')}</span>
                         ) : (
-                          <span className="text-[10px] opacity-70">ID: {r.id}</span>
+                          <span className="text-[10px] opacity-70">{t('common.id_value', { id: r.id })}</span>
                         )}
                       </button>
                     );
@@ -302,7 +310,7 @@ export default function PermisosAdmin() {
                     disabled={saving || loadingPerms}
                     className="px-4 py-2 bg-brand hover:bg-brand-dark text-white text-xs font-bold rounded-xl shadow-sm transition disabled:opacity-50 flex items-center gap-2"
                   >
-                    {saving ? 'Guardando...' : 'Guardar Cambios'}
+                    {saving ? t('common.saving') : t('common.save_changes')}
                   </button>
                 </div>
               )}
@@ -311,15 +319,15 @@ export default function PermisosAdmin() {
             {currentRole && (
               <div className="text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200 dark:border-slate-700 flex flex-wrap justify-between items-center gap-2">
                 <p>
-                  <b>Identificador:</b> <span className="font-mono text-slate-700 dark:text-slate-300">{currentRole.name}</span> • {currentRole.description || 'Sin descripción'}
+                  <b>{t('permissions.manage.identifier_label')}</b> <span className="font-mono text-slate-700 dark:text-slate-300">{currentRole.name}</span> • {currentRole.description || t('common.no_description')}
                 </p>
                 {!isAdminRole && (
                   <div className="flex items-center gap-2 font-semibold">
-                    <span className="text-brand font-bold">{assignedPerms.size}</span> de {allPerms.length} permisos habilitados
+                    <span className="text-brand font-bold">{assignedPerms.size}</span> {t('permissions.manage.enabled_count_suffix', { total: allPerms.length })}
                     <span className="text-slate-300 dark:text-slate-600">•</span>
-                    <button onClick={handleSelectAll} className="text-brand hover:underline">Marcar todos</button>
+                    <button onClick={handleSelectAll} className="text-brand hover:underline">{t('permissions.manage.select_all')}</button>
                     <span className="text-slate-300 dark:text-slate-600">•</span>
-                    <button onClick={handleDeselectAll} className="text-rose-500 hover:underline">Desmarcar todos</button>
+                    <button onClick={handleDeselectAll} className="text-rose-500 hover:underline">{t('permissions.manage.deselect_all')}</button>
                   </div>
                 )}
               </div>
@@ -335,14 +343,14 @@ export default function PermisosAdmin() {
                 </svg>
               </div>
               <h3 className="text-lg font-black text-sky-900 dark:text-sky-200">
-                Super-Administrador: Acceso Global Irrestricto
+                {t('permissions.admin.title')}
               </h3>
               <p className="text-sm text-sky-700 dark:text-sky-400 max-w-xl mx-auto">
-                El perfil de Administrador cuenta con bypass directo a nivel de middleware en el servidor. Posee acceso total a todos los módulos y operaciones de la plataforma sin restricciones.
+                {t('permissions.admin.body')}
               </p>
             </div>
           ) : loadingPerms ? (
-            <div className="text-center py-12 text-slate-400 font-medium">Cargando permisos del rol seleccionado...</div>
+            <div className="text-center py-12 text-slate-400 font-medium">{t('permissions.loading_role')}</div>
           ) : (
             /* Lista de Permisos por Módulo */
             <div className="space-y-6">
@@ -360,10 +368,10 @@ export default function PermisosAdmin() {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-700 pb-3">
                       <div>
                         <h2 className="text-sm font-black text-slate-800 dark:text-white uppercase tracking-wider">
-                          Módulo: {module}
+                          {t('permissions.manage.module_title', { module: permissionModuleName(module) })}
                         </h2>
                         <p className="text-xs text-slate-400">
-                          {countSelected} de {perms.length} permisos habilitados
+                          {t('permissions.manage.module_enabled_count', { selected: countSelected, total: perms.length })}
                         </p>
                       </div>
 
@@ -375,7 +383,7 @@ export default function PermisosAdmin() {
                             : 'bg-white dark:bg-slate-800 text-brand border-slate-200 dark:border-slate-700 hover:bg-slate-50'
                         }`}
                       >
-                        {allSelected ? 'Desmarcar Módulo' : 'Marcar Todo el Módulo'}
+                        {allSelected ? t('permissions.manage.deselect_module') : t('permissions.manage.select_module')}
                       </button>
                     </div>
 
@@ -400,10 +408,10 @@ export default function PermisosAdmin() {
                             />
                             <div className="flex-1">
                               <p className="font-bold text-xs sm:text-sm text-slate-900 dark:text-white leading-tight">
-                                {p.name}
+                                {permissionName(p.name)}
                               </p>
                               <p className="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-1">
-                                {p.description}
+                                {permissionDescription(p.name, p.description)}
                               </p>
                             </div>
                           </label>
@@ -418,10 +426,10 @@ export default function PermisosAdmin() {
               <div className="sticky bottom-4 z-20 flex items-center justify-between p-4 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg">
                 <div>
                   <p className="text-xs font-bold text-slate-800 dark:text-white">
-                    Configuración de: <span className="text-brand">{currentRole?.display_name}</span>
+                    {t('permissions.footer.configuring')} <span className="text-brand">{roleDisplayName(currentRole?.display_name)}</span>
                   </p>
                   <p className="text-[11px] text-slate-500">
-                    {assignedPerms.size} permisos seleccionados para este rol
+                    {t('permissions.footer.selected_count', { count: assignedPerms.size })}
                   </p>
                 </div>
                 <button
@@ -429,7 +437,7 @@ export default function PermisosAdmin() {
                   disabled={saving || loadingPerms}
                   className="px-5 py-2.5 bg-brand hover:bg-brand-dark text-white text-sm font-black rounded-xl shadow-md transition disabled:opacity-50 flex items-center gap-2 cursor-pointer"
                 >
-                  {saving ? 'Guardando cambios...' : 'Guardar Permisos'}
+                  {saving ? t('permissions.footer.saving') : t('permissions.footer.save')}
                 </button>
               </div>
             </div>

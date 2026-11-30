@@ -1,9 +1,11 @@
 import type { LandingContent } from '../../../../shared/lib/landingContent';
+import { useTranslation } from 'react-i18next';
 
 const GITHUB_JUAN = 'https://github.com/JuanBerro-back';
 const GITHUB_FABIO = 'https://github.com/chamorromunozfabio-dotcom';
 
 export function LandingFooter({ content }: { content: LandingContent }) {
+  const { t } = useTranslation('ui');
   const { footer } = content;
   // El CMS puede traer el copyright con descripción añadida; mostramos solo
   // la parte corta ("Xupply © 2026") para no recargar el pie de página.
@@ -15,7 +17,7 @@ export function LandingFooter({ content }: { content: LandingContent }) {
       <footer>
         <div className="wrap footer-content">
           {/* El menú va primero, encima de los datos de contacto. */}
-          <nav className="footer-right" aria-label="Enlaces del pie de página">
+          <nav className="footer-right" aria-label={t('landingControls.footerLinksAria')}>
             <a href="#features">{footer.links.features}</a>
             <a href="#simulador">{footer.links.simulator}</a>
             <a href="#roles">{footer.links.roles}</a>
@@ -39,13 +41,13 @@ export function LandingFooter({ content }: { content: LandingContent }) {
               </span>
             </p>
 
-            <div className="footer-contact" aria-label="Datos de contacto">
+            <div className="footer-contact" aria-label={t('footer.contactAria')}>
               <a
                 className="footer-icon-link"
                 href={GITHUB_JUAN}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Ver GitHub de Juan Berroteran"
+                aria-label={t('footer.githubJuanAria')}
                 title="GitHub · Juan Berroteran"
               >
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -57,7 +59,7 @@ export function LandingFooter({ content }: { content: LandingContent }) {
                 href={GITHUB_FABIO}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Ver GitHub de Fabio Chamorro"
+                aria-label={t('footer.githubFabioAria')}
                 title="GitHub · Fabio Chamorro"
               >
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

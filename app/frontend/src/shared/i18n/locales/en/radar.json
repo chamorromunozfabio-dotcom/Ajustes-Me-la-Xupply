@@ -1,0 +1,125 @@
+{
+  "title": "Stock Radar",
+  "subtitle": "When your inventory runs low, your suppliers get the signal and send you offers instantly.",
+  "privacy_tag": "🔒 Only the status traffic light is shared (never exact figures)",
+  "view_inventory": "View my inventory →",
+  "loading": "Loading radar...",
+  "unit": "unit",
+  "level": {
+    "critical": "CRITICAL",
+    "low": "LOW"
+  },
+  "offer_status": {
+    "pendiente": "Pending",
+    "aceptada": "Accepted",
+    "rechazada": "Rejected",
+    "expirada": "Expired"
+  },
+  "alert_status": {
+    "abierta": "Open",
+    "cerrada": "Closed"
+  },
+  "time": {
+    "expired": "expired",
+    "days": "{{count}}d left",
+    "hours": "{{count}}h left",
+    "minutes": "{{count}} min left"
+  },
+  "incoming": {
+    "title": "💰 Incoming offers",
+    "pending": "{{count}} pending",
+    "empty": "No offers yet. Turn on the Radar below and your suppliers' proposals will appear here in real time.",
+    "from": "from",
+    "eta": "⏱ {{hours}}h",
+    "quantity": "Quantity",
+    "unit_price": "Unit price",
+    "total": "Total",
+    "valid_until": "Valid until",
+    "accept": "Accept → Create order",
+    "reject": "Reject",
+    "only_managers": "Only managers/admins can accept offers."
+  },
+  "shares": {
+    "title": "📡 Suppliers with access to your status",
+    "subtitle": "Only the suppliers you enable here receive alerts when your stock runs low.",
+    "activate": "+ Turn on Radar",
+    "empty": "The Radar is off. Turn it on so suppliers can send offers when you need restocking.",
+    "scope": "Scope",
+    "scope_all": "entire inventory",
+    "alert_level": "Alert at level",
+    "active": "ACTIVE",
+    "paused": "PAUSED",
+    "pause": "Pause",
+    "resume": "Resume"
+  },
+  "history": {
+    "title": "Signal and offer history",
+    "empty": "No offers have been answered yet.",
+    "view_order": "View order"
+  },
+  "alerts": {
+    "title": "🚨 Signals sent to your suppliers",
+    "open": "{{count}} open",
+    "close": "Close"
+  },
+  "share_modal": {
+    "title": "Turn on Radar with a supplier",
+    "supplier": "Supplier *",
+    "choose_supplier": "-- Choose a supplier --",
+    "scope": "Radar scope",
+    "scope_all": "Entire inventory",
+    "scope_all_desc": "Alert on any drop",
+    "scope_category": "Only one category",
+    "scope_category_desc": "E.g. Meat, Drinks...",
+    "category": "Category *",
+    "category_placeholder": "E.g. Beef, Chicken, Drinks",
+    "alert_on": "Alert when stock is",
+    "alert_critical": "CRITICAL only",
+    "alert_critical_desc": "Less noise, strong alerts",
+    "alert_low": "CRITICAL or LOW",
+    "alert_low_desc": "Early warnings",
+    "privacy": "The supplier will see a traffic light (critical/low) and a suggested quantity calculated from your average consumption. They will never see your exact stock or sales.",
+    "submit": "Turn on Radar"
+  },
+  "offer_modal": {
+    "title": "Offer: {{item}}",
+    "needs": "{{restaurant}} needs {{qty}} {{unit}} (level {{level}}).",
+    "quantity": "Quantity to offer *",
+    "price": "Unit price ($) *",
+    "price_placeholder": "E.g. 16500",
+    "eta": "Delivery in (hours)",
+    "eta_options": {
+      "6": "6 hours (urgent)",
+      "12": "12 hours",
+      "24": "24 hours",
+      "48": "48 hours"
+    },
+    "notes": "Note for the restaurant",
+    "notes_placeholder": "E.g. Price valid until tomorrow, same-day delivery",
+    "total": "Offer total:",
+    "submit": "Send Offer to Restaurant"
+  },
+  "supplier": {
+    "title": "Needs Radar",
+    "subtitle": "Your customers need supplies right now. Offer before the competition.",
+    "privacy": "🔒 For privacy, you only see the criticality traffic light and the suggested quantity — never the restaurant's exact stock or sales.",
+    "needs": "Incoming needs",
+    "no_offer": "{{count}} without an offer",
+    "empty": "No restaurants with critical stock are on your radar. We will notify you live when someone runs low.",
+    "suggested_qty": "Suggested quantity",
+    "offer": "Offer",
+    "my_offers": "My sent offers",
+    "offers_total": "{{count}} in total",
+    "empty_offers": "You have not sent any offers from the Radar yet.",
+    "default_restaurant": "Restaurant",
+    "eta": "ETA {{hours}}h",
+    "view_order": "View order"
+  },
+  "feedback": {
+    "offer_sent": "Offer sent to the restaurant",
+    "offer_accepted": "Offer accepted: order {{code}} created for {{total}}",
+    "offer_rejected": "Offer rejected",
+    "alert_closed": "Alert closed",
+    "share_created": "Radar on: that supplier will receive your stock alerts"
+  }
+}

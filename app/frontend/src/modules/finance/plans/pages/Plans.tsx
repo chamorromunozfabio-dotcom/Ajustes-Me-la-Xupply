@@ -1,87 +1,77 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNotifications } from '../../../../shared/context/NotificationContext';
 import { api } from '../../../../shared/api/client';
 import { toast } from '../../../../shared/utils/feedback';
-import { getActivePlan, setActivePlan, PlanTier, PLAN_CONFIG } from '../utils/planAccess';
+import { getActivePlan, setActivePlan, PlanTier } from '../utils/planAccess';
 import { IconCheck, IconClose, IconStar } from '../../../../shared/ui/Icons';
 
-const PLAN_DETAILS = [
-  {
-    id: 'basico' as PlanTier,
-    name: 'Plan Básico',
-    subtitle: 'Funcionalidades Esenciales',
-    price: '$0',
-    billing: 'Gratis de por vida',
-    badge: 'Inicial',
+const TIERS: PlanTier[] = ['basico', 'medio', 'premium'];
+
+const FEATURE_KEYS = [
+  'catalog',
+  'history',
+  'delivery',
+  'ai',
+  'recipes',
+  'reorder',
+  'suppliers',
+  'team',
+  'predictions',
+  'analytics',
+] as const;
+type FeatureKey = (typeof FEATURE_KEYS)[number];
+
+const INCLUDED: Record<PlanTier, Record<FeatureKey, boolean>> = {
+  basico: {
+    catalog: true, history: true, delivery: true, ai: true, recipes: false,
+    reorder: false, suppliers: false, team: false, predictions: false, analytics: false,
+  },
+  medio: {
+    catalog: true, history: true, delivery: true, ai: true, recipes: true,
+    reorder: true, suppliers: true, team: true, predictions: false, analytics: false,
+  },
+  premium: {
+    catalog: true, history: true, delivery: true, ai: true, recipes: true,
+    reorder: true, suppliers: true, team: true, predictions: true, analytics: true,
+  },
+};
+
+const MATRIX_ROWS = [
+  'orders',
+  'delivery',
+  'team',
+  'suppliers',
+  'recipes',
+  'reorder',
+  'ai',
+  'predictions',
+] as const;
+
+const CARD_STYLES: Record<PlanTier, { badgeColor: string; accentColor: string; buttonClass: string }> = {
+  basico: {
     badgeColor: 'bg-slate-100 text-slate-700 border-slate-300',
     accentColor: 'border-slate-300',
     buttonClass: 'bg-slate-800 text-white hover:bg-slate-900',
-    features: [
-      { text: 'Catálogo de insumos y pedidos B2B', included: true },
-      { text: 'Historial y detalle de compras', included: true },
-      { text: 'Confirmación segura de entregas con código', included: true },
-      { text: 'Asistente IA en modo consulta básica', included: true },
-      { text: 'Recetas de platos y costeo automático', included: false },
-      { text: 'Alertas de punto de reorden (Stock mínimo)', included: false },
-      { text: 'Recomendaciones de proveedores por gastronomía', included: false },
-      { text: 'Gestión de equipo y colaboradores', included: false },
-      { text: 'Predicción de inventario con Inteligencia Artificial', included: false },
-      { text: 'Analítica financiera y reportes de rentabilidad', included: false },
-    ],
   },
-  {
-    id: 'medio' as PlanTier,
-    name: 'Plan Medio',
-    subtitle: 'Crecimiento y Eficiencia',
-    price: '$250.000',
-    billing: 'COP / mes',
-    badge: 'Más Popular',
+  medio: {
     badgeColor: 'bg-brand/10 text-brand border-brand/30',
     accentColor: 'border-brand ring-2 ring-brand/20',
     buttonClass: 'bg-brand text-white hover:bg-brand-dark shadow-md shadow-brand/20',
-    features: [
-      { text: 'Catálogo de insumos y pedidos B2B', included: true },
-      { text: 'Historial y detalle de compras', included: true },
-      { text: 'Confirmación segura de entregas con código', included: true },
-      { text: 'Asistente IA completo (costos, mermas, proveedores)', included: true },
-      { text: 'Recetas de platos y costeo automático', included: true },
-      { text: 'Alertas de punto de reorden (Stock mínimo)', included: true },
-      { text: 'Recomendaciones de proveedores por gastronomía', included: true },
-      { text: 'Gestión de equipo y colaboradores', included: true },
-      { text: 'Predicción de inventario con Inteligencia Artificial', included: false },
-      { text: 'Analítica financiera y reportes de rentabilidad', included: false },
-    ],
   },
-  {
-    id: 'premium' as PlanTier,
-    name: 'Plan Premium',
-    subtitle: 'Control Total y Automatización',
-    price: '$500.000',
-    billing: 'COP / mes',
-    badge: 'Acceso Total VIP',
+  premium: {
     badgeColor: 'bg-gradient-to-r from-amber-500/10 to-purple-500/10 text-purple-800 border-purple-300',
     accentColor: 'border-purple-500 ring-2 ring-purple-500/20 shadow-lg',
     buttonClass: 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:from-purple-700 hover:to-indigo-700 shadow-md shadow-purple-500/25',
-    features: [
-      { text: 'Catálogo de insumos y pedidos B2B', included: true },
-      { text: 'Historial y detalle de compras', included: true },
-      { text: 'Confirmación segura de entregas con código', included: true },
-      { text: 'Asistente IA Avanzado con resolución de casos complejos', included: true },
-      { text: 'Recetas de platos y costeo automático', included: true },
-      { text: 'Alertas de punto de reorden (Stock mínimo)', included: true },
-      { text: 'Recomendaciones de proveedores por gastronomía', included: true },
-      { text: 'Gestión de equipo y colaboradores', included: true },
-      { text: 'Predicción de inventario con Inteligencia Artificial', included: true },
-      { text: 'Analítica financiera y reportes de rentabilidad', included: true },
-    ],
   },
-];
+};
 
 export default function Plans() {
+  const { t } = useTranslation('finance');
   const { push } = useNotifications();
   const [currentPlan, setCurrentPlan] = useState<PlanTier>(getActivePlan());
   const [updating, setUpdating] = useState(false);
-  const [successMessage, setSuccessMessage] = useState('');
+  const [successPlan, setSuccessPlan] = useState<PlanTier | null>(null);
 
   useEffect(() => {
     const handlePlanChange = () => {
@@ -114,19 +104,29 @@ export default function Plans() {
 
       setActivePlan(planId);
       setCurrentPlan(planId);
-      const planName = PLAN_CONFIG[planId].name;
-      setSuccessMessage(`¡Has activado el ${planName}! Tus permisos y accesos se han actualizado.`);
+      const planName = t(`plans.full_names.${planId}`);
+      setSuccessPlan(planId);
       push({
-        message: `Plan actualizado a ${planName}`,
+        message: t('plans.updated', { plan: planName }),
         at: new Date().toISOString(),
       });
-      setTimeout(() => setSuccessMessage(''), 5000);
+      setTimeout(() => setSuccessPlan(null), 5000);
     } catch (err) {
       toast((err as Error).message, 'error');
     } finally {
       setUpdating(false);
     }
   };
+
+  const planDetails = TIERS.map((id) => ({
+    id,
+    name: t(`plans.names.${id}`),
+    subtitle: t(`plans.subtitles.${id}`),
+    badge: t(`plans.badges.${id}`),
+    price: t(`plans.prices.${id}`),
+    billing: t(`plans.billing.${id}`),
+    ...CARD_STYLES[id],
+  }));
 
   return (
     <div className="space-y-8 pb-12">
@@ -136,38 +136,35 @@ export default function Plans() {
         <div className="relative z-10 max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur-sm border border-white/20 mb-3">
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>Modelo Híbrido Xupply B2B</span>
+            <span>{t('plans.eyebrow')}</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
-            Planes de Suscripción Xupply
+            {t('plans.title')}
           </h1>
-          <p className="mt-2 text-sm sm:text-base text-slate-300">
-            Escala tu restaurante o distribuidora. Elige el nivel de acceso que necesitas: desde operaciones básicas
-            esenciales hasta analítica predictiva de demanda con Inteligencia Artificial.
-          </p>
+          <p className="mt-2 text-sm sm:text-base text-slate-300">{t('plans.subtitle')}</p>
 
           <div className="mt-6 inline-flex flex-wrap items-center gap-3 rounded-2xl bg-white/10 backdrop-blur-md p-3 border border-white/10">
-            <span className="text-xs text-slate-300 font-medium">Tu Plan Activo Actual:</span>
+            <span className="text-xs text-slate-300 font-medium">{t('plans.current_plan')}</span>
             <span className="rounded-xl bg-emerald-500 text-white text-xs font-bold px-3 py-1 uppercase tracking-wider shadow-sm flex items-center gap-1.5">
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
               </svg>
-              {PLAN_CONFIG[currentPlan].name}
+              {t(`plans.names.${currentPlan}`)}
             </span>
-            <span className="text-xs text-slate-300">({PLAN_CONFIG[currentPlan].price})</span>
+            <span className="text-xs text-slate-300">({t(`plans.prices.${currentPlan}`)})</span>
           </div>
         </div>
       </div>
 
-      {successMessage && (
+      {successPlan && (
         <div className="rounded-2xl bg-emerald-50 border-2 border-emerald-300 p-4 text-sm font-semibold text-emerald-800 flex items-center justify-between shadow-sm animate-fade-in">
           <div className="flex items-center gap-3">
             <div className="h-8 w-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">
               <IconCheck className="w-4 h-4 text-emerald-600" />
             </div>
-            <span>{successMessage}</span>
+            <span>{t('plans.success', { plan: t(`plans.full_names.${successPlan}`) })}</span>
           </div>
-          <button onClick={() => setSuccessMessage('')} className="text-emerald-600 hover:text-emerald-900 p-1" aria-label="Cerrar">
+          <button onClick={() => setSuccessPlan(null)} className="text-emerald-600 hover:text-emerald-900 p-1" aria-label={t('plans.close')}>
             <IconClose className="w-4 h-4" />
           </button>
         </div>
@@ -175,7 +172,7 @@ export default function Plans() {
 
       {/* Cards Grid */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {PLAN_DETAILS.map((p) => {
+        {planDetails.map((p) => {
           const isActive = currentPlan === p.id;
           return (
             <div
@@ -187,7 +184,7 @@ export default function Plans() {
               {isActive && (
                 <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-emerald-600 px-4 py-1 text-xs font-black uppercase tracking-wider text-white shadow-md flex items-center gap-1.5">
                   <span className="h-2 w-2 rounded-full bg-white animate-ping" />
-                  <span>Plan Actual Activo</span>
+                  <span>{t('plans.active_badge')}</span>
                 </div>
               )}
 
@@ -195,7 +192,7 @@ export default function Plans() {
                 <span className={`rounded-full border px-3 py-1 text-xs font-extrabold ${p.badgeColor}`}>
                   {p.badge}
                 </span>
-                <span className="text-xs text-slate-400 font-mono">Tier: {p.id.toUpperCase()}</span>
+                <span className="text-xs text-slate-400 font-mono">{t('plans.tier', { tier: p.id.toUpperCase() })}</span>
               </div>
 
               <h3 className="text-2xl font-black text-slate-900">{p.name}</h3>
@@ -207,24 +204,27 @@ export default function Plans() {
               </div>
 
               <div className="mb-6 flex-1 space-y-3">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Funcionalidades y Accesos:</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">{t('plans.features_title')}</p>
                 <ul className="space-y-2.5 text-xs text-slate-700">
-                  {p.features.map((f, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5">
-                      {f.included ? (
-                        <span className="h-4 w-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-                          <IconCheck className="w-2.5 h-2.5" />
+                  {FEATURE_KEYS.map((feature) => {
+                    const included = INCLUDED[p.id][feature];
+                    return (
+                      <li key={feature} className="flex items-start gap-2.5">
+                        {included ? (
+                          <span className="h-4 w-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                            <IconCheck className="w-2.5 h-2.5" />
+                          </span>
+                        ) : (
+                          <span className="h-4 w-4 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center shrink-0 mt-0.5">
+                            <IconClose className="w-2.5 h-2.5" />
+                          </span>
+                        )}
+                        <span className={included ? 'font-medium text-slate-800' : 'text-slate-400 line-through'}>
+                          {t(`plans.features.${p.id}.${feature}`)}
                         </span>
-                      ) : (
-                        <span className="h-4 w-4 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center shrink-0 mt-0.5">
-                          <IconClose className="w-2.5 h-2.5" />
-                        </span>
-                      )}
-                      <span className={f.included ? 'font-medium text-slate-800' : 'text-slate-400 line-through'}>
-                        {f.text}
-                      </span>
-                    </li>
-                  ))}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
 
@@ -238,10 +238,10 @@ export default function Plans() {
                 }`}
               >
                 {isActive
-                  ? 'Plan Activo en tu Cuenta'
+                  ? t('plans.buttons.active')
                   : p.id === 'basico'
-                    ? 'Cambiar a Plan Básico'
-                    : `Pagar ${p.price} / mes con Wompi`}
+                    ? t('plans.buttons.basico')
+                    : t('plans.buttons.paid', { price: p.price })}
               </button>
             </div>
           );
@@ -251,117 +251,49 @@ export default function Plans() {
       {/* Feature Matrix Table */}
       <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
         <div className="border-b border-slate-100 bg-slate-50/70 p-5">
-          <h2 className="text-lg font-bold text-slate-800">Matriz de Acceso por Nivel de Suscripción</h2>
-          <p className="text-xs text-slate-500">
-            Compara detalladamente cómo se habilitan las funciones en la plataforma según el plan contratado.
-          </p>
+          <h2 className="text-lg font-bold text-slate-800">{t('plans.matrix.title')}</h2>
+          <p className="text-xs text-slate-500">{t('plans.matrix.subtitle')}</p>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="border-b bg-slate-100/70 font-black uppercase text-slate-500">
               <tr>
-                <th className="px-5 py-3">Módulo / Característica</th>
-                <th className="px-5 py-3 text-center">Plan Básico</th>
-                <th className="px-5 py-3 text-center">Plan Medio</th>
-                <th className="px-5 py-3 text-center">Plan Premium</th>
+                <th className="px-5 py-3">{t('plans.matrix.columns.module')}</th>
+                {TIERS.map((tier) => (
+                  <th key={tier} className="px-5 py-3 text-center">{t(`plans.matrix.columns.${tier}`)}</th>
+                ))}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              <tr>
-                <td className="px-5 py-3 font-semibold text-slate-800">Órdenes B2B y Catálogo de Insumos</td>
-                <td className="px-5 py-3 text-center text-emerald-600 font-bold">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconCheck className="w-3.5 h-3.5" /> Esencial</span>
-                </td>
-                <td className="px-5 py-3 text-center text-emerald-600 font-bold">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconCheck className="w-3.5 h-3.5" /> Ilimitado</span>
-                </td>
-                <td className="px-5 py-3 text-center text-emerald-600 font-bold">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconCheck className="w-3.5 h-3.5" /> Ilimitado</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="px-5 py-3 font-semibold text-slate-800">Entrega Segura con Llave/Código Gerente-Domiciliario</td>
-                <td className="px-5 py-3 text-center text-emerald-600 font-bold">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconCheck className="w-3.5 h-3.5" /> Incluido</span>
-                </td>
-                <td className="px-5 py-3 text-center text-emerald-600 font-bold">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconCheck className="w-3.5 h-3.5" /> Incluido</span>
-                </td>
-                <td className="px-5 py-3 text-center text-emerald-600 font-bold">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconCheck className="w-3.5 h-3.5" /> Incluido</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="px-5 py-3 font-semibold text-slate-800">Gestión de Equipo (Empleados / Domiciliarios)</td>
-                <td className="px-5 py-3 text-center text-slate-400">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconClose className="w-3.5 h-3.5" /> Bloqueado</span>
-                </td>
-                <td className="px-5 py-3 text-center text-emerald-600 font-bold">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconCheck className="w-3.5 h-3.5" /> Hasta 5 usuarios</span>
-                </td>
-                <td className="px-5 py-3 text-center text-emerald-600 font-bold">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconCheck className="w-3.5 h-3.5" /> Flota Ilimitada</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="px-5 py-3 font-semibold text-slate-800">Recomendaciones de Proveedores según Gastronomía</td>
-                <td className="px-5 py-3 text-center text-slate-400">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconClose className="w-3.5 h-3.5" /> Bloqueado</span>
-                </td>
-                <td className="px-5 py-3 text-center text-emerald-600 font-bold">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconCheck className="w-3.5 h-3.5" /> Activo</span>
-                </td>
-                <td className="px-5 py-3 text-center text-emerald-600 font-bold">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconCheck className="w-3.5 h-3.5" /> Prioridad VIP</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="px-5 py-3 font-semibold text-slate-800">Recetario y Escandallo de Platos</td>
-                <td className="px-5 py-3 text-center text-slate-400">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconClose className="w-3.5 h-3.5" /> Bloqueado</span>
-                </td>
-                <td className="px-5 py-3 text-center text-emerald-600 font-bold">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconCheck className="w-3.5 h-3.5" /> Activo</span>
-                </td>
-                <td className="px-5 py-3 text-center text-emerald-600 font-bold">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconCheck className="w-3.5 h-3.5" /> Ilimitado</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="px-5 py-3 font-semibold text-slate-800">Alertas Inteligentes de Reorden (ROP)</td>
-                <td className="px-5 py-3 text-center text-slate-400">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconClose className="w-3.5 h-3.5" /> Bloqueado</span>
-                </td>
-                <td className="px-5 py-3 text-center text-emerald-600 font-bold">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconCheck className="w-3.5 h-3.5" /> Activo</span>
-                </td>
-                <td className="px-5 py-3 text-center text-emerald-600 font-bold">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconCheck className="w-3.5 h-3.5" /> En Tiempo Real</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="px-5 py-3 font-semibold text-slate-800">Xupply Asistente IA (Ventana Flotante)</td>
-                <td className="px-5 py-3 text-center text-amber-600 font-bold">Consultas Básicas</td>
-                <td className="px-5 py-3 text-center text-emerald-600 font-bold">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconCheck className="w-3.5 h-3.5" /> Completo</span>
-                </td>
-                <td className="px-5 py-3 text-center text-purple-600 font-black">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconStar className="w-3.5 h-3.5 fill-purple-600" /> Modo Experto Ultra</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="px-5 py-3 font-semibold text-slate-800">Predicción de Inventario y Demanda Futura con IA</td>
-                <td className="px-5 py-3 text-center text-slate-400">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconClose className="w-3.5 h-3.5" /> Bloqueado</span>
-                </td>
-                <td className="px-5 py-3 text-center text-slate-400">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconClose className="w-3.5 h-3.5" /> Bloqueado</span>
-                </td>
-                <td className="px-5 py-3 text-center text-purple-600 font-black">
-                  <span className="inline-flex items-center gap-1 justify-center"><IconStar className="w-3.5 h-3.5 fill-purple-600" /> Algoritmo Neuronal</span>
-                </td>
-              </tr>
+              {MATRIX_ROWS.map((row) => (
+                <tr key={row}>
+                  <td className="px-5 py-3 font-semibold text-slate-800">
+                    {t(`plans.matrix.rows.${row}.label`)}
+                  </td>
+                  {TIERS.map((tier) => {
+                    const tone = t(`plans.matrix.rows.${row}.${tier}_tone`);
+                    const toneClass =
+                      tone === 'close'
+                        ? 'text-slate-400'
+                        : tone === 'warn'
+                          ? 'text-amber-600 font-bold'
+                          : tone === 'star'
+                            ? 'text-purple-600 font-black'
+                            : 'text-emerald-600 font-bold';
+                    return (
+                      <td key={tier} className={`px-5 py-3 text-center ${toneClass}`}>
+                        <span className="inline-flex items-center gap-1 justify-center">
+                          {tone === 'close' && <IconClose className="w-3.5 h-3.5" />}
+                          {tone === 'check' && <IconCheck className="w-3.5 h-3.5" />}
+                          {tone === 'star' && <IconStar className="w-3.5 h-3.5 fill-purple-600" />}
+                          {t(`plans.matrix.rows.${row}.${tier}`)}
+                        </span>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>

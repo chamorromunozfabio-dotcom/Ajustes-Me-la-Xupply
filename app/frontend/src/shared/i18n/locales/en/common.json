@@ -33,6 +33,7 @@
     "brand_supplier": "Supplier Portal (Wholesale)",
     "brand_driver": "Driver App",
     "brand_restaurant": "B2B Gastronomic Platform",
+    "brand_verifier": "Back office · Verification",
     "main_modules": "Main Modules",
     "ops_supply": "Operations & Supply Chain",
     "stock_radar": "Stock Radar",
@@ -73,6 +74,15 @@
     "es": "Spanish",
     "en": "English"
   },
+  "drawer": {
+    "close_menu": "Close side menu",
+    "toggle_theme": "Toggle dark mode",
+    "badge_live": "LIVE",
+    "badge_bid": "BID",
+    "badge_radar": "RADAR",
+    "badge_fleet": "FLEET",
+    "badge_team": "TEAM"
+  },
   "role": {
     "gerente": "Restaurant Manager",
     "proveedor_admin": "Wholesale Supplier",
@@ -80,6 +90,12 @@
     "admin": "Administrator",
     "verificador": "Verifier",
     "tecnico": "Technician"
+  },
+  "role_description": {
+    "admin": "Full system access: settings, metrics and users",
+    "gerente": "Order, report and invoice management",
+    "proveedor_admin": "Digital catalog, order intake and dispatch",
+    "domiciliario": "Assigned routes, deliveries and GPS"
   },
   "hub": {
     "title": "Modules & Control Center",
@@ -105,7 +121,21 @@
     "clear": "Clear",
     "empty": "No notifications",
     "unread": "Unread",
-    "dismiss": "Dismiss notification"
+    "dismiss": "Dismiss notification",
+    "events": {
+      "order_updated": "An order was updated",
+      "inventory_alert": "Inventory alert",
+      "radar_alert": "Radar: \"{{item}}\" at {{level}} level",
+      "radar_suggestion": " — suggested {{qty}}{{unit}}",
+      "radar_critical": "CRITICAL",
+      "radar_low": "LOW",
+      "supply": "supply",
+      "radar_offer": "Incoming Radar offer: \"{{item}}\"",
+      "audit_entry": "Activity: {{who}} performed \"{{action}}\" on {{entity}}",
+      "user": "User",
+      "activity": "activity",
+      "system": "system"
+    }
   },
   "settings": {
     "title": "Settings & System",
@@ -118,6 +148,7 @@
   "common": {
     "toggle_dark_mode": "Toggle dark mode"
   },
+  "loading": "Loading…",
   "decrease_qty": "Decrease quantity",
   "increase_qty": "Increase quantity",
   "qty_to_order": "Quantity to order",
@@ -135,5 +166,80 @@
   "nit": "Tax ID",
   "phone": "Phone",
   "email": "Email",
-  "address": "Address"
+  "address": "Address",
+  "category": "Category",
+  "errors": {
+    "backend_500": "Error 500 (Vercel): the backend function failed to execute."
+  },
+  "not_found": {
+    "title": "This page does not exist",
+    "description": "The link may be misspelled or the section may have moved.",
+    "home": "Go to home",
+    "login": "Sign in"
+  },
+  "ai_assistant": {
+    "title": "Xupply AI",
+    "greeting": "Hello, I am Xupply AI. How can I help you today?",
+    "plan": "Simulated plan:",
+    "plan_basico": "Basic",
+    "plan_medio": "Medium",
+    "plan_premium": "Premium",
+    "typing": "Typing...",
+    "placeholder": "Ask about orders, inventory, invoices, routes...",
+    "send": "Send",
+    "tools": "AI tools",
+    "predict": "Forecast inventory",
+    "report": "Generate report",
+    "prediction": "Inventory forecast",
+    "order": "order {{qty}}",
+    "urgency_high": "high",
+    "urgency_medium": "medium",
+    "urgency_low": "low",
+    "report_created": "Report generated with Xupply AI",
+    "user": "User: {{role}}",
+    "role_supplier": "supplier",
+    "role_restaurant": "restaurant",
+    "model": "(model: {{model}})"
+  },
+  "status": {
+    "delivery": {
+      "asignado": "Assigned",
+      "en_camino": "On the way",
+      "llegando": "Arriving",
+      "entregado": "Delivered",
+      "fallido": "Failed"
+    },
+    "invoice": {
+      "borrador": "Draft",
+      "emitida": "Issued",
+      "pagada": "Paid",
+      "anulada": "Cancelled"
+    }
+  },
+  "verification": {
+    "docs": {
+      "rut": "Tax ID (RUT)",
+      "camara_comercio": "Chamber of Commerce",
+      "cedula_representante": "Legal representative ID"
+    },
+    "status": {
+      "pendiente": { "label": "Pending", "description": "Queued for review by the verification team." },
+      "subsanacion": { "label": "Correction requested", "description": "Corrections or documents are missing from the applicant." },
+      "verificado": { "label": "Verified", "description": "The company was validated and can operate." },
+      "rechazado": { "label": "Rejected", "description": "The application was not approved." }
+    },
+    "errors": {
+      "format": "Unsupported format: only PDF, JPG or PNG allowed",
+      "size": "Each document must be at most 3 MB",
+      "read": "The file could not be read"
+    }
+  },
+  "feedback": {
+    "error": "An unexpected error occurred",
+    "confirm_title": "Confirm action",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "close": "Dismiss notification",
+    "session_revoked": "Your session was revoked or updated by the administrator."
+  }
 }

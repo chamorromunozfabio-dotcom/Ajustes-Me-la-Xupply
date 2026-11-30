@@ -5,6 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useShellContent } from '../context/ShellContext';
 import { useTheme } from '../context/ThemeContext';
 import { hasAdminAccess } from '../utils/permissions';
+import { roleDisplayName } from '../lib/dbLabels';
 import TermsModal from './TermsModal';
 import {
   IconDashboard,
@@ -64,7 +65,7 @@ export default function AjustesPage() {
             {t('nav.settings')}
           </h1>
           <p className="truncate text-xs text-slate-500 dark:text-slate-400 capitalize">
-            {user?.name || user?.username} · {user?.role?.replace('_', ' ')} · {tenant?.name || 'Xupply'}
+            {user?.name || user?.username} · {roleDisplayName(user?.role)} · {tenant?.name || 'Xupply'}
           </p>
         </div>
       </header>
@@ -223,7 +224,7 @@ export default function AjustesPage() {
           {preferencesOpen && (
             <div className="space-y-2 rounded-xl bg-slate-50 px-3 py-2.5 pl-9 text-xs text-slate-600 dark:bg-slate-800/60 dark:text-slate-300">
               <label className="flex cursor-pointer items-center justify-between gap-3">
-                <span>{t('settings.order_sound_alerts', lang === 'es' ? 'Alertas sonoras de pedidos' : 'Order sound alerts')}</span>
+                <span>{t('settings.order_sound_alerts')}</span>
                 <input
                   type="checkbox"
                   checked={soundAlerts}
@@ -236,7 +237,7 @@ export default function AjustesPage() {
               </label>
               {showModules && (
                 <label className="flex cursor-pointer items-center justify-between gap-3">
-                  <span>{t('settings.low_stock_notices', lang === 'es' ? 'Aviso de stock bajo' : 'Low stock notices')}</span>
+                  <span>{t('settings.low_stock_notices')}</span>
                   <input
                     type="checkbox"
                     checked={stockAlerts}
@@ -293,7 +294,7 @@ export default function AjustesPage() {
                 onClick={toggleLanguage}
                 className="cursor-pointer rounded-lg border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-800 shadow-2xs transition hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-700 dark:text-white dark:hover:bg-slate-600"
               >
-                {lang === 'es' ? 'ES (Español)' : 'EN (English)'}
+                {lang === 'es' ? `ES (${t('lang.es')})` : `EN (${t('lang.en')})`}
               </button>
             </div>
           )}

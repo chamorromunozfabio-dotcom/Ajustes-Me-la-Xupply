@@ -1,24 +1,26 @@
+import { useTranslation } from 'react-i18next';
 import Modal from '../../../../shared/ui/Modal';
 import type { RadarInteractions } from '../hooks';
 
 type Props = Pick<RadarInteractions, 'shareModal' | 'setShareModal' | 'shareForm' | 'setShareForm' | 'suppliers' | 'busy' | 'createShare'>;
 
 export function ShareModal({ ...props }: Props) {
+  const { t } = useTranslation('radar');
   const { shareModal, setShareModal, shareForm, setShareForm, suppliers, busy, createShare } = props;
   return (
     <>
       {/* Modal: activar Radar con un proveedor */}
       {shareModal && (
-        <Modal title="Activar Radar con un proveedor" onClose={() => setShareModal(false)}>
+        <Modal title={t('share_modal.title')} onClose={() => setShareModal(false)}>
           <div className="space-y-3">
             <div>
-              <label className="mb-1 block text-xs font-bold text-slate-700">Proveedor *</label>
+              <label className="mb-1 block text-xs font-bold text-slate-700">{t('share_modal.supplier')}</label>
               <select
                 value={shareForm.supplier_id}
                 onChange={(e) => setShareForm({ ...shareForm, supplier_id: e.target.value })}
                 className="w-full rounded-xl border px-3 py-2 text-sm bg-white"
               >
-                <option value="">-- Elige un proveedor --</option>
+                <option value="">{t('share_modal.choose_supplier')}</option>
                 {suppliers.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.name} {s.category ? `· ${s.category}` : ''}
@@ -28,11 +30,11 @@ export function ShareModal({ ...props }: Props) {
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-bold text-slate-700">Alcance del Radar</label>
+              <label className="mb-1 block text-xs font-bold text-slate-700">{t('share_modal.scope')}</label>
               <div className="grid grid-cols-2 gap-2">
                 {[
-                  { id: 'todo', label: 'Todo el inventario', desc: 'Alerta ante cualquier caída' },
-                  { id: 'categoria', label: 'Solo una categoría', desc: 'Ej: Carnes, Bebidas...' },
+                  { id: 'todo', label: t('share_modal.scope_all'), desc: t('share_modal.scope_all_desc') },
+                  { id: 'categoria', label: t('share_modal.scope_category'), desc: t('share_modal.scope_category_desc') },
                 ].map((opt) => (
                   <button
                     key={opt.id}
@@ -53,22 +55,30 @@ export function ShareModal({ ...props }: Props) {
 
             {shareForm.scope === 'categoria' && (
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">Categoría *</label>
+                <label className="mb-1 block text-xs font-bold text-slate-700">{t('share_modal.category')}</label>
                 <input
                   value={shareForm.category}
                   onChange={(e) => setShareForm({ ...shareForm, category: e.target.value })}
-                  placeholder="Ej: Res, Pollo, Bebidas"
+                  placeholder={t('share_modal.category_placeholder')}
                   className="w-full rounded-xl border px-3 py-2 text-sm"
                 />
               </div>
             )}
 
             <div>
-              <label className="mb-1 block text-xs font-bold text-slate-700">Alertar cuando el stock esté en</label>
+              <label className="mb-1 block text-xs font-bold text-slate-700">{t('share_modal.alert_on')}</label>
               <div className="grid grid-cols-2 gap-2">
                 {[
-                  { id: 'critical', label: 'Solo CRÍTICO', desc: 'Menos ruido, alertas fuertes' },
-                  { id: 'low', label: 'CRÍTICO o BAJO', desc: 'Avisos anticipados' },
+                  {
+                    id: 'critical',
+                    label: t('share_modal.alert_critical'),
+                    desc: t('share_modal.alert_critical_desc'),
+                  },
+                  {
+                    id: 'low',
+                    label: t('share_modal.alert_low'),
+                    desc: t('share_modal.alert_low_desc'),
+                  },
                 ].map((opt) => (
                   <button
                     key={opt.id}
@@ -88,8 +98,7 @@ export function ShareModal({ ...props }: Props) {
             </div>
 
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] text-amber-900">
-              El proveedor verá un <b>semáforo</b> (crítico/bajo) y una cantidad sugerida calculada de tu consumo
-              promedio. <b>Nunca</b> verá tus existencias exactas ni tus ventas.
+              {t('share_modal.privacy')}
             </div>
 
             <button
@@ -97,7 +106,7 @@ export function ShareModal({ ...props }: Props) {
               disabled={busy || !shareForm.supplier_id || (shareForm.scope === 'categoria' && !shareForm.category)}
               className="w-full rounded-xl bg-brand py-2.5 text-sm font-bold text-white hover:bg-brand-dark disabled:opacity-50 shadow transition active:scale-95"
             >
-              Activar Radar
+              {t('share_modal.submit')}
             </button>
           </div>
         </Modal>

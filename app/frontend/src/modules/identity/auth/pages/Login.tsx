@@ -1,10 +1,12 @@
 import { useState, FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../../shared/context/AuthContext';
 import { Eye, EyeOff } from 'lucide-react';
 import './Login.css';
 
 export default function Login() {
+  const { t } = useTranslation('identity');
   const { login } = useAuth();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -23,7 +25,7 @@ export default function Login() {
       if (payload?.code?.startsWith('VERIFICATION_') && payload.verification_token) {
         setStatusToken(payload.verification_token);
       }
-      setError((err as Error).message || 'Error de autenticación');
+      setError((err as Error).message || t('login.authError'));
     }
   };
 
@@ -42,7 +44,7 @@ export default function Login() {
         <div className="flex items-center justify-between mb-2">
           <h1 className="text-3xl font-extrabold text-brand tracking-tight">Xupply</h1>
         </div>
-        <p className="mb-8 text-sm text-slate-500 font-medium">Plataforma B2B de pedidos, inventario, facturación y logística</p>
+        <p className="mb-8 text-sm text-slate-500 font-medium">{t('login.subtitle')}</p>
 
         {error && <p className="mb-4 rounded-xl bg-red-50 border border-red-100 p-3 text-sm text-red-600 font-medium">{error}</p>}
         {statusToken && (
@@ -50,13 +52,13 @@ export default function Login() {
             to={`/verificacion/${statusToken}`}
             className="mb-4 block rounded-xl border border-amber-200 bg-amber-50 p-3 text-center text-xs font-bold text-amber-800 transition hover:bg-amber-100"
           >
-            Ver el estado de mi registro y cargar documentos →
+            {t('login.statusLink')}
           </Link>
         )}
         
         <form onSubmit={submit} className="space-y-5">
           <div>
-            <label className="mb-1.5 block text-sm font-bold text-slate-700">Usuario</label>
+            <label className="mb-1.5 block text-sm font-bold text-slate-700">{t('login.username')}</label>
             <input 
               value={username} 
               onChange={(e) => setUsername(e.target.value)} 
@@ -64,11 +66,11 @@ export default function Login() {
               required 
               autoFocus
               autoComplete="username"
-              placeholder="Ej. domiciliario"
+              placeholder={t('login.usernamePlaceholder')}
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-bold text-slate-700">Contraseña</label>
+            <label className="mb-1.5 block text-sm font-bold text-slate-700">{t('login.password')}</label>
             <div className="relative">
               <input 
                 type={showPassword ? "text" : "password"} 
@@ -82,18 +84,18 @@ export default function Login() {
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-600 transition-colors"
-                title={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                title={showPassword ? t('login.hidePassword') : t('login.showPassword')}
               >
                 {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
               </button>
             </div>
           </div>
           <button className="w-full rounded-xl bg-brand py-3.5 font-bold text-white shadow-lg shadow-brand/30 hover:bg-sky-600 hover:shadow-brand/40 active:scale-[0.98] transition-all">
-            Ingresar
+            {t('login.submit')}
           </button>
         </form>
         <p className="mt-6 text-sm text-slate-600 text-center font-medium">
-          ¿Sin cuenta? <Link to="/register" className="text-brand font-bold hover:underline">Regístrate</Link>
+          {t('login.noAccount')} <Link to="/register" className="text-brand font-bold hover:underline">{t('login.register')}</Link>
         </p>
       </div>
     </div>

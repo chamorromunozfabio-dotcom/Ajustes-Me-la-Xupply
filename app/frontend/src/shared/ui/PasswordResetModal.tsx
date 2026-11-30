@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import Modal from './Modal';
 
 /**
@@ -10,7 +11,7 @@ export default function PasswordResetModal({
   password,
   saving,
   dark = false,
-  description = 'del usuario',
+  description,
   onPasswordChange,
   onClose,
   onSubmit,
@@ -24,9 +25,12 @@ export default function PasswordResetModal({
   onClose: () => void;
   onSubmit: () => void;
 }) {
+  const { t } = useTranslation('ui');
+  const detail = description ?? t('passwordReset.defaultDescription');
+
   return (
     <Modal
-      title={`Cambiar contraseña: ${name}`}
+      title={t('passwordReset.title', { name })}
       onClose={() => {
         if (!saving) onClose();
       }}
@@ -34,13 +38,13 @@ export default function PasswordResetModal({
     >
       <div className="space-y-3">
         <p className={dark ? 'text-xs text-slate-600 dark:text-slate-300' : 'text-xs text-slate-600'}>
-          Se cerrarán las sesiones activas {description}. Mínimo 8 caracteres.
+          {t('passwordReset.description', { description: detail })}
         </p>
         <input
           type="password"
           value={password}
           onChange={(event) => onPasswordChange(event.target.value)}
-          placeholder="Nueva contraseña"
+          placeholder={t('passwordReset.placeholder')}
           autoComplete="new-password"
           minLength={8}
           className={
@@ -59,7 +63,7 @@ export default function PasswordResetModal({
                 : 'rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50'
             }
           >
-            Cancelar
+            {t('passwordReset.cancel')}
           </button>
           <button
             type="button"
@@ -67,7 +71,7 @@ export default function PasswordResetModal({
             disabled={saving || password.length < 8}
             className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white hover:bg-brand-dark disabled:opacity-50"
           >
-            {saving ? 'Guardando…' : 'Actualizar contraseña'}
+            {saving ? t('passwordReset.saving') : t('passwordReset.submit')}
           </button>
         </div>
       </div>

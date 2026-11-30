@@ -1,6 +1,7 @@
+import { useTranslation } from 'react-i18next';
 import { Plus, Truck } from 'lucide-react';
 import { Vehicle } from '../../../shared/types';
-import { VehicleGlyph, vehicleLabel } from '../../../shared/ui/VehicleBadge';
+import { VehicleGlyph } from '../../../shared/ui/VehicleBadge';
 
 export default function FleetPanel({
   vehicles,
@@ -11,28 +12,25 @@ export default function FleetPanel({
   onNewVehicle: () => void;
   onAssignVehicle: (vehicle: Vehicle) => void;
 }) {
+  const { t } = useTranslation('deliveries');
   return (
     <section className="dlv-fleet">
       <div className="dlv-fleet__head">
         <div>
           <h3 className="dlv-fleet__title">
             <Truck aria-hidden="true" />
-            Flota registrada ({vehicles.length})
+            {t('fleet.title', { count: vehicles.length })}
           </h3>
-          <p className="dlv-fleet__subtitle">
-            Asigna camiones o motos a los usuarios y domiciliarios de tu equipo de entrega.
-          </p>
+          <p className="dlv-fleet__subtitle">{t('fleet.subtitle')}</p>
         </div>
         <button type="button" onClick={onNewVehicle} className="x-btn x-btn--primary x-btn--sm">
           <Plus aria-hidden="true" className="w-3.5 h-3.5" />
-          Nuevo vehículo
+          {t('fleet.new_vehicle')}
         </button>
       </div>
 
       {vehicles.length === 0 ? (
-        <div className="dlv-fleet__empty">
-          No hay vehículos registrados. Pulsa «Nuevo vehículo» para dar de alta camiones o motos.
-        </div>
+        <div className="dlv-fleet__empty">{t('fleet.empty')}</div>
       ) : (
         <div className="dlv-fleet__grid">
           {vehicles.map((v) => (
@@ -44,18 +42,18 @@ export default function FleetPanel({
                   </span>
                   <div className="min-w-0">
                     <p className="dlv-vehicle__name">{v.name}</p>
-                    <span className="dlv-vehicle__plate">{v.plate || 'SIN PLACA'}</span>
+                    <span className="dlv-vehicle__plate">{v.plate || t('common.no_plate')}</span>
                   </div>
                 </div>
-                <span className="dlv-vehicle__type">{vehicleLabel(v.type)}</span>
+                <span className="dlv-vehicle__type">{t(`vehicle.types.${v.type}`, { defaultValue: v.type })}</span>
               </div>
 
               <div className="dlv-vehicle__foot">
                 <span className="dlv-vehicle__driver">
-                  Conductor: <b>{v.driver_name || 'Sin asignar'}</b>
+                  {t('common.driver_label')} <b>{v.driver_name || t('common.unassigned')}</b>
                 </span>
                 <button type="button" onClick={() => onAssignVehicle(v)} className="dlv-vehicle__assign">
-                  Asignar usuario
+                  {t('fleet.assign_user')}
                 </button>
               </div>
             </article>

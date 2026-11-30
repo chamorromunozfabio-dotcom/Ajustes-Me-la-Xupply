@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { api } from '../../../../shared/api/client';
 import { Link } from 'react-router-dom';
 
@@ -13,6 +14,7 @@ interface Restaurant {
 }
 
 export default function PosiblesClientes() {
+  const { t } = useTranslation('directory');
   const [restaurants, setRestaurants] = useState<Restaurant[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -33,11 +35,11 @@ export default function PosiblesClientes() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="mb-1 text-2xl font-black text-slate-800 dark:text-white">Posibles Clientes</h2>
-        <p className="text-sm text-slate-500 mb-6">Directorio de restaurantes en la plataforma para ofrecer tus productos.</p>
+        <h2 className="mb-1 text-2xl font-black text-slate-800 dark:text-white">{t('possible_clients_title')}</h2>
+        <p className="text-sm text-slate-500 mb-6">{t('possible_clients_subtitle')}</p>
         
         {loading ? (
-          <div className="p-8 text-center text-slate-500">Cargando clientes...</div>
+          <div className="p-8 text-center text-slate-500">{t('loading_clients')}</div>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {restaurants.map((r) => (
@@ -48,7 +50,7 @@ export default function PosiblesClientes() {
                   </div>
                   <div>
                     <h3 className="font-bold text-slate-900 dark:text-white leading-tight">{r.name}</h3>
-                    <p className="text-xs text-slate-500 mt-1">{r.category ?? 'Restaurante'} · {r.city ?? 'Ciudad'}</p>
+                    <p className="text-xs text-slate-500 mt-1">{r.category ?? t('fallback_category')} · {r.city ?? t('fallback_city')}</p>
                   </div>
                 </div>
                 
@@ -63,14 +65,14 @@ export default function PosiblesClientes() {
                     to={`/comercio/restaurant/${r.id}`} 
                     className="block w-full py-2 text-center rounded-lg bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-bold text-brand transition"
                   >
-                    Ver Perfil
+                    {t('view_profile')}
                   </Link>
                 </div>
               </div>
             ))}
             {restaurants.length === 0 && (
               <div className="col-span-full py-12 text-center text-slate-500 border border-dashed rounded-xl border-slate-200 dark:border-slate-800">
-                No se encontraron restaurantes.
+                {t('no_clients')}
               </div>
             )}
           </div>

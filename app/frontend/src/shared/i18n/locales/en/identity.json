@@ -1,0 +1,302 @@
+{
+  "common": {
+    "role": {
+      "delivery": "Delivery driver",
+      "employee": "Employee",
+      "manager": "Manager",
+      "supplierAdmin": "Supplier Admin",
+      "admin": "Administrator",
+      "technician": "Technician"
+    },
+    "action": {
+      "edit": "Edit",
+      "password": "Password",
+      "deactivate": "Deactivate",
+      "activate": "Activate",
+      "deactivateVerb": "deactivate",
+      "activateVerb": "activate",
+      "cancel": "Cancel",
+      "saveChanges": "Save Changes",
+      "close": "Close"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    }
+  },
+  "login": {
+    "subtitle": "B2B platform for orders, inventory, invoicing and logistics",
+    "authError": "Authentication error",
+    "statusLink": "Check my registration status and upload documents →",
+    "username": "Username",
+    "usernamePlaceholder": "E.g. delivery driver",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "submit": "Sign In",
+    "noAccount": "No account?",
+    "register": "Sign up"
+  },
+  "register": {
+    "steps": {
+      "company": "Company",
+      "representative": "Representative",
+      "documents": "Documents"
+    },
+    "categories": {
+      "postres": "Desserts, Ice Cream & Pastry",
+      "brunch": "Brunch, Coffee & Artisan Bakery",
+      "bbq": "BBQ, Meats & Grill",
+      "asiatico": "Asian (Sushi, Ramen, Wok)",
+      "latino": "Latin & Colombian / Traditional Food",
+      "hamburguesas": "Burgers, Wings & Fast Food",
+      "pizzeria": "Pizzeria & Italian Cuisine",
+      "saludable": "Healthy, Bowls & Vegan"
+    },
+    "documents": {
+      "rut": "RUT",
+      "camara_comercio": "Chamber of Commerce",
+      "cedula_representante": "Legal representative's ID"
+    },
+    "validation": {
+      "businessName": "Enter the business name or company name.",
+      "nit": "The tax ID (NIT) must have between 9 and 15 digits (including the verification digit).",
+      "address": "The company address is required.",
+      "city": "The city is required.",
+      "phone": "Enter a valid contact phone number.",
+      "username": "The username must be between 3 and 40 characters: lowercase letters, numbers, periods, hyphens or underscores.",
+      "password": "The password must be at least 8 characters long.",
+      "email": "The business email is required and must be valid.",
+      "legalRepName": "Enter the legal representative's name.",
+      "legalRepDocument": "The legal representative's ID is not valid.",
+      "missingDocuments": "Please attach: {{docs}}.",
+      "fileTooBig": "{{doc}}: the file exceeds 3 MB.",
+      "registerFailed": "Registration could not be completed.",
+      "uploadWarning": "Your account was created, but these documents could not be uploaded: {{docs}}. You can upload them from the tracking link."
+    },
+    "progress": "Uploading {{doc}} ({{current}}/{{total}})…",
+    "result": {
+      "title": "Registration under review",
+      "receivedIntro": "We received the application from",
+      "receivedRest": ". A verifier will review the RUT, the Chamber of Commerce and the legal representative's ID.",
+      "reviewNotice": "You won't be able to sign in while your account is under review.",
+      "emailNotice": "We'll email you when it's approved or if we need corrections.",
+      "trackingLink": "Tracking link",
+      "copied": "Copied",
+      "copyLink": "Copy link",
+      "viewStatus": "View status",
+      "savedLink": "Save this link: we also sent it to {{email}}.",
+      "backToLogin": "Back to sign in"
+    },
+    "title": "Create a Xupply account",
+    "subtitle": "Sign up with company verification: RUT, Chamber of Commerce and the representative's ID.",
+    "type": {
+      "restaurant": "Restaurant",
+      "supplier": "Supplier"
+    },
+    "form": {
+      "nameRestaurant": "Restaurant business name *",
+      "nameSupplier": "Supplier business name *",
+      "namePlaceholderRestaurant": "e.g. Burger & Co. S.A.S.",
+      "namePlaceholderSupplier": "e.g. East Distributor S.A.S.",
+      "nit": "Tax ID (NIT) with verification digit *",
+      "nitHint": "The verification digit is checked before creating the account.",
+      "companyPhone": "Company phone *",
+      "address": "Company address *",
+      "addressPlaceholder": "e.g. 27 Ave #45-32, Cabecera",
+      "city": "City *",
+      "department": "Department / State",
+      "gastronomy": "Cuisine category *",
+      "gastronomyHint": "Based on your main dishes, we'll recommend wholesale suppliers.",
+      "repName": "Legal representative's name *",
+      "repNamePlaceholder": "Full name",
+      "repDocument": "Representative's ID *",
+      "repDocumentHint": "The ID must belong to the legal representative listed on the Chamber of Commerce certificate.",
+      "username": "Login username *",
+      "usernamePlaceholder": "e.g. local_manager",
+      "password": "Password *",
+      "passwordPlaceholder": "At least 8 characters",
+      "email": "Business email *",
+      "emailPlaceholder": "contact@business.com",
+      "emailHint": "You'll receive the tracking link and the verification decision here.",
+      "docsTitle": "Required documents",
+      "docsHint": "PDF, JPG or PNG · up to 3 MB per file. Reviewed by a member of the verification team.",
+      "noFile": "Not attached",
+      "change": "Change",
+      "attach": "Attach",
+      "privacy": "By submitting the registration, you agree that Xupply may verify the information with the relevant authorities and entities. Documents are encrypted in transit and only the verification team can access them.",
+      "back": "Back",
+      "continue": "Continue",
+      "submitting": "Submitting registration…",
+      "submit": "Submit for verification",
+      "haveAccount": "Already have a Xupply account?",
+      "signInHere": "Sign in here"
+    }
+  },
+  "team": {
+    "loading": "Loading team...",
+    "title": {
+      "supplier": "Delivery Drivers & Fleet Management",
+      "restaurant": "Restaurant Staff Management"
+    },
+    "subtitle": {
+      "supplier": "Manage your drivers and couriers for safe order delivery to restaurants.",
+      "restaurant": "Manage your restaurant's operations and kitchen staff."
+    },
+    "role": {
+      "deliveryLabel": "Delivery Driver / Courier"
+    },
+    "create": {
+      "driver": "Add Delivery Driver",
+      "employee": "Add Employee"
+    },
+    "created": {
+      "driver": "Delivery driver created successfully and available for assignment",
+      "employee": "Employee created successfully"
+    },
+    "updated": "User updated successfully",
+    "confirm": {
+      "titleDeactivate": "Deactivate user",
+      "titleActivate": "Activate user",
+      "message": "Do you want to {{action}} this user?"
+    },
+    "passwordValidation": "Password must be at least 8 characters",
+    "passwordUpdated": "Password updated for {{name}}",
+    "resetDescription": "for this user",
+    "table": {
+      "user": "Username",
+      "name": "Name",
+      "role": "Role",
+      "vehicle": "Vehicle",
+      "contact": "Contact",
+      "status": "Status",
+      "actions": "Actions",
+      "noEmail": "No email",
+      "gpsTitle": "View on GPS map and assign orders",
+      "assign": "Assign Order",
+      "empty": "No users registered in this category"
+    },
+    "mobile": {
+      "phone": "PHONE",
+      "status": "STATUS",
+      "noPhone": "No phone",
+      "assignMap": "Assign Order / View on GPS Map",
+      "emptyTitle": "No users found",
+      "emptyHint": "Try another tab or clear your search."
+    },
+    "filters": {
+      "all": "All ({{count}})",
+      "active": "Active",
+      "inactive": "Inactive ({{count}})",
+      "searchPlaceholder": "Search by name, username, phone...",
+      "clearSearch": "Clear search"
+    },
+    "form": {
+      "editTitle": "Edit {{role}}: {{name}}",
+      "createTitle": "Create New {{role}}",
+      "createButton": "Create User",
+      "username": "Username (Login) *",
+      "usernamePlaceholderDriver": "e.g. carlos_driver",
+      "usernamePlaceholderEmployee": "e.g. juan_kitchen",
+      "fullName": "Full Name *",
+      "fullNamePlaceholder": "e.g. Carlos Mendoza",
+      "password": "Password *",
+      "passwordPlaceholder": "At least 6 characters",
+      "phone": "Mobile Phone (WhatsApp)",
+      "phonePlaceholder": "e.g. 3151234567",
+      "email": "Email Address",
+      "emailPlaceholder": "e.g. carlos@example.com",
+      "role": "Role in the Organization *",
+      "assignedRole": "Assigned Role:",
+      "vehicleSection": "Vehicle Assignment (Truck / Motorbike)",
+      "vehicleType": "Vehicle Type",
+      "vehicleNone": "No vehicle assigned",
+      "vehicleMoto": "Motorbike (Delivery motorcycle)",
+      "vehicleCamion": "Truck (Heavy load)",
+      "vehicleFurgon": "Van (Dry / refrigerated cargo)",
+      "vehicleCamioneta": "Pickup (Utility vehicle)",
+      "plate": "Vehicle Plate",
+      "platePlaceholder": "E.g.: ABC-123"
+    }
+  },
+  "profile": {
+    "loading": "Loading profile...",
+    "updated": "Profile updated successfully.",
+    "welcomeTitle": "Welcome to Xupply!",
+    "welcomeText": "You've created your account successfully. Now complete your business information so others can find you. When you save, we'll take you to set up your inventory.",
+    "title": "Business Profile",
+    "subtitle": "Customize the public information for your {{type}}.",
+    "type": {
+      "supplier": "wholesale business",
+      "restaurant": "restaurant"
+    },
+    "businessName": "Business Name *",
+    "nit": "Tax ID or Document",
+    "phone": "Phone",
+    "email": "Public Email",
+    "address": "Physical Address",
+    "city": "City",
+    "category": "Category",
+    "description": "Description",
+    "descriptionPlaceholder": "A brief description of your business...",
+    "logoUrl": "Logo URL",
+    "coverUrl": "Cover Image URL",
+    "saving": "Saving...",
+    "saveAndContinue": "Save and Continue to Inventory"
+  },
+  "verification": {
+    "loadError": "Could not check the status.",
+    "fileTooBig": "{{doc}}: the file exceeds 3 MB.",
+    "uploaded": "{{doc}} uploaded successfully.",
+    "uploadError": "Could not upload the document.",
+    "resubmitted": "Application resent. A verifier will review it again.",
+    "resubmitError": "Could not resend the application.",
+    "loading": "Checking your registration…",
+    "invalidLink": "Invalid link",
+    "goToLogin": "Go to sign in",
+    "recordOf": "{{type}} registration",
+    "entity": {
+      "restaurante": "restaurant",
+      "proveedor": "supplier"
+    },
+    "nitCity": "Tax ID {{nit}} · {{city}}",
+    "reviewerNote": "Verifier's note",
+    "fileCount": "Application file ({{count}}/3)",
+    "replaceHint": "You can replace a document at any time",
+    "docs": {
+      "rut": "RUT",
+      "camara_comercio": "Chamber of Commerce",
+      "cedula_representante": "Legal representative's ID"
+    },
+    "pending": "Pending upload",
+    "uploadedBadge": "Uploaded",
+    "missing": "Missing",
+    "uploading": "Uploading…",
+    "replace": "Replace",
+    "attach": "Attach",
+    "correctedTitle": "Corrected documents",
+    "correctedHint": "Submit the file to return it to the review queue.",
+    "sending": "Sending…",
+    "submitForReview": "Submit for review",
+    "submittedAt": "Application submitted: {{date}}",
+    "help": "Need help? Reply to the Xupply verification email with your tax ID {{nit}}.",
+    "status": {
+      "pendiente": {
+        "label": "Pending",
+        "description": "In the verification team's review queue."
+      },
+      "subsanacion": {
+        "label": "Correction requested",
+        "description": "Corrections or documents are needed from the applicant."
+      },
+      "verificado": {
+        "label": "Verified",
+        "description": "The company was validated and can operate."
+      },
+      "rechazado": {
+        "label": "Rejected",
+        "description": "The application was not approved."
+      }
+    }
+  }
+}

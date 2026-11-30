@@ -1,0 +1,70 @@
+{
+  "welcome": "Bienvenido",
+  "user": "Usuario",
+  "settings": "Ajustes",
+  "admin_panel": "Panel Maestro Administrador",
+  "new_b2b_order": "Nueva Orden B2B",
+  "connection_notice": "Conexión optimizada en segundo plano. Los datos podrían tardar en actualizarse.",
+  "refresh": "Actualizar",
+  "operational_summary": "Resumen Operativo",
+  "stock_alerts": "Alertas de Stock",
+  "gps_map": "Mapa GPS",
+  "assigned_deliveries": "Entregas Asignadas",
+  "view_delivery_details": "Ver detalles de entrega →",
+  "gps_telemetry": "Telemetría GPS",
+  "gps_live": "Conectado y Transmitiendo",
+  "open_satellite_map": "Abrir Mapa Satelital →",
+  "incoming_orders": "Pedidos Entrantes",
+  "active_orders": "Pedidos Activos",
+  "new": "Nuevos",
+  "historical": "Históricos",
+  "audit_traceability": "Auditoría & Trazabilidad",
+  "live_supervision": "Supervisión en Vivo",
+  "audit_desc": "Movimientos y auditoría de cada usuario en tiempo real.",
+  "view_full_audit": "Ver auditoría completa →",
+  "critical_stock": "Stock Crítico (ROP)",
+  "supplies": "insumos",
+  "reorder_soon": "Requieren orden de compra pronto.",
+  "my_catalog": "Mi Catálogo",
+  "manage_products": "Gestionar productos →",
+  "month_sales": "Ventas del Mes",
+  "month_investment": "Inversión del Mes",
+  "in_progress": "En curso",
+  "data_for": "Datos de",
+  "quick_access": "Accesos Rápidos",
+  "live_gps_tracking": "Rastreo GPS en Vivo",
+  "supplier_directory": "Directorio de Proveedores",
+  "xupply_ai_assistant": "Asistente Xupply IA",
+  "recent_orders": "Órdenes Recientes",
+  "view": "Ver",
+  "no_recent_activity": "No hay actividad reciente.",
+  "plan": {
+    "eyebrow": "Plan Xupply",
+    "active": "Tu plan actual: {{plan}}",
+    "summary": "Gestiona tu suscripción, features y accesos de tu restaurante desde un solo lugar.",
+    "cta": "Ver Planes Xupply →"
+  },
+  "announcements": {
+    "gps": {
+      "title": "Nueva versión de Xupply con GPS satelital y asignación vehicular",
+      "tag": "Novedades de la App",
+      "date": "Actualización reciente",
+      "summary": "Asignación inmediata de camión o moto a tu equipo de despacho, rutas dinámicas con línea de proximidad estilo DiDi y cálculo de tiempo estimado.",
+      "action": "Ver Mapa GPS"
+    },
+    "community": {
+      "title": "Comunidad B2B: Alianza de precios con distribuidores mayoristas",
+      "tag": "Comunidad Gastronómica",
+      "date": "Comunidad",
+      "summary": "Más de 40 restaurantes en Bucaramanga y Santander redujeron costos hasta un 18% centralizando compras en Xupply.",
+      "action": "Explorar Catálogo"
+    },
+    "inventory": {
+      "title": "Control de inventario automatizado y alertas de stock bajo",
+      "tag": "Tips de Gestión",
+      "date": "Gestión",
+      "summary": "Configura stock mínimo en tus insumos prioritarios para recibir alertas tempranas antes de que se agoten en horarios punta.",
+      "action": "Revisar Inventario"
+    }
+  }
+}

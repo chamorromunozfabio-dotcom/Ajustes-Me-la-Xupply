@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { api } from '../../../../shared/api/client';
 import { PublicVerification } from '../../../../shared/types';
 import {
   MAX_DOC_BYTES,
-  VERIFICATION_DOC_LABELS,
   VERIFICATION_STATUS_META,
   VerificationDocType,
   formatBytes,
@@ -12,6 +12,7 @@ import {
 } from '../../../../shared/utils/verification';
 
 export default function VerificationStatus() {
+  const { t, i18n } = useTranslation('identity');
   const { token = '' } = useParams();
   const [data, setData] = useState<PublicVerification | null>(null);
   const [loading, setLoading] = useState(true);
@@ -20,17 +21,19 @@ export default function VerificationStatus() {
   const [submitting, setSubmitting] = useState(false);
   const [notice, setNotice] = useState('');
 
+  const docLabel = (doc: VerificationDocType) => t(`verification.docs.${doc}`);
+
   const load = useCallback(async () => {
     setError('');
     try {
       const result = await api<PublicVerification>(`/verification/public/${token}`);
       setData(result);
     } catch (err) {
-      setError((err as Error).message || 'No se pudo consultar el estado.');
+      setError((err as Error).message || t('verification.loadError'));
     } finally {
       setLoading(false);
     }
-  }, [token]);
+  }, [token, t]);
 
   useEffect(() => {
     void load();
@@ -45,7 +48,7 @@ export default function VerificationStatus() {
   const upload = async (docType: VerificationDocType, file: File) => {
     if (!data) return;
     if (file.size > MAX_DOC_BYTES) {
-      setError(`${VERIFICATION_DOC_LABELS[docType]}: el archivo supera 3 MB.`);
+      setError(t('verification.fileTooBig', { doc: docLabel(docType) }));
       return;
     }
     setError('');
@@ -53,10 +56,10 @@ export default function VerificationStatus() {
     setUploading(docType);
     try {
       await uploadVerificationDocument(token, docType, file);
-      setNotice(`${VERIFICATION_DOC_LABELS[docType]} cargado correctamente.`);
+      setNotice(t('verification.uploaded', { doc: docLabel(docType) }));
       await load();
     } catch (err) {
-      setError((err as Error).message || 'No se pudo cargar el documento.');
+      setError((err as Error).message || t('verification.uploadError'));
     } finally {
       setUploading('');
     }
@@ -68,10 +71,10 @@ export default function VerificationStatus() {
     setNotice('');
     try {
       await api(`/verification/public/${token}/submit`, { method: 'POST' });
-      setNotice('Expediente reenviado. Un verificador lo revisará de nuevo.');
+      setNotice(t('verification.resubmitted'));
       await load();
     } catch (err) {
-      setError((err as Error).message || 'No se pudo reenviar el expediente.');
+      setError((err as Error).message || t('verification.resubmitError'));
     } finally {
       setSubmitting(false);
     }
@@ -80,7 +83,7 @@ export default function VerificationStatus() {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <p className="text-sm font-semibold text-slate-500">Consultando tu registro…</p>
+        <p className="text-sm font-semibold text-slate-500">{t('verification.loading')}</p>
       </div>
     );
   }
@@ -89,10 +92,10 @@ export default function VerificationStatus() {
     return (
       <div className="mx-auto max-w-lg px-4 py-16 text-center">
         <div className="rounded-3xl border border-rose-200 bg-white p-8 shadow-sm dark:border-rose-500/30 dark:bg-slate-900">
-          <h1 className="text-xl font-black text-slate-900 dark:text-white">Enlace no válido</h1>
+          <h1 className="text-xl font-black text-slate-900 dark:text-white">{t('verification.invalidLink')}</h1>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{error}</p>
           <Link to="/login" className="mt-6 inline-block rounded-xl bg-brand px-5 py-2.5 text-xs font-bold text-white hover:bg-brand-dark">
-            Ir al inicio de sesión
+            {t('verification.goToLogin')}
           </Link>
         </div>
       </div>
@@ -110,17 +113,17 @@ export default function VerificationStatus() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              Registro de {data.entity_type}
+              {t('verification.recordOf', { type: t(`verification.entity.${data.entity_type}`) })}
             </p>
             <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-900 dark:text-white">{data.name}</h1>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              NIT {data.nit || '—'} · {data.city || '—'}
+              {t('verification.nitCity', { nit: data.nit || '—', city: data.city || '—' })}
             </p>
           </div>
-          <span className={`rounded-full px-3 py-1.5 text-xs font-bold ${meta.badge}`}>{meta.label}</span>
+          <span className={`rounded-full px-3 py-1.5 text-xs font-bold ${meta.badge}`}>{t(`verification.status.${data.status}.label`)}</span>
         </div>
 
-        <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">{meta.description}</p>
+        <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">{t(`verification.status.${data.status}.description`)}</p>
 
         {data.reason && (
           <div
@@ -130,7 +133,7 @@ export default function VerificationStatus() {
                 : 'border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200'
             }`}
           >
-            <p className="text-[10px] font-bold uppercase tracking-wider opacity-80">Observación del verificador</p>
+            <p className="text-[10px] font-bold uppercase tracking-wider opacity-80">{t('verification.reviewerNote')}</p>
             <p className="mt-1 whitespace-pre-line">{data.reason}</p>
           </div>
         )}
@@ -138,10 +141,10 @@ export default function VerificationStatus() {
         <div className="mt-5 rounded-2xl border border-slate-200 p-4 dark:border-slate-700">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Expediente ({uploadedCount}/3)
+              {t('verification.fileCount', { count: uploadedCount })}
             </p>
             {canUpload && (
-              <span className="text-[10px] font-semibold text-slate-400">Puedes reemplazar un documento cuando quieras</span>
+              <span className="text-[10px] font-semibold text-slate-400">{t('verification.replaceHint')}</span>
             )}
           </div>
 
@@ -151,26 +154,28 @@ export default function VerificationStatus() {
               return (
                 <li key={doc.type} className="flex flex-wrap items-center justify-between gap-3 py-2.5">
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-slate-800 dark:text-slate-100">{doc.label}</p>
+                    <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                      {t(`verification.docs.${doc.type}`, { defaultValue: doc.label })}
+                    </p>
                     <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
                       {uploaded
                         ? `${uploaded.file_name} · ${formatBytes(uploaded.size_bytes)}`
-                        : 'Pendiente por cargar'}
+                        : t('verification.pending')}
                     </p>
                   </div>
                   {uploaded ? (
                     <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-[10px] font-bold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
-                      Cargado
+                      {t('verification.uploadedBadge')}
                     </span>
                   ) : (
                     <span className="rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
-                      Falta
+                      {t('verification.missing')}
                     </span>
                   )}
 
                   {canUpload && (
                     <label className="cursor-pointer rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-bold text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">
-                      {uploading === doc.type ? 'Subiendo…' : uploaded ? 'Reemplazar' : 'Adjuntar'}
+                      {uploading === doc.type ? t('verification.uploading') : uploaded ? t('verification.replace') : t('verification.attach')}
                       <input
                         type="file"
                         accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
@@ -193,9 +198,9 @@ export default function VerificationStatus() {
         {data.can_submit && (
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sky-200 bg-sky-50 p-3 dark:border-sky-500/30 dark:bg-sky-500/10">
             <div>
-              <p className="text-xs font-bold text-sky-900 dark:text-sky-200">Documentos corregidos</p>
+              <p className="text-xs font-bold text-sky-900 dark:text-sky-200">{t('verification.correctedTitle')}</p>
               <p className="text-[11px] text-sky-700 dark:text-sky-300">
-                Envía el expediente para que vuelva a la cola de revisión.
+                {t('verification.correctedHint')}
               </p>
             </div>
             <button
@@ -204,7 +209,7 @@ export default function VerificationStatus() {
               disabled={submitting}
               className="rounded-xl bg-sky-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-sky-700 disabled:opacity-60"
             >
-              {submitting ? 'Enviando…' : 'Enviar a revisión'}
+              {submitting ? t('verification.sending') : t('verification.submitForReview')}
             </button>
           </div>
         )}
@@ -221,15 +226,15 @@ export default function VerificationStatus() {
         )}
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400">
-          <span>Solicitud enviada: {new Date(data.submitted_at || data.created_at).toLocaleString('es-CO')}</span>
+          <span>{t('verification.submittedAt', { date: new Date(data.submitted_at || data.created_at).toLocaleString(i18n.language === 'en' ? 'en-US' : 'es-CO') })}</span>
           <Link to="/login" className="font-bold text-brand hover:underline">
-            Ir al inicio de sesión
+            {t('verification.goToLogin')}
           </Link>
         </div>
       </div>
 
       <p className="mt-4 text-center text-[11px] text-slate-400">
-        ¿Necesitas ayuda? Responde al correo de verificación de Xupply indicando tu NIT {data.nit}.
+        {t('verification.help', { nit: data.nit })}
       </p>
     </div>
   );

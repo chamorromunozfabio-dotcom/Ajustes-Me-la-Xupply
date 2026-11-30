@@ -48,7 +48,7 @@ export default function BottomNav() {
         {isDomiciliario ? (
           <Link to="/repartidor" className={navItemClass('/repartidor')}>
             <Truck className="w-5 h-5" strokeWidth={isActive('/repartidor') ? 2.5 : 2} />
-            <span>{label('myRoute', 'Mi ruta')}</span>
+            <span>{label('myRoute', t('nav.my_route'))}</span>
           </Link>
         ) : (
           <Link to="/catalogo" className={navItemClass('/catalogo')}>
@@ -60,7 +60,7 @@ export default function BottomNav() {
         {isSupplier && (
           <Link to="/radar" className={navItemClass('/radar')}>
             <Radar className="w-5 h-5" strokeWidth={isActive('/radar') ? 2.5 : 2} />
-            <span>{label('radar', 'Radar')}</span>
+            <span>{label('radar', t('nav.radar'))}</span>
           </Link>
         )}
 

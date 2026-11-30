@@ -7,6 +7,7 @@ import NotificationBell from './NotificationBell';
 import { IconCart, IconLogout } from './Icons';
 import { useCart } from '../context/CartContext';
 import Logo from './Logo';
+import { roleDisplayName } from '../lib/dbLabels';
 
 export default function Navbar() {
   const { user, tenant, logout } = useAuth();
@@ -72,7 +73,7 @@ export default function Navbar() {
                       (isAdmin
                         ? label('adminTagline', t('nav.brand_admin'))
                         : isVerifier
-                        ? label('verifierTagline', 'Back office · Verificación')
+                        ? label('verifierTagline', t('nav.brand_verifier'))
                         : isSupplier
                         ? label('supplierTagline', t('nav.brand_supplier'))
                         : isDomiciliario
@@ -119,7 +120,7 @@ export default function Navbar() {
                 <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
                 </svg>
-                <span>{label('myRoute', 'Mi ruta')}</span>
+                <span>{label('myRoute', t('nav.my_route'))}</span>
               </Link>
             )}
 
@@ -170,7 +171,7 @@ export default function Navbar() {
                     {user?.name || user?.username}
                   </p>
                   <p className="text-[10px] text-white/70 capitalize truncate">
-                    {user?.role?.replace('_', ' ')}
+                    {roleDisplayName(user?.role)}
                   </p>
                 </div>
               </div>

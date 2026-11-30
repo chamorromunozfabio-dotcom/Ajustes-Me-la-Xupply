@@ -1,5 +1,6 @@
 import Modal from './Modal';
 import { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 
 interface ConfirmDialogProps {
   isOpen: boolean;
@@ -16,12 +17,13 @@ export default function ConfirmDialog({
   isOpen,
   title,
   message,
-  confirmText = 'Confirmar',
-  cancelText = 'Cancelar',
+  confirmText,
+  cancelText,
   isDestructive = false,
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
+  const { t } = useTranslation('common');
   if (!isOpen) return null;
 
   return (
@@ -34,7 +36,7 @@ export default function ConfirmDialog({
           onClick={onCancel}
           className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2 font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition"
         >
-          {cancelText}
+          {cancelText ?? t('feedback.cancel')}
         </button>
         <button
           onClick={() => {
@@ -46,7 +48,7 @@ export default function ConfirmDialog({
               : 'bg-brand hover:bg-brand-dark'
           }`}
         >
-          {confirmText}
+          {confirmText ?? t('feedback.confirm')}
         </button>
       </div>
     </Modal>

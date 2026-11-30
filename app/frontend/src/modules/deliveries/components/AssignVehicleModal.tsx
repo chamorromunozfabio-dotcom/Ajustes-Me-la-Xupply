@@ -1,8 +1,10 @@
+import { useTranslation } from 'react-i18next';
 import { Truck } from 'lucide-react';
 import { Vehicle } from '../../../shared/types';
 import Modal from '../../../shared/ui/Modal';
 import { VehicleGlyph, vehicleLabel } from '../../../shared/ui/VehicleBadge';
 import { DriverOption } from '../types';
+import { roleDisplayName } from '../../../shared/lib/dbLabels';
 
 export default function AssignVehicleModal({
   vehicle,
@@ -19,8 +21,9 @@ export default function AssignVehicleModal({
   onConfirm: () => void;
   onClose: () => void;
 }) {
+  const { t } = useTranslation('deliveries');
   return (
-    <Modal title={`Asignar usuario a ${vehicle.name} (${vehicle.plate})`} onClose={onClose}>
+    <Modal title={t('assign.vehicle_title', { name: vehicle.name, plate: vehicle.plate })} onClose={onClose}>
       <div className="dlv-modal">
         <div className="dlv-modal__summary">
           <span className="dlv-modal__summary-icon">
@@ -29,23 +32,23 @@ export default function AssignVehicleModal({
           <div className="min-w-0">
             <p className="dlv-modal__summary-name">{vehicle.name}</p>
             <p className="dlv-modal__summary-meta">
-              {vehicleLabel(vehicle.type)} · Placa: <b>{vehicle.plate}</b>
+              {t(`vehicle.types.${vehicle.type}`, { defaultValue: vehicleLabel(vehicle.type) })} · {t('common.plate_label')} <b>{vehicle.plate}</b>
             </p>
           </div>
         </div>
 
         <div>
-          <label className="x-label" htmlFor="assign-vehicle-driver">Seleccionar usuario / domiciliario</label>
+          <label className="x-label" htmlFor="assign-vehicle-driver">{t('assign.select_user')}</label>
           <select
             id="assign-vehicle-driver"
             value={driverId}
             onChange={(e) => onDriverChange(e.target.value)}
             className="x-select"
           >
-            <option value="">-- Sin conductor asignado --</option>
+            <option value="">-- {t('common.no_driver_assigned')} --</option>
             {drivers.map((d) => (
               <option key={d.id} value={d.id}>
-                {d.name} ({d.username}) · {d.role_label || d.role_name || 'Usuario'}
+                {d.name} ({d.username}) · {roleDisplayName(d.role_label || d.role_name) || t('common.user')}
               </option>
             ))}
           </select>
@@ -53,7 +56,7 @@ export default function AssignVehicleModal({
 
         <button type="button" onClick={onConfirm} className="x-btn x-btn--primary x-btn--block">
           <Truck aria-hidden="true" className="w-3.5 h-3.5" />
-          Confirmar asignación vehicular
+          {t('assign.confirm_vehicle')}
         </button>
       </div>
     </Modal>
