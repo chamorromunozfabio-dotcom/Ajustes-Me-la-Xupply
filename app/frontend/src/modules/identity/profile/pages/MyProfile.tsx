@@ -1,15 +1,20 @@
 import { toast } from '../../../../shared/utils/feedback';
 import { useState, useEffect, FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../../../shared/api/client';
 import { useAuth } from '../../../../shared/context/AuthContext';
 import { useNotifications } from '../../../../shared/context/NotificationContext';
 
 export default function MyProfile() {
-  const { t } = useTranslation('identity');
+  const { t } = useTranslation(['identity', 'common']);
   const { user } = useAuth();
   const navigate = useNavigate();
+  const handleBack = () => {
+    if (window.history.length > 1) navigate(-1);
+    else navigate('/ajustes');
+  };
   const { push } = useNotifications();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -78,6 +83,13 @@ export default function MyProfile() {
 
   return (
     <div className="max-w-3xl mx-auto space-y-6">
+      <div>
+        <button type="button" onClick={handleBack} className="x-btn inline-flex items-center gap-2">
+          <ArrowLeft className="h-4 w-4" />
+          <span>{t('back', { ns: 'common' })}</span>
+        </button>
+      </div>
+
       {isNewUser && (
         <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 p-4 rounded-2xl flex items-start gap-4 shadow-sm animate-in fade-in slide-in-from-top-4">
           <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center shrink-0">

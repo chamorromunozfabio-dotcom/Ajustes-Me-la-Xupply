@@ -49,6 +49,8 @@ type Props = {
   loadError?: string | null;
   /** Arranca el mapa a pantalla completa (modo repartidor). */
   initialFullscreen?: boolean;
+  /** Oculta la tarjeta de destino dentro del mapa (la ruta ya la muestra arriba). */
+  compactHud?: boolean;
   /** Acciones del pedido (cambiar estado, confirmar, asignar...). */
   actions?: ReactNode;
   onOpenOrder?: (delivery: Delivery) => void;
@@ -81,6 +83,7 @@ function MapSync({
   center,
   zoom,
   sheetOpen,
+  compact,
   centerTick,
 }: {
   fullscreen: boolean;
@@ -88,6 +91,7 @@ function MapSync({
   center: LatLng | null;
   zoom?: number;
   sheetOpen: boolean;
+  compact: boolean;
   centerTick: number;
 }) {
   const map = useMap();
@@ -120,8 +124,8 @@ function MapSync({
       // Deja aire arriba (tarjetas) y abajo (hoja de resumen) para que el
       // recorrido no quede escondido detrás del HUD.
       map.fitBounds(bounds, {
-        paddingTopLeft: [24, fullscreen ? 210 : 170],
-        paddingBottomRight: [24, sheetOpen ? 300 : 190],
+        paddingTopLeft: [24, compact ? 72 : fullscreen ? 210 : 170],
+        paddingBottomRight: [24, compact ? 120 : sheetOpen ? 300 : 190],
         maxZoom: 16,
         animate: true,
         duration: 0.6,
@@ -129,7 +133,7 @@ function MapSync({
     } else if (center) {
       map.setView([center.lat, center.lng], zoom ?? map.getZoom(), { animate: true });
     }
-  }, [bounds, center, zoom, sheetOpen, fullscreen, centerTick, map]);
+  }, [bounds, center, zoom, sheetOpen, fullscreen, compact, centerTick, map]);
 
   return null;
 }
@@ -193,6 +197,7 @@ export default function DeliveryMap({
   isLoading = false,
   loadError = null,
   initialFullscreen = false,
+  compactHud = false,
   actions,
   onOpenOrder,
 }: Props) {
@@ -331,6 +336,7 @@ export default function DeliveryMap({
           center={bounds ? null : mapCenter}
           zoom={bounds ? undefined : 16}
           sheetOpen={sheetOpen}
+          compact={compactHud}
           centerTick={centerTick}
         />
 
@@ -455,7 +461,7 @@ export default function DeliveryMap({
         </div>
 
         {/* Destino: "para dónde es" */}
-        {target && (
+        {target && (!compactHud || fullscreen) && (
           <div className="dlv-map__target">
             <div className="dlv-map__target-head">
               <div className="dlv-map__target-icon">

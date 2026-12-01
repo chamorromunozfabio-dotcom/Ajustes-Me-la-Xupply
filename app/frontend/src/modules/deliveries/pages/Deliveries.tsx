@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { Plus, Satellite } from 'lucide-react';
+import { ArrowLeft, Navigation, Plus, Route as RouteIcon, Satellite } from 'lucide-react';
 import { api } from '../../../shared/api/client';
 import { getExactLocation, watchExactLocation, requestLocationPermissions } from '../utils/location';
 import { useAuth } from '../../../shared/context/AuthContext';
@@ -11,6 +11,7 @@ import { getSocket } from '../../../shared/api/socket';
 import { useSocketSubscription } from '../../../shared/hooks/useSocketSubscription';
 import DeliveryMap from '../components/DeliveryMap';
 import { calculateDistanceKm, destinationPositionFor, driverPositionFor } from '../utils/positions';
+import { formatDistance, navigationUrl, wazeUrl } from '../utils/geo';
 import { DriverOption, VehicleFormState } from '../types';
 import MapRestrictedNotice from '../components/MapRestrictedNotice';
 import DeliveryActions from '../components/DeliveryActions';
@@ -449,56 +450,156 @@ export default function Deliveries({ focusMode = false }: { focusMode?: boolean 
     />
   ) : null;
 
+  // Datos de la ruta activa para el encabezado tipo Waze del modo domiciliario.
+  const focusOrigin = selected ? driverPositionFor(selected, myCoords) : null;
+  const focusDestination = selected ? destinationPositionFor(selected) : null;
+  const focusDistance =
+    focusOrigin && focusDestination ? calculateDistanceKm(focusOrigin, focusDestination) : null;
+  const focusEta = selected
+    ? serverEta[selected.id] ??
+      (focusDistance != null ? Math.max(1, Math.round((focusDistance / 25) * 60)) : null)
+    : null;
+  const focusStatus = selected
+    ? t(`status.${selected.status}`, { defaultValue: selected.status.replace('_', ' ') })
+    : null;
+
+  const gpsButton = (
+    <button
+      type="button"
+      onClick={refreshGps}
+      className={`dlv__gps ${
+        gpsStatus === 'activo'
+          ? 'dlv__gps--active'
+          : gpsStatus === 'pendiente'
+          ? 'dlv__gps--pending'
+          : 'dlv__gps--error'
+      }`}
+      title={t('list.gps_title')}
+    >
+      <Satellite aria-hidden="true" className="w-4 h-4" />
+      <span className="dlv__gps-dot" aria-hidden="true" />
+      {gpsStatus === 'activo'
+        ? (gpsAccuracy ? t('list.gps_active_accuracy', { accuracy: gpsAccuracy }) : t('list.gps_active'))
+        : gpsStatus === 'pendiente'
+        ? t('list.gps_connecting')
+        : t('list.gps_reconnect')}
+    </button>
+  );
+
   return (
-    <div className="dlv x-page">
-      {/* Cabecera */}
-      <header className="dlv__hero">
-        <div>
-          <p className="dlv__eyebrow">{t('list.eyebrow')}</p>
-          <h1 className="dlv__title">{t('list.title')}</h1>
-          <p className="dlv__subtitle">
-            {isDriver ? t('list.subtitle_driver') : t('list.subtitle_manager')}
-          </p>
-        </div>
-
-        <div className="dlv__actions">
-          {/* Botón de estado GPS y calibración de alta exactitud */}
-          <button
-            type="button"
-            onClick={refreshGps}
-            className={`dlv__gps ${
-              gpsStatus === 'activo'
-                ? 'dlv__gps--active'
-                : gpsStatus === 'pendiente'
-                ? 'dlv__gps--pending'
-                : 'dlv__gps--error'
-            }`}
-            title={t('list.gps_title')}
-          >
-            <Satellite aria-hidden="true" className="w-4 h-4" />
-            <span className="dlv__gps-dot" aria-hidden="true" />
-            {gpsStatus === 'activo'
-              ? (gpsAccuracy ? t('list.gps_active_accuracy', { accuracy: gpsAccuracy }) : t('list.gps_active'))
-              : gpsStatus === 'pendiente'
-              ? t('list.gps_connecting')
-              : t('list.gps_reconnect')}
-          </button>
-
-          {canManage && (
+    <div className={`dlv x-page ${focusMode ? 'dlv--focus' : ''}`}>
+      {focusMode ? (
+        <header className="dlv-route">
+          <div className="dlv-route__bar">
             <button
               type="button"
-              onClick={() => {
-                setVehicleForm({ name: '', plate: '', type: 'camion', driver_id: '', driver_name: '', imei: '' });
-                setModalVehicle(true);
-              }}
-              className="x-btn x-btn--primary"
+              onClick={() => navigate('/repartidor')}
+              className="dlv-route__back"
             >
-              <Plus aria-hidden="true" className="w-3.5 h-3.5" />
-              {t('list.new_vehicle')}
+              <ArrowLeft aria-hidden="true" />
+              <span>{t('back', { ns: 'common' })}</span>
             </button>
+            {gpsButton}
+          </div>
+
+          {selected ? (
+            <>
+              <div className="dlv-route__head">
+                <span className="dlv-route__icon">
+                  <RouteIcon aria-hidden="true" />
+                </span>
+                <div className="dlv-route__copy">
+                  <p className="dlv-route__eyebrow">{t('list.route_active')}</p>
+                  <h1 className="dlv-route__destination">
+                    {selected.delivery_address || t('map.address_missing')}
+                  </h1>
+                  <p className="dlv-route__sub">
+                    {selected.order_code} · {selected.restaurant_name || t('map.no_selection')}
+                  </p>
+                </div>
+                {focusStatus && <span className="dlv-route__status">{focusStatus}</span>}
+              </div>
+
+              <div className="dlv-route__metrics">
+                <div className="dlv-route__metric">
+                  <span>{t('map.eta_label')}</span>
+                  <strong>{focusEta != null ? t('map.eta', { minutes: focusEta }) : '—'}</strong>
+                </div>
+                <div className="dlv-route__metric">
+                  <span>{t('map.distance_label')}</span>
+                  <strong>{focusDistance != null ? formatDistance(focusDistance) : '—'}</strong>
+                </div>
+                <div className="dlv-route__metric">
+                  <span>{t('map.order_label')}</span>
+                  <strong>{selected.order_code}</strong>
+                </div>
+              </div>
+
+              <div className="dlv-route__actions">
+                {focusDestination ? (
+                  <a
+                    href={navigationUrl(focusDestination)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="dlv-route__action dlv-route__action--primary"
+                  >
+                    <Navigation aria-hidden="true" />
+                    {t('map.go_now')}
+                  </a>
+                ) : (
+                  <span className="dlv-route__action dlv-route__action--muted">
+                    {t('map.geocode_missing')}
+                  </span>
+                )}
+                {focusDestination && (
+                  <a
+                    href={wazeUrl(focusDestination)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="dlv-route__action"
+                  >
+                    <RouteIcon aria-hidden="true" />
+                    {t('map.waze')}
+                  </a>
+                )}
+              </div>
+            </>
+          ) : (
+            <div className="dlv-route__empty">
+              <RouteIcon aria-hidden="true" />
+              <p>{t('list.route_empty')}</p>
+            </div>
           )}
-        </div>
-      </header>
+        </header>
+      ) : (
+        <header className="dlv__hero">
+          <div>
+            <p className="dlv__eyebrow">{t('list.eyebrow')}</p>
+            <h1 className="dlv__title">{t('list.title')}</h1>
+            <p className="dlv__subtitle">
+              {isDriver ? t('list.subtitle_driver') : t('list.subtitle_manager')}
+            </p>
+          </div>
+
+          <div className="dlv__actions">
+            {gpsButton}
+
+            {canManage && (
+              <button
+                type="button"
+                onClick={() => {
+                  setVehicleForm({ name: '', plate: '', type: 'camion', driver_id: '', driver_name: '', imei: '' });
+                  setModalVehicle(true);
+                }}
+                className="x-btn x-btn--primary"
+              >
+                <Plus aria-hidden="true" className="w-3.5 h-3.5" />
+                {t('list.new_vehicle')}
+              </button>
+            )}
+          </div>
+        </header>
+      )}
 
       {!focusMode && (
         <div className="dlv__kpis">
@@ -525,7 +626,7 @@ export default function Deliveries({ focusMode = false }: { focusMode?: boolean 
           detailsLoading={detailsLoading}
           isLoading={loading}
           loadError={loadError}
-          initialFullscreen={focusMode}
+          compactHud={focusMode}
           actions={orderActions}
           onOpenOrder={(delivery) => navigate(`${user?.role === 'gerente' ? '/mercado/pedidos' : '/pedidos'}/${delivery.order_id}`)}
         />
@@ -571,11 +672,13 @@ export default function Deliveries({ focusMode = false }: { focusMode?: boolean 
       )}
 
       {/* Historial completo de entregas */}
-      <DeliveryHistory
-        deliveries={deliveries}
-        canShowCodes={isSupplier || user?.role === 'gerente'}
-        onSelect={setSelected}
-      />
+      {!focusMode && (
+        <DeliveryHistory
+          deliveries={deliveries}
+          canShowCodes={isSupplier || user?.role === 'gerente'}
+          onSelect={setSelected}
+        />
+      )}
 
       {/* Modal para confirmar entrega con código (Domiciliario) */}
       {confirmModal && selected && (

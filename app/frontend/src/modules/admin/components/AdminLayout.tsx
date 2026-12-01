@@ -105,6 +105,14 @@ export default function AdminLayout() {
 
       {/* Contenido Principal */}
       <main className="flex-1 overflow-x-hidden min-h-[500px]">
+        {showBack && (
+          <div className="mb-3 hidden md:flex">
+            <button type="button" onClick={handleBack} className="x-btn inline-flex items-center gap-2">
+              <ArrowLeft className="h-4 w-4" />
+              <span>{t('back')}</span>
+            </button>
+          </div>
+        )}
         <Outlet />
       </main>
     </div>

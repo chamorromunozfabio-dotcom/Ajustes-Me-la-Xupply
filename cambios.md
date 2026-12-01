@@ -256,3 +256,26 @@ av.sales agregado en common.json ES/EN.
 pm run build --prefix app/frontend ✅.
 - Paridad de locales ES/EN revisada en los namespaces tocados.
 - Cambios locales registrados; pendiente commit/push si se solicita.
+
+---
+
+## Módulo: Navegación (regresar) + Mi ruta centrada (2026-12-01)
+
+### Botones de Regresar (no depender de Inicio)
+- **Shells** (RestaurantLayout, SupplierLayout, DriverLayout): botón **Regresar** visible en escritorio en las vistas internas/subpáginas (en móvil se mantiene el del encabezado). handleBack usa historial y fallback al inicio del rol.
+- **Admin** (AdminLayout.tsx): botón **Regresar** también en escritorio dentro del contenido (antes solo móvil).
+- **Ajustes** (AjustesPage.tsx): botón **Regresar** fijo arriba (móvil y escritorio) con fallback según rol (/admin, /repartidor, /). Para domiciliario solo quedan “Configuración & Sistema” y “Accesibilidad & Visualización” (showModules excluye domiciliario).
+- **Mi perfil** (MyProfile.tsx): botón **Regresar** con fallback a /ajustes; useTranslation(['identity','common']) para la clave ack.
+
+### Mi ruta del domiciliario (mapa centrado, marco e info tipo Waze)
+- **Deliveries.tsx**: en ocusMode ya no arranca a pantalla completa (initialFullscreen ya no se pasa); nuevo encabezado de ruta .dlv-route con botón **Regresar** (/repartidor), estado GPS, destino/estado del pedido, métricas (llegada estimada, distancia, código) y acciones **Ir ahora** / **Abrir Waze** (
+avigationUrl/wazeUrl). El hero genérico se conserva solo para el modo gerente/proveedor; el historial se oculta en modo ruta.
+- **DeliveryMap.tsx**: prop compactHud — en modo ruta la tarjeta de destino del HUD se oculta (solo se muestra al abrir pantalla completa) y el encuadre reduce el padding para centrar mejor el trayecto.
+- **Logistics.css**: .dlv--focus centra la página (max-width 1120, margin auto); .dlv__layout--focus da marco al mapa (padding, borde, radio, sombra) con altura clamp(460px, 66vh, 700px); estilos del encabezado .dlv-route (tipo Waze) con responsive móvil.
+- **i18n** (deliveries.json ES/EN): nuevas claves list.route_active, list.route_empty, map.eta_label, map.distance_label, map.order_label, map.waze.
+
+### Verificación
+- 
+pm run build --prefix app/frontend ✅.
+- Paridad de claves ES/EN en los 13 namespaces verificada por script ✅.
+- JSON de deliveries.json ES/EN válido ✅.

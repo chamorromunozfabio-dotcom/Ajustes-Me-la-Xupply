@@ -88,6 +88,15 @@ export default function SupplierLayout({ children }: { children: React.ReactNode
         </div>
       </div>
 
+      {showBack && (
+        <div className="hidden sm:flex">
+          <button type="button" onClick={handleBack} className="x-btn inline-flex items-center gap-2">
+            <ArrowLeft className="h-4 w-4" />
+            <span>{t('back')}</span>
+          </button>
+        </div>
+      )}
+
       <nav className="x-shell-rail overflow-x-auto no-scrollbar">
         <div className="flex gap-1.5 min-w-max md:min-w-0 md:w-full md:justify-center">
           {tabs.map((tab) => {

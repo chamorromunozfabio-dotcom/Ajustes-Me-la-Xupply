@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useShellContent } from '../context/ShellContext';
@@ -33,6 +34,13 @@ export default function AjustesPage() {
   const shell = useShellContent();
   const { isDarkMode, toggleDarkMode } = useTheme();
   const { lang, toggleLanguage, t } = useLanguage();
+  const navigate = useNavigate();
+  const handleBack = () => {
+    if (window.history.length > 1) navigate(-1);
+    else if (hasAdminAccess(user)) navigate('/admin');
+    else if (user?.role === 'domiciliario') navigate('/repartidor');
+    else navigate('/');
+  };
 
   const [termsOpen, setTermsOpen] = useState(false);
   const [preferencesOpen, setPreferencesOpen] = useState(false);
@@ -44,8 +52,8 @@ export default function AjustesPage() {
   const isOwner = user?.role === 'gerente' || isSupplier;
   const isRestaurant = !isSupplier && (!!user?.restaurant_id || user?.role === 'gerente');
   const canTrack = isSupplier || isDomiciliario;
-  // Back office y gerente/proveedor usan sus propios shells; aquí solo configuración.
-  const showModules = !hasAdminAccess(user) && user?.role !== 'gerente' && !isSupplier;
+  // Back office, gerente, proveedor y domiciliario usan sus propios shells; aquí solo configuración.
+  const showModules = !hasAdminAccess(user) && user?.role !== 'gerente' && !isSupplier && !isDomiciliario;
 
   const linkClass =
     'flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 font-medium transition text-xs sm:text-sm dark:text-slate-200 dark:hover:bg-slate-800';
@@ -56,6 +64,13 @@ export default function AjustesPage() {
 
   return (
     <div className="x-page mx-auto max-w-3xl space-y-5">
+      <div>
+        <button type="button" onClick={handleBack} className="x-btn inline-flex items-center gap-2">
+          <ArrowLeft className="h-4 w-4" />
+          <span>{t('back')}</span>
+        </button>
+      </div>
+
       <header className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/60">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-brand text-white shadow-sm">
           <IconSettings className="w-5 h-5" />
