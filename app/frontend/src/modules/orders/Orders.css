@@ -87,6 +87,8 @@
   min-width: 0;
 }
 
+.ord__filter--search { flex: 1 1 220px; }
+
 .ord__filter > svg {
   position: absolute;
   left: 11px;
@@ -98,7 +100,8 @@
   pointer-events: none;
 }
 
-.ord__filter .x-select {
+.ord__filter .x-select,
+.ord__filter .x-input {
   padding-left: 34px;
   min-height: 36px;
 }
@@ -851,7 +854,7 @@
 
 .ord-detail__side-card > .x-btn--block { margin-top: 14px; }
 
-.ord-detail__flow { display: grid; gap: 8px; margin-top: 14px; }
+.ord-detail__flow { display: grid; gap: 12px; margin-top: 14px; }
 
 .ord-detail__flow-label {
   margin: 0 0 2px;
@@ -862,17 +865,17 @@
   color: var(--x-muted);
 }
 
-.ord-detail__flow-btn {
-  width: 100%;
-  justify-content: flex-start;
-}
-
-.ord-detail__flow-btn--active {
-  border-color: rgba(var(--shell-primary-rgb), 0.45);
-  background: rgba(var(--shell-primary-rgb), 0.11);
-  color: var(--shell-primary-dark);
-  box-shadow: inset 3px 0 0 var(--shell-primary);
-}
+.ord-detail__steps { display: grid; gap: 0; }
+.ord-detail__step { display: flex; align-items: center; gap: 10px; padding: 7px 0; position: relative; font-size: 0.75rem; color: var(--x-muted); }
+.ord-detail__step:not(:last-child)::before { content: ''; position: absolute; left: 11px; top: 26px; bottom: -2px; width: 2px; background: var(--x-border); }
+.ord-detail__step.is-done:not(:last-child)::before { background: rgba(var(--shell-primary-rgb), 0.45); }
+.ord-detail__step-dot { width: 24px; height: 24px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 800; background: var(--x-surface-soft, #f1f5f9); color: var(--x-muted); border: 1px solid var(--x-border); position: relative; z-index: 1; flex-shrink: 0; }
+.ord-detail__step.is-done .ord-detail__step-dot { background: rgba(var(--shell-primary-rgb), 0.15); color: var(--shell-primary-dark); border-color: rgba(var(--shell-primary-rgb), 0.35); }
+.ord-detail__step.is-current .ord-detail__step-dot { background: var(--shell-primary); color: #fff; border-color: var(--shell-primary); box-shadow: 0 0 0 3px rgba(var(--shell-primary-rgb), 0.18); }
+.ord-detail__step.is-current .ord-detail__step-label { color: var(--x-fg, #0f172a); font-weight: 700; }
+.ord-detail__step.is-done .ord-detail__step-label { color: var(--x-fg, #0f172a); }
+.ord-detail__flow-next { margin-top: 4px; }
+.ord-detail__flow-done { margin: 0; font-size: 0.78rem; font-weight: 600; color: var(--shell-primary-dark); }
 
 .ord-detail__sync {
   margin: 12px 0 0;

@@ -55,10 +55,13 @@ export default function DeliverySidePanel({
   return (
     <div className="dlv-panel">
       <div className="dlv-panel__head">
-        <h3 className="dlv-panel__title">
-          <ClipboardList aria-hidden="true" />
-          {t('panel.title')}
-        </h3>
+        <div>
+          <h3 className="dlv-panel__title">
+            <ClipboardList aria-hidden="true" />
+            {t('panel.title')}
+          </h3>
+          <p className="dlv-panel__sub">{t('panel.subtitle', { defaultValue: 'Selecciona una entrega para ver su ruta y detalle.' })}</p>
+        </div>
         <span className="dlv-panel__count">{t('panel.active_count', { count: activeCount })}</span>
       </div>
 

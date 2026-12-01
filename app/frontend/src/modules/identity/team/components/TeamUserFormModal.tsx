@@ -35,37 +35,37 @@ export default function TeamUserFormModal({
       <form onSubmit={onSubmit} className="space-y-3.5">
         {!editingUser && (
           <div>
-            <label className="mb-1 block text-xs font-bold text-slate-700">{t('team.form.username')}</label>
+            <label className="x-label">{t('team.form.username')}</label>
             <input
               value={form.username}
               onChange={(e) => onChange({ username: e.target.value })}
               placeholder={t(isSupplier ? 'team.form.usernamePlaceholderDriver' : 'team.form.usernamePlaceholderEmployee')}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30"
+              className="x-input w-full"
               required
             />
           </div>
         )}
 
         <div>
-          <label className="mb-1 block text-xs font-bold text-slate-700">{t('team.form.fullName')}</label>
+          <label className="x-label">{t('team.form.fullName')}</label>
           <input
             value={form.name}
             onChange={(e) => onChange({ name: e.target.value })}
             placeholder={t('team.form.fullNamePlaceholder')}
-            className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30"
+            className="x-input w-full"
             required
           />
         </div>
 
         {!editingUser && (
           <div>
-            <label className="mb-1 block text-xs font-bold text-slate-700">{t('team.form.password')}</label>
+            <label className="x-label">{t('team.form.password')}</label>
             <input
               type="password"
               value={form.password}
               onChange={(e) => onChange({ password: e.target.value })}
               placeholder={t('team.form.passwordPlaceholder')}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30"
+              className="x-input w-full"
               required
               minLength={6}
             />
@@ -74,34 +74,34 @@ export default function TeamUserFormModal({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="mb-1 block text-xs font-bold text-slate-700">{t('team.form.phone')}</label>
+            <label className="x-label">{t('team.form.phone')}</label>
             <input
               value={form.phone}
               onChange={(e) => onChange({ phone: e.target.value })}
               placeholder={t('team.form.phonePlaceholder')}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30"
+              className="x-input w-full"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-bold text-slate-700">{t('team.form.email')}</label>
+            <label className="x-label">{t('team.form.email')}</label>
             <input
               type="email"
               value={form.email}
               onChange={(e) => onChange({ email: e.target.value })}
               placeholder={t('team.form.emailPlaceholder')}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30"
+              className="x-input w-full"
             />
           </div>
         </div>
 
         {availableRoles.length > 1 ? (
           <div>
-            <label className="mb-1 block text-xs font-bold text-slate-700">{t('team.form.role')}</label>
+            <label className="x-label">{t('team.form.role')}</label>
             <select
               value={form.role_id}
               onChange={(e) => onChange({ role_id: Number(e.target.value) })}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 bg-white"
+              className="x-select w-full"
             >
               {availableRoles.map((r) => (
                 <option key={r.id} value={r.id}>
@@ -129,11 +129,11 @@ export default function TeamUserFormModal({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">{t('team.form.vehicleType')}</label>
+                <label className="x-label">{t('team.form.vehicleType')}</label>
                 <select
                   value={form.vehicle_type}
                   onChange={(e) => onChange({ vehicle_type: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 bg-white"
+                  className="x-select w-full"
                 >
                   <option value="ninguno">{t('team.form.vehicleNone')}</option>
                   <option value="moto">{t('team.form.vehicleMoto')}</option>
@@ -144,7 +144,7 @@ export default function TeamUserFormModal({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">{t('team.form.plate')}</label>
+                <label className="x-label">{t('team.form.plate')}</label>
                 <input
                   value={form.vehicle_plate}
                   onChange={(e) => onChange({ vehicle_plate: e.target.value.toUpperCase() })}
@@ -159,14 +159,14 @@ export default function TeamUserFormModal({
         <div className="flex gap-2 pt-3 border-t border-slate-200">
           <button
             type="submit"
-            className="flex-1 rounded-xl bg-brand py-2.5 text-sm font-bold text-white hover:bg-brand-dark active:scale-95 transition shadow-sm"
+            className="x-btn x-btn--primary flex-1 justify-center"
           >
             {editingUser ? t('common.action.saveChanges') : t('team.form.createButton')}
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 rounded-xl border border-slate-300 bg-slate-100 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-200 transition"
+            className="x-btn flex-1 justify-center"
           >
             {t('common.action.cancel')}
           </button>

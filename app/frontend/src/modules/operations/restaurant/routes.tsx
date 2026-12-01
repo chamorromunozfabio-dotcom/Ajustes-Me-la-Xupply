@@ -3,6 +3,7 @@ import { Navigate, Route, useParams } from 'react-router-dom';
 import { RequireAuth, RolesAllowed } from '../../../shared/routing/guards';
 import { useAuth } from '../../../shared/context/AuthContext';
 import RestaurantLayout from '../../../shared/ui/RestaurantLayout';
+import SupplierLayout from '../../../shared/ui/SupplierLayout';
 
 const Dashboard = lazy(() => import('../dashboard/pages/Dashboard'));
 const Catalog = lazy(() => import('../../catalog/catalog/pages/Catalog'));
@@ -27,14 +28,15 @@ const RL = ({ children }: { children: React.ReactNode }) => (
 function Legacy({ to, children }: { to: string; children: React.ReactNode }) {
   const { user } = useAuth();
   if (user?.role === 'gerente') return <Navigate to={to} replace />;
-  return <>{children}</>;
+  // Proveedor: tabs con sus propios menús; otros roles: página plana.
+  return <SupplierLayout>{children}</SupplierLayout>;
 }
 
 function LegacyOrderDetail() {
   const { user } = useAuth();
   const { id } = useParams();
   if (user?.role === 'gerente') return <Navigate to={`/mercado/pedidos/${id ?? ''}`} replace />;
-  return <OrderDetail />;
+  return <SupplierLayout><OrderDetail /></SupplierLayout>;
 }
 
 export const restaurantRoutes: React.ReactElement[] = [
@@ -68,6 +70,12 @@ const AjustesPage = lazy(() => import('../../../shared/ui/AjustesPage'));
 export function RestaurantAjustesRoute({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
   if (user?.role === 'gerente') return <RestaurantLayout><AjustesPage /></RestaurantLayout>;
+  return <>{children}</>;
+}
+
+export function SupplierAjustesRoute({ children }: { children: React.ReactNode }) {
+  const { user } = useAuth();
+  if (user?.role === 'proveedor_admin') return <SupplierLayout><AjustesPage /></SupplierLayout>;
   return <>{children}</>;
 }
 

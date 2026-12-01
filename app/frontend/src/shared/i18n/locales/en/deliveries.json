@@ -21,7 +21,8 @@
     "en_camino": "On the way",
     "llegando": "Arriving",
     "entregado": "Delivered",
-    "fallido": "Failed"
+    "fallido": "Failed",
+    "recibido": "Received"
   },
   "list": {
     "eyebrow": "Operations · Logistics",
@@ -34,6 +35,10 @@
     "gps_connecting": "Connecting to GPS...",
     "gps_reconnect": "Reconnect GPS",
     "new_vehicle": "Vehicle",
+    "kpi_active": "Active",
+    "kpi_on_route": "On route",
+    "kpi_assigned": "Assigned",
+    "kpi_done": "Delivered",
     "load_error_default": "Could not load deliveries.",
     "fleet_load_error": "Could not load the vehicle fleet. Try refreshing the page.",
     "drivers_load_error": "Could not load the drivers. Try refreshing the page.",
@@ -47,6 +52,7 @@
   },
   "panel": {
     "title": "Deliveries",
+    "subtitle": "Select a delivery to see its route and details.",
     "active_count": "{{count}} active",
     "search_label": "Search deliveries",
     "search_placeholder": "Search order, address...",
@@ -104,8 +110,10 @@
     "key_hint": "Read this code to the manager to complete the delivery.",
     "start_trip": "Start trip",
     "arriving": "I'm arriving at the destination",
-    "confirm_with_code": "Confirm delivery with code",
-    "assign_driver": "Assign / change driver"
+    "confirm_with_code": "Confirm delivery",
+    "assign_driver": "Assign / change driver",
+    "mark_received": "Mark order received",
+    "scan_or_code": "Scan QR or enter security code"
   },
   "fleet": {
     "title": "Registered fleet ({{count}})",
@@ -180,7 +188,11 @@
     "hint_emphasis": "4-digit confirmation code",
     "hint_after": " generated for this order:",
     "code_label": "Confirmation code",
-    "code_placeholder": "E.g.: 4821",
-    "submit": "Validate and complete delivery"
+    "code_placeholder": "E.g. 004B",
+    "submit": "Validate and complete delivery",
+    "qr_hint": "If the customer shows a QR, scan it with your phone camera and enter the code here.",
+    "scan_qr": "Scan QR",
+    "stop_scan": "Stop camera",
+    "qr_unsupported": "Your browser does not support QR scanning. Enter the code manually."
   }
 }

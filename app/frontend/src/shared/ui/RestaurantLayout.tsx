@@ -1,4 +1,5 @@
-import { Link, NavLink, useLocation, Navigate } from 'react-router-dom';
+import { Link, NavLink, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -18,6 +19,7 @@ function sectionFromPath(pathname: string): string {
 export default function RestaurantLayout({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const { t } = useLanguage();
   const { count: cartCount } = useCart();
 
@@ -48,12 +50,31 @@ export default function RestaurantLayout({ children }: { children: React.ReactNo
 
   const section = sectionFromPath(pathname);
   const subnav = subnavMap[section];
+  const rootPaths = new Set(['/', '/mercado/catalogo', '/gestion/inventario', '/ajustes']);
+  const showBack = !rootPaths.has(pathname);
+  const handleBack = () => {
+    if (window.history.length > 1) navigate(-1);
+    else navigate('/');
+  };
 
   return (
     <div className="space-y-4">
       <div className="sm:hidden flex items-center justify-between gap-2 rounded-2xl bg-gradient-to-r from-sky-700 via-sky-600 to-sky-700 px-3 py-2 text-white shadow-md">
-        <span className="text-sm font-black tracking-tight">Xupply</span>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          {showBack && (
+            <button
+              type="button"
+              onClick={handleBack}
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 transition active:scale-95"
+              aria-label={t('back')}
+              title={t('back')}
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </button>
+          )}
+          <span className="text-sm font-black tracking-tight truncate">Xupply</span>
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
           <Link
             to="/mercado/carrito"
             className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 transition active:scale-95"

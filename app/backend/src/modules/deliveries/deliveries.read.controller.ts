@@ -47,7 +47,7 @@ export async function live(req: Request, res: Response, next: NextFunction) {
     const params: unknown[] = [...scope.params];
     // Posición vigente: del vehículo si tiene, si no del domiciliario (driver_locations)
     let sql = `${deliverySelect()}
-       WHERE d.status IN ('asignado', 'en_camino', 'llegando')
+       WHERE d.status IN ('asignado', 'recibido', 'en_camino', 'llegando')
          AND (
            (v.current_lat IS NOT NULL AND v.last_location_update > now() - interval '5 minutes')
            OR EXISTS (SELECT 1 FROM driver_locations dl
@@ -170,7 +170,7 @@ export async function track(req: Request, res: Response, next: NextFunction) {
     if (!delivery.rowCount) return res.status(404).json({ error: 'Entrega no encontrada' });
     const del = delivery.rows[0];
 
-    const active = ['asignado', 'en_camino', 'llegando'].includes(del.status);
+    const active = ['asignado', 'recibido', 'en_camino', 'llegando'].includes(del.status);
 
     // Posición actual: driver_locations primero (no requiere vehículo), luego vehículo
     let position: Record<string, unknown> | null = null;

@@ -2,6 +2,7 @@ import { toast } from '../../../shared/utils/feedback';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import Modal from '../../../shared/ui/Modal';
 import { api } from '../../../shared/api/client';
 import { IconSuppliers, IconTeam, IconDocument, IconDashboard } from '../../../shared/ui/Icons';
 import { roleDisplayName } from '../../../shared/lib/dbLabels';
@@ -271,23 +272,22 @@ export default function ComerciosAdmin() {
 
         {/* Modal genérico para sucursal */}
         {showModal === 'branches' && (
-          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-            <form onSubmit={(e) => handleSave(e, 'branches')} className="bg-white dark:bg-slate-900 p-6 rounded-2xl w-full max-w-md space-y-4">
-              <h2 className="text-xl font-bold">{editItem?.id ? t('stores.branches.edit_title') : t('stores.branches.new_title')}</h2>
+          <Modal title={editItem?.id ? t('stores.branches.edit_title') : t('stores.branches.new_title')} onClose={() => { setShowModal(null); setEditItem(null); }} maxWidth="max-w-md">
+            <form onSubmit={(e) => handleSave(e, 'branches')} className="space-y-4">
               <input type="hidden" name="restaurant_id" value={editItem?.restaurant_id || branchRestaurantId} />
-              <div><label className="block text-sm mb-1">{t('common.name')}</label><input required name="name" defaultValue={editItem?.name} className="w-full border rounded p-2 text-slate-900" /></div>
-              <div><label className="block text-sm mb-1">{t('common.address')}</label><input name="address" defaultValue={editItem?.address} className="w-full border rounded p-2 text-slate-900" /></div>
-              <div><label className="block text-sm mb-1">{t('common.phone')}</label><input name="phone" defaultValue={editItem?.phone} className="w-full border rounded p-2 text-slate-900" /></div>
+              <div><label className="block text-sm mb-1">{t('common.name')}</label><input required name="name" defaultValue={editItem?.name} className="x-input w-full" /></div>
+              <div><label className="block text-sm mb-1">{t('common.address')}</label><input name="address" defaultValue={editItem?.address} className="x-input w-full" /></div>
+              <div><label className="block text-sm mb-1">{t('common.phone')}</label><input name="phone" defaultValue={editItem?.phone} className="x-input w-full" /></div>
               <div className="flex items-center gap-2">
                 <input type="checkbox" name="is_main" defaultChecked={editItem?.is_main} id="is_main" value="true" />
                 <label htmlFor="is_main" className="text-sm">{t('stores.branches.is_main')}</label>
               </div>
-              <div className="flex justify-end gap-2 pt-4">
-                <button type="button" onClick={() => { setShowModal(null); setEditItem(null); }} className="px-4 py-2 bg-slate-200 text-slate-800 rounded">{t('common.cancel')}</button>
-                <button type="submit" className="px-4 py-2 bg-brand text-white rounded font-bold">{t('common.save')}</button>
+              <div className="flex justify-end gap-2 pt-2">
+                <button type="button" onClick={() => { setShowModal(null); setEditItem(null); }} className="x-btn">{t('common.cancel')}</button>
+                <button type="submit" className="x-btn x-btn--primary">{t('common.save')}</button>
               </div>
             </form>
-          </div>
+          </Modal>
         )}
       </div>
     );
@@ -381,44 +381,48 @@ export default function ComerciosAdmin() {
 
       {/* Modal Crear/Editar Restaurante/Proveedor */}
       {(showModal === 'restaurants' || showModal === 'suppliers') && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <form onSubmit={(e) => handleSave(e, showModal)} className="bg-white dark:bg-slate-900 p-6 rounded-2xl w-full max-w-lg space-y-4 max-h-[90vh] overflow-y-auto">
-            <h2 className="text-xl font-bold dark:text-white">
-              {t('stores.form.modal_title', { action: editItem ? t('common.edit') : t('common.new'), kind: showModal === 'restaurants' ? t('common.restaurant') : t('common.supplier') })}
-            </h2>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="col-span-2">
+        <Modal
+          title={t('stores.form.modal_title', { action: editItem ? t('common.edit') : t('common.new'), kind: showModal === 'restaurants' ? t('common.restaurant') : t('common.supplier') })}
+          onClose={() => { setShowModal(null); setEditItem(null); }}
+          maxWidth="max-w-lg"
+        >
+          <form onSubmit={(e) => handleSave(e, showModal)} className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="sm:col-span-2">
                 <label className="block text-sm mb-1 text-slate-700 dark:text-slate-300">{t('stores.form.name_label')}</label>
-                <input required name="name" defaultValue={editItem?.name} className="w-full border dark:border-slate-700 bg-transparent rounded p-2 text-slate-900 dark:text-white" />
+                <input required name="name" defaultValue={editItem?.name} className="x-input w-full" />
               </div>
               <div>
                 <label className="block text-sm mb-1 text-slate-700 dark:text-slate-300">{t('stores.form.nit_label')}</label>
-                <input required name="nit" defaultValue={editItem?.nit} className="w-full border dark:border-slate-700 bg-transparent rounded p-2 text-slate-900 dark:text-white" />
+                <input required name="nit" defaultValue={editItem?.nit} className="x-input w-full" />
               </div>
               <div>
                 <label className="block text-sm mb-1 text-slate-700 dark:text-slate-300">{t('stores.form.category_label')}</label>
-                <input name="category" defaultValue={editItem?.category} className="w-full border dark:border-slate-700 bg-transparent rounded p-2 text-slate-900 dark:text-white" />
+                <input name="category" defaultValue={editItem?.category} className="x-input w-full" />
+              </div>
+              <div>
+                <label className="block text-sm mb-1 text-slate-700 dark:text-slate-300">{t('stores.form.city_label')}</label>
+                <input name="city" defaultValue={editItem?.city} className="x-input w-full" />
               </div>
               <div>
                 <label className="block text-sm mb-1 text-slate-700 dark:text-slate-300">{t('stores.form.phone_label')}</label>
-                <input name="phone" defaultValue={editItem?.phone} className="w-full border dark:border-slate-700 bg-transparent rounded p-2 text-slate-900 dark:text-white" />
+                <input name="phone" defaultValue={editItem?.phone} className="x-input w-full" />
               </div>
-              <div>
+              <div className="sm:col-span-2">
                 <label className="block text-sm mb-1 text-slate-700 dark:text-slate-300">{t('stores.form.email_label')}</label>
-                <input type="email" name="email" defaultValue={editItem?.email} className="w-full border dark:border-slate-700 bg-transparent rounded p-2 text-slate-900 dark:text-white" />
+                <input type="email" name="email" defaultValue={editItem?.email} className="x-input w-full" />
               </div>
-              <div className="col-span-2">
+              <div className="sm:col-span-2">
                 <label className="block text-sm mb-1 text-slate-700 dark:text-slate-300">{t('stores.form.address_label')}</label>
-                <input name="address" defaultValue={editItem?.address} className="w-full border dark:border-slate-700 bg-transparent rounded p-2 text-slate-900 dark:text-white" />
+                <input name="address" defaultValue={editItem?.address} className="x-input w-full" />
               </div>
             </div>
-            
-            <div className="flex justify-end gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
-              <button type="button" onClick={() => { setShowModal(null); setEditItem(null); }} className="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded font-semibold">{t('common.cancel')}</button>
-              <button type="submit" className="px-4 py-2 bg-brand text-white rounded font-bold">{t('common.save')}</button>
+            <div className="flex justify-end gap-2 pt-2">
+              <button type="button" onClick={() => { setShowModal(null); setEditItem(null); }} className="x-btn">{t('common.cancel')}</button>
+              <button type="submit" className="x-btn x-btn--primary">{t('common.save')}</button>
             </div>
           </form>
-        </div>
+        </Modal>
       )}
     </div>
   );

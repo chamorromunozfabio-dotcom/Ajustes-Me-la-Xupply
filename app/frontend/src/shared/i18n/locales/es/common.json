@@ -21,6 +21,7 @@
     "directory": "Directorio",
     "my_catalog": "Mi Catálogo",
     "market": "Mercado",
+    "sales": "Ventas",
     "clients": "Clientes",
     "panel": "Panel",
     "users": "Usuarios",
@@ -60,7 +61,8 @@
     "admin_content_panel": "Contenido",
     "admin_verify_accounts": "Verificación de cuentas",
     "admin_content_edit": "Edición de contenido",
-    "access_denied": "Acceso Denegado"
+    "access_denied": "Acceso Denegado",
+    "assigned_order": "Pedido asignado"
   },
   "nav_notifications": "Notificaciones",
   "theme": {
@@ -207,7 +209,8 @@
       "en_camino": "En camino",
       "llegando": "Llegando",
       "entregado": "Entregado",
-      "fallido": "Fallido"
+      "fallido": "Fallido",
+      "recibido": "Recibido"
     },
     "invoice": {
       "borrador": "Borrador",
@@ -223,10 +226,22 @@
       "cedula_representante": "Cédula del representante legal"
     },
     "status": {
-      "pendiente": { "label": "Pendiente", "description": "En cola de revisión por el equipo de verificación." },
-      "subsanacion": { "label": "Corrección solicitada", "description": "Faltan correcciones o documentos por parte del solicitante." },
-      "verificado": { "label": "Verificado", "description": "La empresa fue validada y puede operar." },
-      "rechazado": { "label": "Rechazado", "description": "La solicitud no fue aprobada." }
+      "pendiente": {
+        "label": "Pendiente",
+        "description": "En cola de revisión por el equipo de verificación."
+      },
+      "subsanacion": {
+        "label": "Corrección solicitada",
+        "description": "Faltan correcciones o documentos por parte del solicitante."
+      },
+      "verificado": {
+        "label": "Verificado",
+        "description": "La empresa fue validada y puede operar."
+      },
+      "rechazado": {
+        "label": "Rechazado",
+        "description": "La solicitud no fue aprobada."
+      }
     },
     "errors": {
       "format": "Formato no permitido: solo PDF, JPG o PNG",
@@ -234,6 +249,7 @@
       "read": "No se pudo leer el archivo"
     }
   },
+  "back": "Regresar",
   "feedback": {
     "error": "Ocurrió un error inesperado",
     "confirm_title": "Confirmar acción",

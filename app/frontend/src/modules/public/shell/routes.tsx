@@ -5,6 +5,7 @@ import { DashboardPage } from '../../operations/dashboard/routes';
 import { LandingPage } from '../landing/routes';
 import NotFound from './pages/NotFound';
 import RestaurantLayout from '../../../shared/ui/RestaurantLayout';
+import SupplierLayout from '../../../shared/ui/SupplierLayout';
 
 function RootRoute() {
   const { user, loading } = useAuth();
@@ -15,6 +16,7 @@ function RootRoute() {
     if (user.role === 'tecnico') return <Navigate to="/admin/contenido" replace />;
     if (user.role === 'domiciliario') return <Navigate to="/repartidor" replace />;
     if (user.role === 'gerente') return <RestaurantLayout><DashboardPage /></RestaurantLayout>;
+    if (user.role === 'proveedor_admin') return <SupplierLayout><DashboardPage /></SupplierLayout>;
     return <DashboardPage />;
   }
   if (isCapacitorNative()) return <Navigate to="/login" replace />;

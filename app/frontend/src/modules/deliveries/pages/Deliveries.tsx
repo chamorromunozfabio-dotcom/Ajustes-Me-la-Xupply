@@ -500,6 +500,15 @@ export default function Deliveries({ focusMode = false }: { focusMode?: boolean 
         </div>
       </header>
 
+      {!focusMode && (
+        <div className="dlv__kpis">
+          <div className="dlv-kpi x-card"><span className="dlv-kpi__label">{t('list.kpi_active', { defaultValue: 'Activas' })}</span><strong className="dlv-kpi__value">{activeDeliveries.length}</strong></div>
+          <div className="dlv-kpi x-card"><span className="dlv-kpi__label">{t('list.kpi_on_route', { defaultValue: 'En ruta' })}</span><strong className="dlv-kpi__value">{deliveries.filter((d) => d.status === 'en_camino' || d.status === 'llegando').length}</strong></div>
+          <div className="dlv-kpi x-card"><span className="dlv-kpi__label">{t('list.kpi_assigned', { defaultValue: 'Asignadas' })}</span><strong className="dlv-kpi__value">{deliveries.filter((d) => d.status === 'asignado').length}</strong></div>
+          <div className="dlv-kpi x-card"><span className="dlv-kpi__label">{t('list.kpi_done', { defaultValue: 'Entregadas' })}</span><strong className="dlv-kpi__value">{deliveries.filter((d) => d.status === 'entregado').length}</strong></div>
+        </div>
+      )}
+
       {/* Mapa en vivo estilo DiDi: pantalla completa, HUD de destino y hoja de resumen */}
       <div className={`dlv__layout ${focusMode ? 'dlv__layout--focus' : ''}`}>
         <DeliveryMap

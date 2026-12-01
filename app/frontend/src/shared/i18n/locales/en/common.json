@@ -21,6 +21,7 @@
     "directory": "Directory",
     "my_catalog": "My Catalog",
     "market": "Market",
+    "sales": "Sales",
     "clients": "Clients",
     "panel": "Panel",
     "users": "Users",
@@ -60,7 +61,8 @@
     "admin_content_panel": "Content",
     "admin_verify_accounts": "Account verification",
     "admin_content_edit": "Content editing",
-    "access_denied": "Access Denied"
+    "access_denied": "Access Denied",
+    "assigned_order": "Assigned order"
   },
   "nav_notifications": "Notifications",
   "theme": {
@@ -207,7 +209,8 @@
       "en_camino": "On the way",
       "llegando": "Arriving",
       "entregado": "Delivered",
-      "fallido": "Failed"
+      "fallido": "Failed",
+      "recibido": "Received"
     },
     "invoice": {
       "borrador": "Draft",
@@ -223,10 +226,22 @@
       "cedula_representante": "Legal representative ID"
     },
     "status": {
-      "pendiente": { "label": "Pending", "description": "Queued for review by the verification team." },
-      "subsanacion": { "label": "Correction requested", "description": "Corrections or documents are missing from the applicant." },
-      "verificado": { "label": "Verified", "description": "The company was validated and can operate." },
-      "rechazado": { "label": "Rejected", "description": "The application was not approved." }
+      "pendiente": {
+        "label": "Pending",
+        "description": "Queued for review by the verification team."
+      },
+      "subsanacion": {
+        "label": "Correction requested",
+        "description": "Corrections or documents are missing from the applicant."
+      },
+      "verificado": {
+        "label": "Verified",
+        "description": "The company was validated and can operate."
+      },
+      "rechazado": {
+        "label": "Rejected",
+        "description": "The application was not approved."
+      }
     },
     "errors": {
       "format": "Unsupported format: only PDF, JPG or PNG allowed",
@@ -234,6 +249,7 @@
       "read": "The file could not be read"
     }
   },
+  "back": "Back",
   "feedback": {
     "error": "An unexpected error occurred",
     "confirm_title": "Confirm action",

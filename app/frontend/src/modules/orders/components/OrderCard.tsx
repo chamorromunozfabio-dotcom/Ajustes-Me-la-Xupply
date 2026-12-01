@@ -35,13 +35,13 @@ export default function OrderCard({ order, isSupplier }: { order: Order; isSuppl
         <span className="ord-card__detail">
           <CalendarDays aria-hidden="true" />
           {formatDate(order.created_at)}
-          {order.items?.length ? ` · ${order.items.length} producto(s)` : ''}
+          {order.items?.length ? ` · ${t('items_count', { count: order.items.length, defaultValue: `${order.items.length} producto(s)` })}` : ''}
         </span>
         {['despachado', 'en_camino'].includes(order.status) && (
           <span className="ord-card__route">
             <span className="ord-card__route-dot" aria-hidden="true" />
             <Navigation aria-hidden="true" className="w-3 h-3" />
-            En ruta GPS
+            {t('in_route', { defaultValue: 'En ruta GPS' })}
           </span>
         )}
       </span>

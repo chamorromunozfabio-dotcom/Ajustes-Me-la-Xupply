@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowDownWideNarrow, Compass, Filter, Package, RefreshCw } from 'lucide-react';
+import { ArrowDownWideNarrow, Compass, Filter, Package, RefreshCw, Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../../shared/api/client';
 import { useAuth } from '../../../shared/context/AuthContext';
@@ -17,6 +17,7 @@ export default function Orders() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [status, setStatus] = useState('');
   const [priceSort, setPriceSort] = useState<'asc' | 'desc' | ''>('');
+  const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -52,12 +53,28 @@ export default function Orders() {
   }, [load]);
 
   const visibleOrders = useMemo(() => {
-    return [...orders].sort((a, b) => {
-      if (priceSort === 'asc') return Number(a.total) - Number(b.total);
-      if (priceSort === 'desc') return Number(b.total) - Number(a.total);
-      return 0;
-    });
-  }, [orders, priceSort]);
+    const q = search.trim().toLowerCase();
+    return [...orders]
+      .filter((o) => {
+        if (!q) return true;
+        const hay = [
+          o.order_code,
+          o.restaurant_name,
+          o.supplier_name,
+          o.status,
+          ...(o.items || []).map((i) => i.name),
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        return hay.includes(q);
+      })
+      .sort((a, b) => {
+        if (priceSort === 'asc') return Number(a.total) - Number(b.total);
+        if (priceSort === 'desc') return Number(b.total) - Number(a.total);
+        return 0;
+      });
+  }, [orders, priceSort, search]);
 
   const statuses = ['', 'nuevo', 'confirmado', 'preparando', 'despachado', 'en_camino', 'entregado', 'cancelado'];
 
@@ -77,6 +94,20 @@ export default function Orders() {
         </div>
 
         <div className="ord__filters">
+          <div className="ord__filter ord__filter--search">
+            <Search aria-hidden="true" />
+            <label className="sr-only" htmlFor="orders-search">
+              {t('search_label', { defaultValue: 'Buscar pedido' })}
+            </label>
+            <input
+              id="orders-search"
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder={t('search_placeholder', { defaultValue: 'Buscar por código, cliente o producto…' })}
+              className="x-input"
+            />
+          </div>
           <div className="ord__filter">
             <Filter aria-hidden="true" />
             <label className="sr-only" htmlFor="orders-status">

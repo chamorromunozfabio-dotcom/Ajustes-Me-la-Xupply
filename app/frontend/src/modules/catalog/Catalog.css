@@ -74,6 +74,20 @@
   gap: 8px;
 }
 
+.cat__kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.cat-kpi { padding: 12px 14px; display: grid; gap: 4px; }
+.cat-kpi__label { font-size: 0.68rem; font-weight: 700; color: var(--x-muted); text-transform: uppercase; letter-spacing: .04em; }
+.cat-kpi__value { font-size: 1.35rem; font-weight: 850; letter-spacing: -0.03em; color: var(--x-fg, #0f172a); line-height: 1; }
+.cat-kpi__value--warn { color: #b45309; }
+.cat-kpi__value--danger { color: #dc2626; }
+.cat-card__stock--low { background: rgba(245,158,11,.16) !important; color: #92400e !important; }
+.cat-card__stock--out { background: rgba(239,68,68,.14) !important; color: #b91c1c !important; }
+@media (max-width: 720px) { .cat__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 .cat__toolbar {
   display: flex;
   flex-wrap: wrap;

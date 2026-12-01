@@ -209,7 +209,7 @@ export interface Delivery {
   created_by_phone?: string | null;
   restaurant_name: string;
   delivery_address: string;
-  status: 'asignado' | 'en_camino' | 'llegando' | 'entregado' | 'fallido';
+  status: 'asignado' | 'recibido' | 'en_camino' | 'llegando' | 'entregado' | 'fallido';
   scheduled_time: string;
   actual_delivery_time: string;
   created_at: string;

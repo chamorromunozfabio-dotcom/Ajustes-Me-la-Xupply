@@ -1,0 +1,121 @@
+import { NavLink, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
+import NotificationBell from './NotificationBell';
+import { IconGps, IconOrders, IconSettings } from './Icons';
+
+function sectionFromPath(pathname: string): string {
+  if (pathname.startsWith('/ajustes')) return 'ajustes';
+  return 'entrega';
+}
+
+export default function DriverLayout({ children }: { children: React.ReactNode }) {
+  const { user } = useAuth();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const { t } = useLanguage();
+
+  if (!user) return <Navigate to="/login" replace />;
+  if (user.role !== 'domiciliario') return <>{children}</>;
+
+  const tabs = [
+    { key: 'entrega', label: t('nav.my_route', 'Mi ruta'), to: '/repartidor', icon: IconGps, end: true },
+    { key: 'ajustes', label: t('nav.settings'), to: '/ajustes', icon: IconSettings },
+  ] as const;
+
+  const subnavMap: Record<string, Array<{ to: string; label: string; icon: any; end?: boolean }>> = {
+    entrega: [
+      { to: '/repartidor', label: t('nav.assigned_order', 'Pedido asignado'), icon: IconOrders, end: true },
+      { to: '/repartidor/ruta', label: t('nav.my_route', 'Mi ruta'), icon: IconGps },
+    ],
+  };
+
+  const section = sectionFromPath(pathname);
+  const subnav = subnavMap[section];
+  const rootPaths = new Set(['/repartidor', '/ajustes']);
+  const showBack = !rootPaths.has(pathname);
+  const handleBack = () => {
+    if (window.history.length > 1) navigate(-1);
+    else navigate('/repartidor');
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="sm:hidden flex items-center justify-between gap-2 rounded-2xl bg-gradient-to-r from-sky-700 via-sky-600 to-sky-700 px-3 py-2 text-white shadow-md">
+        <div className="flex items-center gap-2 min-w-0">
+          {showBack && (
+            <button
+              type="button"
+              onClick={handleBack}
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 transition active:scale-95"
+              aria-label={t('back')}
+              title={t('back')}
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </button>
+          )}
+          <span className="text-sm font-black tracking-tight truncate">Xupply</span>
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          <NotificationBell />
+        </div>
+      </div>
+
+      <nav className="x-shell-rail overflow-x-auto no-scrollbar">
+        <div className="flex gap-1.5 min-w-max md:min-w-0 md:w-full md:justify-center">
+          {tabs.map((tab) => {
+            const active = section === tab.key;
+            const Icon = tab.icon;
+            return (
+              <NavLink
+                key={tab.key}
+                to={tab.to}
+                end={'end' in tab ? tab.end : undefined}
+                className={`x-shell-rail-link flex items-center gap-2 px-3.5 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition whitespace-nowrap ${
+                  active
+                    ? 'bg-brand text-white shadow-sm'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+              >
+                <Icon className="w-4 h-4 shrink-0" />
+                <span>{tab.label}</span>
+              </NavLink>
+            );
+          })}
+        </div>
+      </nav>
+
+      <div className={subnav ? 'flex flex-col md:flex-row gap-4' : ''}>
+        {subnav && (
+          <aside className="w-full md:w-56 shrink-0">
+            <div className="x-shell-rail sticky top-2 md:top-32">
+              <nav className="x-shell-rail__nav flex flex-row md:flex-col gap-1.5 overflow-x-auto md:overflow-visible pb-1 md:pb-0 no-scrollbar">
+                {subnav.map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.end}
+                    className={({ isActive }) =>
+                      `x-shell-rail-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition whitespace-nowrap ${
+                        isActive
+                          ? 'bg-brand text-white shadow-sm'
+                          : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                      }`
+                    }
+                  >
+                    <item.icon className="w-4 h-4 shrink-0" />
+                    <span>{item.label}</span>
+                  </NavLink>
+                ))}
+              </nav>
+            </div>
+          </aside>
+        )}
+        <main className={subnav ? 'flex-1 overflow-x-hidden min-h-[400px]' : ''}>
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}

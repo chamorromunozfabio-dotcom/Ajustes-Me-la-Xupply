@@ -258,8 +258,8 @@ export default function Catalog() {
     <div className="cat x-page">
       <header className="cat__hero">
         <div>
-          <p className="cat__eyebrow">{t('eyebrow')}</p>
-          <h1 className="cat__title">{t('title')}</h1>
+          <p className="cat__eyebrow">{isSupplier ? t('eyebrow_supplier', { defaultValue: 'Mi catálogo' }) : t('eyebrow')}</p>
+          <h1 className="cat__title">{isSupplier ? t('title_supplier', { defaultValue: 'Productos que ofrezco' }) : t('title')}</h1>
           <p className="cat__subtitle">
             {isSupplier
               ? t('subtitle_supplier')
@@ -280,6 +280,27 @@ export default function Catalog() {
         </div>
       </header>
 
+      {isSupplier && (
+        <div className="cat__kpis">
+          <div className="cat-kpi x-card">
+            <span className="cat-kpi__label">{t('kpi_total', { defaultValue: 'Total productos' })}</span>
+            <strong className="cat-kpi__value">{displayedProducts.length}</strong>
+          </div>
+          <div className="cat-kpi x-card">
+            <span className="cat-kpi__label">{t('kpi_stock', { defaultValue: 'Con stock' })}</span>
+            <strong className="cat-kpi__value">{displayedProducts.filter((p) => Number(p.stock_available) > 0).length}</strong>
+          </div>
+          <div className="cat-kpi x-card">
+            <span className="cat-kpi__label">{t('kpi_low', { defaultValue: 'Stock bajo' })}</span>
+            <strong className="cat-kpi__value cat-kpi__value--warn">{displayedProducts.filter((p) => Number(p.stock_available) > 0 && Number(p.stock_available) <= Math.max(Number(p.min_order_qty) || 1, 5)).length}</strong>
+          </div>
+          <div className="cat-kpi x-card">
+            <span className="cat-kpi__label">{t('kpi_out', { defaultValue: 'Agotados' })}</span>
+            <strong className="cat-kpi__value cat-kpi__value--danger">{displayedProducts.filter((p) => Number(p.stock_available) <= 0).length}</strong>
+          </div>
+        </div>
+      )}
+
       <div className="cat__toolbar x-card">
         <div className="cat__search">
           <Search aria-hidden="true" />
@@ -292,16 +313,18 @@ export default function Catalog() {
             className="x-input"
           />
         </div>
-        <div className="cat__filter">
-          <SlidersHorizontal aria-hidden="true" />
-          <label className="sr-only" htmlFor="catalog-supplier">{t('supplier')}</label>
-          <select id="catalog-supplier" value={supplierFilter} onChange={(e) => setSupplierFilter(e.target.value ? Number(e.target.value) : '')} className="x-select">
-            <option value="">{t('all_suppliers')}</option>
-            {suppliers.map((s) => (
-              <option key={s.id} value={s.id}>{s.name}</option>
-            ))}
-          </select>
-        </div>
+        {!isSupplier && (
+          <div className="cat__filter">
+            <SlidersHorizontal aria-hidden="true" />
+            <label className="sr-only" htmlFor="catalog-supplier">{t('supplier')}</label>
+            <select id="catalog-supplier" value={supplierFilter} onChange={(e) => setSupplierFilter(e.target.value ? Number(e.target.value) : '')} className="x-select">
+              <option value="">{t('all_suppliers')}</option>
+              {suppliers.map((s) => (
+                <option key={s.id} value={s.id}>{s.name}</option>
+              ))}
+            </select>
+          </div>
+        )}
         <div className="cat__filter">
           <Tag aria-hidden="true" />
           <label className="sr-only" htmlFor="catalog-category">{t('category')}</label>
@@ -339,7 +362,9 @@ export default function Catalog() {
               />
               <span className="cat-card__media-shade" aria-hidden="true" />
               <span className="cat-card__cat">{p.category || t('general')}</span>
-              <span className="cat-card__stock">{t('available')}: {p.stock_available} {p.unit}</span>
+              <span className={`cat-card__stock ${Number(p.stock_available) <= 0 ? 'cat-card__stock--out' : Number(p.stock_available) <= Math.max(Number(p.min_order_qty) || 1, 5) ? 'cat-card__stock--low' : ''}`}>
+                {Number(p.stock_available) <= 0 ? t('out_of_stock', { defaultValue: 'Agotado' }) : `${t('available')}: ${p.stock_available} ${p.unit}`}
+              </span>
             </div>
 
             {/* Product Card Content */}

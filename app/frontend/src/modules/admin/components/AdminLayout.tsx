@@ -1,4 +1,5 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import { IconDashboard, IconTeam, IconKey, IconDocument, IconSettings } from '../../../shared/ui/Icons';
@@ -15,6 +16,8 @@ function IconShield({ className }: { className?: string }) {
 export default function AdminLayout() {
   const { user } = useAuth();
   const { t } = useLanguage();
+  const navigate = useNavigate();
+  const location = useLocation();
   
   if (!hasAdminAccess(user)) {
     return <div className="p-8 text-center text-rose-500 font-bold">{t('nav.access_denied')}</div>;
@@ -43,8 +46,28 @@ export default function AdminLayout() {
     { to: '/admin/ajustes', label: t('nav.admin_settings'), icon: IconSettings },
   ];
 
+  const rootPaths = new Set(['/admin', '/admin/verificaciones', '/admin/contenido', '/admin/ajustes']);
+  const showBack = !rootPaths.has(location.pathname);
+  const handleBack = () => {
+    if (window.history.length > 1) navigate(-1);
+    else navigate('/admin');
+  };
+
   return (
     <div className="flex flex-col md:flex-row gap-4 h-full">
+      {showBack && (
+        <div className="md:hidden">
+          <button
+            type="button"
+            onClick={handleBack}
+            className="x-btn inline-flex items-center gap-2"
+            aria-label={t('back')}
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>{t('back')}</span>
+          </button>
+        </div>
+      )}
       {/* Navegación Lateral (Desktop) / Superior (Mobile) */}
       <aside className="w-full md:w-64 shrink-0">
         <div className="x-shell-rail sticky top-20">

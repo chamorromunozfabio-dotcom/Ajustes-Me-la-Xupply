@@ -21,7 +21,8 @@
     "en_camino": "En camino",
     "llegando": "Llegando",
     "entregado": "Entregado",
-    "fallido": "Fallido"
+    "fallido": "Fallido",
+    "recibido": "Recibido"
   },
   "list": {
     "eyebrow": "Operaciones · Logística",
@@ -34,6 +35,10 @@
     "gps_connecting": "Conectando GPS...",
     "gps_reconnect": "Reconectar GPS",
     "new_vehicle": "Vehículo",
+    "kpi_active": "Activas",
+    "kpi_on_route": "En ruta",
+    "kpi_assigned": "Asignadas",
+    "kpi_done": "Entregadas",
     "load_error_default": "No se pudieron cargar las entregas.",
     "fleet_load_error": "No se pudo cargar la flota de vehículos. Intenta actualizar la página.",
     "drivers_load_error": "No se pudieron cargar los domiciliarios. Intenta actualizar la página.",
@@ -47,6 +52,7 @@
   },
   "panel": {
     "title": "Entregas",
+    "subtitle": "Selecciona una entrega para ver su ruta y detalle.",
     "active_count": "{{count}} activa(s)",
     "search_label": "Buscar entregas",
     "search_placeholder": "Buscar pedido, dirección...",
@@ -104,8 +110,10 @@
     "key_hint": "Dicta este código al gerente para completar la entrega.",
     "start_trip": "Iniciar viaje",
     "arriving": "Estoy llegando al destino",
-    "confirm_with_code": "Confirmar entrega con código",
-    "assign_driver": "Asignar / cambiar domiciliario"
+    "confirm_with_code": "Confirmar entrega",
+    "assign_driver": "Asignar / cambiar domiciliario",
+    "mark_received": "Marcar pedido recibido",
+    "scan_or_code": "Escanea el QR o ingresa el c?digo de seguridad"
   },
   "fleet": {
     "title": "Flota registrada ({{count}})",
@@ -180,7 +188,11 @@
     "hint_emphasis": "código de confirmación de 4 dígitos",
     "hint_after": " generado para este pedido:",
     "code_label": "Código de confirmación",
-    "code_placeholder": "Ej: 4821",
-    "submit": "Validar y finalizar entrega"
+    "code_placeholder": "Ej: 004B",
+    "submit": "Validar y finalizar entrega",
+    "qr_hint": "Si el cliente te muestra un QR, escan?alo con la c?mara de tu celular e ingresa el c?digo aqu?.",
+    "scan_qr": "Escanear QR",
+    "stop_scan": "Detener c?mara",
+    "qr_unsupported": "Tu navegador no soporta escaneo QR. Ingresa el c?digo manualmente."
   }
 }

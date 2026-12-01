@@ -221,3 +221,38 @@ Contraseña para **todos** los usuarios: `demo1234` (restablecida el 2026-11-27;
 - Pendiente solo validación visual en navegador por rol y toggle ES/EN (no se ejecutaron pruebas E2E/manuales).
 
 
+
+---
+
+## Módulo: Proveedor + Domiciliario / Ajustes UX (2026-12-01)
+
+### Shell proveedor (mismos patrones que gerente, menús propios)
+- **shared/ui/SupplierLayout.tsx** *(nuevo)*: shell proveedor con tabs Inicio / Ventas / Gestión / Ajustes, estilo tipo gerente. **Ventas**: Mi Catálogo, Pedidos, Clientes (se quitó “Proveedores/Directorio de Proveedores” del menú proveedor). **Gestión**: Radar de stock, Logística, Flota y domiciliarios, Facturación, Contabilidad (se quitó “Asistente IA” del menú Gestión; el widget flotante sigue disponible). Header móvil esmeralda con notificaciones, sin carrito.
+- **Rutas**: operations/restaurant/routes.tsx (Legacy/SupplierAjustesRoute), public/shell/routes.tsx, identity/profile/routes.tsx, catalog/directory/routes.tsx, identity/team/routes.tsx, deliveries/routes.tsx envuelven vistas proveedor con SupplierLayout. Ajustes proveedor muestra solo “Configuración y sistema” y “Accesibilidad y visualización” (AjustesPage, showModules excluye proveedor/gerente).
+- **Nav global**: Navbar oculta top nav para proveedor/gerente (usan su shell); BottomNav oculto para proveedor/gerente. 
+av.sales agregado en common.json ES/EN.
+
+### Mejoras proveedor (catálogo, pedidos, clientes, logística)
+- **Mi Catálogo** (catalog/catalog/pages/Catalog.tsx, Catalog.css, catalog.json ES/EN): hero propio para proveedor, KPIs (total/con stock/stock bajo/agotados), badges de stock (agotado/bajo/disponible), filtro proveedor oculto para isSupplier. Sin cambiar lógica CRUD/carrito.
+- **Pedidos** (orders/pages/Orders.tsx, OrderCard.tsx, Orders.css, orders.json ES/EN): barra de búsqueda por código/cliente/producto; textos de tarjeta pasados a i18n (“producto(s)”, “En ruta GPS”).
+- **Gestión de pedido proveedor** (orders/pages/OrderDetail.tsx, Orders.css): flujo paso a paso con stepper visual y **un solo botón** “Marcar como {siguiente estado}” (SUPPLIER_FLOW), en lugar de mostrar todos los botones de estado a la vez. La asignación/cambio de domiciliario se mantiene como acción separada.
+- **Clientes** (catalog/directory/pages/PosiblesClientes.tsx, directory.json ES/EN): hero con contadores, búsqueda, filtro por ciudad, tarjetas mejoradas, skeletons y estado vacío con filtro; misma fuente de datos.
+- **Mapas GPS y rutas** (deliveries/pages/Deliveries.tsx, DeliverySidePanel.tsx, Logistics.css, deliveries.json ES/EN): KPIs (activas/en ruta/asignadas/entregadas), layout mapa+panel más balanceado, subtítulo en panel; sin cambiar lógica de mapa/GPS/sockets/polling.
+
+### Modales / UI compartida
+- **shared/ui/Modal.tsx**: portal a document.body (overlay cubre toda la pantalla), cierre por backdrop solo en mousedown sobre overlay, Escape con ref estable para el modal top, ria-labelledby, scroll lock con compensación de scrollbar, 100dvh + overscroll-contain, botón cerrar 	ype="button". ConfirmDialog hereda el arreglo.
+- **dmin/pages/ComerciosAdmin.tsx**: modales manuales migrados a Modal compartido; inputs a x-input, grid responsive.
+- **Dark mode selects/inputs** (shared/styles/design-system.css): x-input/x-select/x-textarea con color explícito, option claro/oscuro, .dark con color-scheme: dark; corrige campos negros/fondo oscuro en modales (ej. cambiar domiciliario/vehículo).
+- **Radar/Equipo**: OfferModal, ShareModal, TeamUserFormModal normalizados a x-input/x-select/x-label/x-btn y variantes dark.
+
+### Domiciliario (flujo y shell tipo gerente)
+- **shared/ui/DriverLayout.tsx** *(nuevo)*: shell domiciliario con tabs Mi ruta y Ajustes (sin Inicio). Subnav en Mi ruta: Pedido asignado (/repartidor) y Mi ruta (/repartidor/ruta) como submenú.
+- **deliveries/pages/DriverAssignedOrder.tsx** *(nuevo)*: tarjeta de pedido asignado con info de productos, dirección, notas, estado, llave de seguridad, acciones por pasos **Marcar recibido / Iniciar viaje / Confirmar entrega**. Confirmación por código alfanumérico o escaneo QR con BarcodeDetector (fallback a ingreso manual).
+- **Rutas**: /repartidor = pedido asignado; /repartidor/ruta = mapa/ruta en Deliveries focusMode; /pedidos y /pedidos/:id del domiciliario redirigen a /repartidor; /logistica no permite domiciliario. /ajustes envuelto con DriverLayout para domiciliario. BottomNav oculto para domiciliario; Navbar top nav oculto para domiciliario.
+- **Backend/datos**: agregado ecibido al enum delivery_status en BD local (ALTER TYPE ... ADD VALUE IF NOT EXISTS 'recibido' AFTER 'asignado'). Backend deliveries acepta ecibido; domiciliario solo puede ecibido/en_camino/entregado; ecibido pone orden en preparando si aplica. deliveries.read incluye ecibido en entregas activas. Frontend types/constants/i18n incluyen ecibido.
+
+### Verificación
+- 
+pm run build --prefix app/frontend ✅.
+- Paridad de locales ES/EN revisada en los namespaces tocados.
+- Cambios locales registrados; pendiente commit/push si se solicita.

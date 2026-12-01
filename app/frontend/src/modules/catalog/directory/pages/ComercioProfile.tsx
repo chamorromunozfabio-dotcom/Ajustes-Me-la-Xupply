@@ -1,6 +1,6 @@
 import { toast } from '../../../../shared/utils/feedback';
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../../../shared/api/client';
 import { Review } from '../../../../shared/types';
@@ -11,6 +11,7 @@ import { formatDate } from '../../../../shared/utils/constants';
 
 export default function ComercioProfile() {
   const { type, id } = useParams();
+  const navigate = useNavigate();
   const { push } = useNotifications();
   const { t, i18n } = useTranslation(['directory', 'common']);
   const [data, setData] = useState<any>(null);
@@ -96,8 +97,15 @@ export default function ComercioProfile() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
         
         {/* Back Button */}
-        <button onClick={() => window.history.back()} className="absolute top-6 left-6 bg-white/20 backdrop-blur-md hover:bg-white/40 text-white px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
-          <ArrowLeft className="w-4 h-4" /> {t('back_directory')}
+        <button
+          type="button"
+          onClick={() => {
+            if (window.history.length > 1) navigate(-1);
+            else navigate('/');
+          }}
+          className="absolute top-6 left-6 bg-white/20 backdrop-blur-md hover:bg-white/40 text-white px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2"
+        >
+          <ArrowLeft className="w-4 h-4" /> {t('back')}
         </button>
       </div>
 

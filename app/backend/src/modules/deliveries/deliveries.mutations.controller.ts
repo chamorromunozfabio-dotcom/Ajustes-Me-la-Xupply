@@ -235,7 +235,7 @@ export async function updateStatus(req: Request, res: Response, next: NextFuncti
   try {
     const user = req.user!;
     const { status } = req.body;
-    const valid = ['asignado', 'en_camino', 'llegando', 'entregado', 'fallido'];
+    const valid = ['asignado', 'recibido', 'en_camino', 'llegando', 'entregado', 'fallido'];
     if (!valid.includes(status)) return res.status(400).json({ error: 'Estado de entrega inválido' });
     const access = deliveryAccessWhere(user, 2);
     const delivery = await query(`${deliverySelect()} WHERE d.id = $1${access.clause}`, [req.params.id, ...access.params]);

@@ -125,6 +125,12 @@
 .dlv__gps--active .dlv__gps-dot { animation: dlv-pulse 1.9s ease-out infinite; }
 .dlv__gps--pending .dlv__gps-dot { animation: dlv-ping 1.2s ease-out infinite; }
 
+.dlv__kpis { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+.dlv-kpi { padding: 12px 14px; display: grid; gap: 4px; }
+.dlv-kpi__label { font-size: .68rem; font-weight: 700; color: var(--x-muted); text-transform: uppercase; letter-spacing: .04em; }
+.dlv-kpi__value { font-size: 1.35rem; font-weight: 850; letter-spacing: -0.03em; color: var(--x-fg, #0f172a); line-height: 1; }
+@media (max-width: 720px) { .dlv__kpis { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+
 .dlv__layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -135,7 +141,7 @@
 
 @media (min-width: 1024px) {
   .dlv__layout {
-    grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+    grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
   }
 
   .dlv__layout--focus { grid-template-columns: minmax(0, 1fr); }
@@ -881,6 +887,7 @@
 }
 
 .dlv-panel__title svg { width: 15px; height: 15px; color: var(--shell-primary); }
+.dlv-panel__sub { margin: 3px 0 0; font-size: 0.7rem; color: var(--x-muted); line-height: 1.35; }
 
 .dlv-panel__count {
   padding: 3px 9px;

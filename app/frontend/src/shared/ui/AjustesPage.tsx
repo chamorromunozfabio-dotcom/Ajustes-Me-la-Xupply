@@ -44,8 +44,8 @@ export default function AjustesPage() {
   const isOwner = user?.role === 'gerente' || isSupplier;
   const isRestaurant = !isSupplier && (!!user?.restaurant_id || user?.role === 'gerente');
   const canTrack = isSupplier || isDomiciliario;
-  // Back office y gerente usan sus propios shells; aquí solo configuración.
-  const showModules = !hasAdminAccess(user) && user?.role !== 'gerente';
+  // Back office y gerente/proveedor usan sus propios shells; aquí solo configuración.
+  const showModules = !hasAdminAccess(user) && user?.role !== 'gerente' && !isSupplier;
 
   const linkClass =
     'flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 font-medium transition text-xs sm:text-sm dark:text-slate-200 dark:hover:bg-slate-800';

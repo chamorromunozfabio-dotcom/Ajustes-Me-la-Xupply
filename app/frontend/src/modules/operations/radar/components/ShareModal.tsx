@@ -18,7 +18,7 @@ export function ShareModal({ ...props }: Props) {
               <select
                 value={shareForm.supplier_id}
                 onChange={(e) => setShareForm({ ...shareForm, supplier_id: e.target.value })}
-                className="w-full rounded-xl border px-3 py-2 text-sm bg-white"
+                className="x-select w-full"
               >
                 <option value="">{t('share_modal.choose_supplier')}</option>
                 {suppliers.map((s) => (
@@ -43,7 +43,7 @@ export function ShareModal({ ...props }: Props) {
                     className={`rounded-xl border p-2.5 text-left transition ${
                       shareForm.scope === opt.id
                         ? 'border-brand bg-brand/5 ring-2 ring-brand/20'
-                        : 'border-slate-200 bg-white hover:bg-slate-50'
+                        : 'border-slate-200 bg-white hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700'
                     }`}
                   >
                     <p className="text-xs font-bold text-slate-800">{opt.label}</p>
@@ -87,7 +87,7 @@ export function ShareModal({ ...props }: Props) {
                     className={`rounded-xl border p-2.5 text-left transition ${
                       shareForm.alert_on === opt.id
                         ? 'border-brand bg-brand/5 ring-2 ring-brand/20'
-                        : 'border-slate-200 bg-white hover:bg-slate-50'
+                        : 'border-slate-200 bg-white hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700'
                     }`}
                   >
                     <p className="text-xs font-bold text-slate-800">{opt.label}</p>

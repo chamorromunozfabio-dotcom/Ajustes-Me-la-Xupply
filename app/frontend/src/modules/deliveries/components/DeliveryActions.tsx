@@ -35,22 +35,22 @@ export default function DeliveryActions({
           {selected.status === 'asignado' && (
             <button
               type="button"
+              onClick={() => onStatusChange(selected.id, 'recibido')}
+              className="dlv-actions__btn dlv-actions__btn--start"
+            >
+              <Play aria-hidden="true" /> {t('actions.mark_received', { defaultValue: 'Marcar recibido' })}
+            </button>
+          )}
+          {selected.status === 'recibido' && (
+            <button
+              type="button"
               onClick={() => onStatusChange(selected.id, 'en_camino')}
               className="dlv-actions__btn dlv-actions__btn--start"
             >
               <Play aria-hidden="true" /> {t('actions.start_trip')}
             </button>
           )}
-          {selected.status === 'en_camino' && (
-            <button
-              type="button"
-              onClick={() => onStatusChange(selected.id, 'llegando')}
-              className="dlv-actions__btn dlv-actions__btn--arrive"
-            >
-              <MapPin aria-hidden="true" /> {t('actions.arriving')}
-            </button>
-          )}
-          {selected.status !== 'entregado' && (
+          {(selected.status === 'en_camino' || selected.status === 'llegando') && (
             <button type="button" onClick={onConfirm} className="dlv-actions__btn dlv-actions__btn--done">
               <CheckCircle2 aria-hidden="true" /> {t('actions.confirm_with_code')}
             </button>

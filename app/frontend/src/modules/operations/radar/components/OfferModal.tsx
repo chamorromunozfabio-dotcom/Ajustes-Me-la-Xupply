@@ -55,7 +55,7 @@ export function OfferModal({ ...props }: Props) {
                 <select
                   value={offerForm.eta_hours}
                   onChange={(e) => setOfferForm({ ...offerForm, eta_hours: e.target.value })}
-                  className="w-full rounded-xl border px-3 py-2 text-sm bg-white"
+                  className="x-select w-full"
                 >
                   <option value="6">{t('offer_modal.eta_options.6')}</option>
                   <option value="12">{t('offer_modal.eta_options.12')}</option>

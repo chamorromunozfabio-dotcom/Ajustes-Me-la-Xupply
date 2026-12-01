@@ -12,6 +12,7 @@ export const ORDER_STATUS: Record<string, { label: string; color: string }> = {
 
 export const DELIVERY_STATUS: Record<string, { label: string; color: string }> = {
   asignado: { get label() { return i18n.t('status.delivery.asignado'); }, color: 'bg-blue-100 text-blue-700' },
+  recibido: { get label() { return i18n.t('status.delivery.recibido', { defaultValue: 'Recibido' }); }, color: 'bg-cyan-100 text-cyan-700' },
   en_camino: { get label() { return i18n.t('status.delivery.en_camino'); }, color: 'bg-indigo-100 text-indigo-700' },
   llegando: { get label() { return i18n.t('status.delivery.llegando'); }, color: 'bg-orange-100 text-orange-700' },
   entregado: { get label() { return i18n.t('status.delivery.entregado'); }, color: 'bg-green-100 text-green-700' },

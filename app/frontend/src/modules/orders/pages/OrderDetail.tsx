@@ -103,6 +103,16 @@ export default function OrderDetail() {
   };
   useSocketSubscription({ 'order:updated': onOrderUpdate }, [id, canManageDelivery]);
 
+  const changeDeliveryStatus = async (deliveryId: number, status: string) => {
+    try {
+      await api(`/deliveries/${deliveryId}/status`, { method: 'PATCH', body: JSON.stringify({ status }) });
+      push({ message: t('detail.delivery_updated', { defaultValue: 'Estado de entrega actualizado' }), at: new Date().toISOString() });
+      load();
+    } catch (err) {
+      toast(errorMessage(err), 'error');
+    }
+  };
+
   const changeStatus = async (status: string) => {
     try {
       await api<Order>(`/orders/${id}/status`, {
@@ -285,7 +295,7 @@ export default function OrderDetail() {
                 )}
               </div>
 
-              {/* Domiciliario: Vista destacada de la llave de entrega */}
+              {/* Domiciliario: llave y acciones de entrega */}
               {isDriver && (
                 <div className="ord-detail__key">
                   <span className="ord-detail__key-icon" aria-hidden="true"><KeyRound /></span>
@@ -296,6 +306,43 @@ export default function OrderDetail() {
                     </span>
                   </span>
                   <p className="ord-detail__key-text">{t('detail.key_hint')}</p>
+                  <div className="x-cluster" style={{ marginTop: 12 }}>
+                    {latestDelivery.status === 'asignado' && (
+                      <button type="button" className="x-btn x-btn--primary" onClick={() => changeDeliveryStatus(latestDelivery.id, 'recibido')}>
+                        {t('detail.mark_received', { defaultValue: 'Marcar recibido' })}
+                      </button>
+                    )}
+                    {latestDelivery.status === 'recibido' && (
+                      <button type="button" className="x-btn x-btn--primary" onClick={() => changeDeliveryStatus(latestDelivery.id, 'en_camino')}>
+                        {t('detail.start_trip', { defaultValue: 'Iniciar viaje' })}
+                      </button>
+                    )}
+                  </div>
+                  {(latestDelivery.status === 'en_camino' || latestDelivery.status === 'llegando') && (
+                    <div style={{ marginTop: 12 }}>
+                      <label className="x-label" htmlFor="driver-confirm-code">{t('detail.confirm_code_label', { defaultValue: 'C?digo de entrega / QR' })}</label>
+                      <div className="ord-detail__confirm-row">
+                        <input
+                          id="driver-confirm-code"
+                          type="text"
+                          maxLength={8}
+                          value={securityKeyInput}
+                          onChange={(e) => setSecurityKeyInput(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
+                          placeholder={t('detail.code_placeholder', { defaultValue: 'Ej: 004B' })}
+                          className="x-input ord-detail__code-input"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => completeWithKey(latestDelivery.id)}
+                          disabled={verifyingKey || !securityKeyInput.trim()}
+                          className="x-btn x-btn--primary"
+                        >
+                          {verifyingKey ? t('detail.validating') : t('detail.confirm_delivery', { defaultValue: 'Confirmar entrega' })}
+                        </button>
+                      </div>
+                      {keyError && <p className="ord-detail__error">{keyError}</p>}
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -411,17 +458,36 @@ export default function OrderDetail() {
             {isSupplier ? (
               <div className="ord-detail__flow">
                 <p className="ord-detail__flow-label">{t('detail.flow')}</p>
-                {SUPPLIER_FLOW.map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => changeStatus(s)}
-                    disabled={done || order.status === s || SUPPLIER_FLOW.indexOf(s) < SUPPLIER_FLOW.indexOf(order.status)}
-                    className={`x-btn ord-detail__flow-btn ${order.status === s ? 'ord-detail__flow-btn--active' : ''}`}
-                  >
-                    {t('detail.mark_as', { status: orderStatusLabel(s, t) })}
-                  </button>
-                ))}
+                <div className="ord-detail__steps" aria-label={t('detail.flow')}>
+                  {SUPPLIER_FLOW.map((s, idx) => {
+                    const curIdx = SUPPLIER_FLOW.indexOf(order.status);
+                    const stepDone = curIdx > idx || order.status === 'entregado';
+                    const isCurrent = order.status === s;
+                    return (
+                      <div key={s} className={`ord-detail__step ${stepDone ? 'is-done' : ''} ${isCurrent ? 'is-current' : ''}`}>
+                        <span className="ord-detail__step-dot" aria-hidden="true">{stepDone ? '✓' : idx + 1}</span>
+                        <span className="ord-detail__step-label">{orderStatusLabel(s, t)}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+                {(() => {
+                  const curIdx = SUPPLIER_FLOW.indexOf(order.status);
+                  const next = !done && curIdx >= 0 && curIdx < SUPPLIER_FLOW.length - 1 ? SUPPLIER_FLOW[curIdx + 1] : null;
+                  const first = !done && curIdx < 0 ? SUPPLIER_FLOW[0] : null;
+                  const action = next || first;
+                  if (done) return <p className="ord-detail__flow-done">{order.status === 'entregado' ? t('detail.completed') : orderStatusLabel(order.status, t)}</p>;
+                  if (!action) return null;
+                  return (
+                    <button
+                      type="button"
+                      onClick={() => changeStatus(action)}
+                      className="x-btn x-btn--primary x-btn--block ord-detail__flow-next"
+                    >
+                      {t('detail.mark_as', { status: orderStatusLabel(action, t) })}
+                    </button>
+                  );
+                })()}
               </div>
             ) : (
               <button

@@ -213,12 +213,15 @@
   border: 1px solid var(--x-border);
   border-radius: var(--x-radius-sm);
   background: var(--x-surface-soft);
-  color: inherit;
+  color: var(--x-fg, #0f172a);
   font-family: inherit;
   font-size: 0.8rem;
   outline: none;
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
+.x-select option { color: #0f172a; background: #ffffff; }
+.dark .x-input, .dark .x-select, .dark .x-textarea { background: var(--x-surface-soft); color: var(--x-fg, #e2e8f0); border-color: var(--x-border); color-scheme: dark; }
+.dark .x-select option { color: #e2e8f0; background: #1e293b; }
 
 .x-textarea {
   min-height: 84px;
