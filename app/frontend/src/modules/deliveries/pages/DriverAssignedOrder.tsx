@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Camera, CheckCircle2, KeyRound, MapPin, Package, Play, RefreshCw, X } from 'lucide-react';
+import { KeyRound, MapPin, Package, Play, RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../../shared/api/client';
 import { useAuth } from '../../../shared/context/AuthContext';
@@ -16,10 +16,7 @@ export default function DriverAssignedOrder() {
   const { t } = useTranslation(['deliveries', 'orders', 'common']);
   const [deliveries, setDeliveries] = useState<DeliveryFull[]>([]);
   const [loading, setLoading] = useState(true);
-  const [code, setCode] = useState('');
   const [busy, setBusy] = useState('');
-  const [scanning, setScanning] = useState(false);
-  const [scanError, setScanError] = useState('');
 
   const load = useCallback(() => {
     api<DeliveryFull[]>('/deliveries')
@@ -59,48 +56,6 @@ export default function DriverAssignedOrder() {
     finally { setBusy(''); }
   };
 
-  const confirm = async () => {
-    if (!d || !code.trim()) return;
-    setBusy('confirm');
-    try {
-      await api(`/deliveries/${d.id}/confirm`, { method: 'POST', body: JSON.stringify({ confirmation_code: code.trim() }) });
-      toast(t('list.confirmed', { ns: 'deliveries' }), 'success');
-      setCode('');
-      load();
-    } catch (err) { toast(errorMessage(err), 'error'); }
-    finally { setBusy(''); }
-  };
-
-  const stopScan = () => { const v = document.getElementById('driver-qr-video') as HTMLVideoElement | null; const s = (v?.srcObject as MediaStream | null); s?.getTracks().forEach(tr => tr.stop()); if (v) v.srcObject = null; setScanning(false); };
-  const startScan = async () => {
-    setScanError('');
-    const Detector = (window as any).BarcodeDetector;
-    if (!Detector) { setScanError(t('confirm.qr_unsupported', { ns: 'deliveries' })); return; }
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-      setScanning(true);
-      const v = document.getElementById('driver-qr-video') as HTMLVideoElement | null;
-      if (v) { v.srcObject = stream; await v.play(); }
-      const detector = new Detector({ formats: ['qr_code'] });
-      const tick = async () => {
-        const vv = document.getElementById('driver-qr-video') as HTMLVideoElement | null;
-        const st = vv?.srcObject as MediaStream | null;
-        if (!st || !vv) return;
-        try {
-          const codes = await detector.detect(vv);
-          const raw = codes?.[0]?.rawValue;
-          if (raw) {
-            const normalized = String(raw).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
-            if (normalized) { setCode(normalized); stopScan(); return; }
-          }
-        } catch {}
-        if ((vv.srcObject as MediaStream | null)) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    } catch (err) { setScanError((err as Error).message); stopScan(); }
-  };
-  useEffect(() => () => stopScan(), []);
-
   if (loading) return <div className="ord-detail__state">{t('loading', { ns: 'common', defaultValue: 'Cargando...' })}</div>;
   if (!d) return (
     <div className="x-empty">
@@ -113,7 +68,6 @@ export default function DriverAssignedOrder() {
 
   const status = DELIVERY_STATUS[d.status];
   const items = d.order_items || d.items || [];
-  const canConfirm = ['en_camino', 'llegando'].includes(d.status);
 
   return (
     <div className="space-y-4">
@@ -160,18 +114,11 @@ export default function DriverAssignedOrder() {
             {d.status === 'recibido' && <button type="button" disabled={busy==='en_camino'} onClick={() => changeStatus('en_camino')} className="x-btn x-btn--primary"><Play className="w-4 h-4" />{t('actions.start_trip', { ns: 'deliveries' })}</button>}
           </div>
 
-          {canConfirm && (
-            <div className="rounded-xl border border-slate-200 dark:border-slate-700 p-4 space-y-3">
-              <p className="font-bold text-sm text-slate-800 dark:text-white">{t('confirm.button', { ns: 'deliveries', defaultValue: 'Confirmar entrega' })}</p>
-              <label className="x-label" htmlFor="driver-delivery-code">{t('confirm.code_label', { ns: 'deliveries' })}</label>
-              <input id="driver-delivery-code" className="x-input" value={code} maxLength={8} autoCapitalize="characters" onChange={(e)=>setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,''))} placeholder={t('confirm.code_placeholder', { ns: 'deliveries' })} />
-              <div className="flex flex-wrap gap-2">
-                <button type="button" className="x-btn" onClick={scanning ? stopScan : startScan}>{scanning ? <X className="w-4 h-4" /> : <Camera className="w-4 h-4" />}{scanning ? t('confirm.stop_scan', { ns: 'deliveries' }) : t('confirm.scan_qr', { ns: 'deliveries' })}</button>
-                <button type="button" className="x-btn x-btn--primary" disabled={!code.trim()||busy==='confirm'} onClick={confirm}><CheckCircle2 className="w-4 h-4" />{t('confirm.button', { ns: 'deliveries', defaultValue: 'Confirmar entrega' })}</button>
-              </div>
-              {scanning && <video id="driver-qr-video" className="w-full rounded-xl border border-slate-200 dark:border-slate-700" muted playsInline autoPlay />}
-              {scanError && <p className="text-xs text-rose-600">{scanError}</p>}
-              <p className="text-xs text-slate-500">{t('confirm.qr_hint', { ns: 'deliveries' })}</p>
+          {(d.status === 'en_camino' || d.status === 'llegando') && (
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50 dark:border-emerald-700 dark:bg-emerald-900/20 p-3">
+              <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-300">
+                {t('confirm.awaiting_restaurant', { ns: 'deliveries', defaultValue: 'El restaurante confirmará la entrega con este código. Mantén la llave visible.' })}
+              </p>
             </div>
           )}
         </div>

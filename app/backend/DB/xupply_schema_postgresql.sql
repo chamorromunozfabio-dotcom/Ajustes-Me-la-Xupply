@@ -27,7 +27,7 @@ CREATE TYPE inventory_stock_status AS ENUM ('critical', 'low', 'normal');
 CREATE TYPE accounting_type AS ENUM ('ingreso', 'egreso');
 CREATE TYPE vehicle_type AS ENUM ('moto', 'furgon', 'camion', 'camioneta');
 CREATE TYPE vehicle_status AS ENUM ('disponible', 'en_ruta', 'cargando', 'mantenimiento');
-CREATE TYPE delivery_status AS ENUM ('asignado', 'en_camino', 'llegando', 'entregado', 'fallido');
+CREATE TYPE delivery_status AS ENUM ('asignado', 'recibido', 'en_camino', 'llegando', 'entregado', 'fallido');
 CREATE TYPE inventory_movement_type AS ENUM ('entrada', 'salida', 'ajuste', 'merma');
 
 -- ------------------------------------------------------------
@@ -111,6 +111,8 @@ CREATE TABLE IF NOT EXISTS users (
   branch_id INT REFERENCES branches(id) ON DELETE SET NULL,
   supplier_id INT,
   avatar_url VARCHAR(500),
+  vehicle_type VARCHAR(50),
+  vehicle_plate VARCHAR(50),
   is_active BOOLEAN DEFAULT TRUE,
   last_login TIMESTAMP NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

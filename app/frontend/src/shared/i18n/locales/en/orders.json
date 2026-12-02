@@ -86,7 +86,12 @@
     "schedule_optional": "Estimated date and time (optional):",
     "save_assign": "Assign Driver and Save",
     "order_updated": "Order updated → {{status}}",
-    "delivery_created": "Delivery created and assigned to driver successfully"
+    "delivery_created": "Delivery created and assigned to driver successfully",
+    "mark_received": "Mark received",
+    "start_trip": "Start trip",
+    "code_placeholder": "e.g. 4821",
+    "awaiting_confirmation": "The restaurant will confirm the delivery with this code.",
+    "delivery_updated": "Delivery status updated"
   },
   "status": {
     "nuevo": "New",

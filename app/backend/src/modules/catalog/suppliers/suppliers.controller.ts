@@ -42,14 +42,16 @@ export async function updateMine(req: Request, res: Response, next: NextFunction
     if (!user.supplier_id) {
       return res.status(403).json({ error: 'El usuario no tiene un proveedor asociado' });
     }
-    const { name, nit, category, phone, email, address, city, logo_url } = req.body;
+    const { name, nit, category, phone, email, address, city, logo_url, description, cover_url } = req.body;
     const result = await query(
       `UPDATE suppliers
        SET name = COALESCE($2, name), nit = COALESCE($3, nit), category = COALESCE($4, category),
            phone = COALESCE($5, phone), email = COALESCE($6, email), address = COALESCE($7, address),
-           city = COALESCE($8, city), logo_url = COALESCE($9, logo_url), updated_at = CURRENT_TIMESTAMP
+           city = COALESCE($8, city), logo_url = COALESCE($9, logo_url),
+           description = COALESCE($10, description), cover_url = COALESCE($11, cover_url),
+           updated_at = CURRENT_TIMESTAMP
        WHERE id = $1 RETURNING ${SUPPLIER_COLUMNS}`,
-      [user.supplier_id, name, nit, category, phone, email, address, city, logo_url]
+      [user.supplier_id, name, nit, category, phone, email, address, city, logo_url, description, cover_url]
     );
     if (!result.rowCount) return res.status(404).json({ error: 'Proveedor no encontrado' });
     emitToUser('notification:created', user.id, { message: 'Perfil de proveedor actualizado' });

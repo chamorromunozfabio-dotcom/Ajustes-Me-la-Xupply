@@ -271,7 +271,18 @@ export async function login(req: Request, res: Response, next: NextFunction) {
     const permissions = await permissionsForRole(row.role, row.role_id);
     await updateLastLogin(row.id);
     await logAudit(req, 'login', 'user', row.id, null, { username: row.username, role: row.role, name: row.name });
-    res.json({ token: signToken(buildPayload(row)), user: { ...buildPayload(row), permissions } });
+    res.json({
+      token: signToken(buildPayload(row)),
+      user: {
+        ...buildPayload(row),
+        name: row.name ?? null,
+        email: row.email ?? null,
+        phone: row.phone ?? null,
+        vehicle_type: row.vehicle_type ?? null,
+        vehicle_plate: row.vehicle_plate ?? null,
+        permissions,
+      },
+    });
   } catch (err) {
     next(err);
   }
@@ -280,8 +291,101 @@ export async function login(req: Request, res: Response, next: NextFunction) {
 export async function me(req: Request, res: Response, next: NextFunction) {
   try {
     const user = req.user!;
-    const permissions = await permissionsForRole(user.role, user.role_id);
-    res.json({ ...user, permissions });
+    const [permissions, profile] = await Promise.all([
+      permissionsForRole(user.role, user.role_id),
+      query(
+        'SELECT name, email, phone, vehicle_type, vehicle_plate FROM users WHERE id = $1',
+        [user.id]
+      ),
+    ]);
+    res.json({ ...user, ...(profile.rows[0] ?? {}), permissions });
+  } catch (err) {
+    next(err);
+  }
+}
+
+const SELF_VEHICLE_TYPES = new Set(['moto', 'camion', 'furgon', 'camioneta']);
+
+/** Actualiza el perfil propio. El rol y el inquilino nunca se modifican aquí. */
+export async function updateMe(req: Request, res: Response, next: NextFunction) {
+  try {
+    const user = req.user!;
+    const body = req.body ?? {};
+    const has = (key: string) => Object.prototype.hasOwnProperty.call(body, key);
+
+    const updates: string[] = [];
+    const values: unknown[] = [];
+    const set = (column: string, value: unknown) => {
+      values.push(value);
+      updates.push(`${column} = $${values.length}`);
+    };
+
+    if (has('name')) {
+      const name = String(body.name ?? '').trim();
+      if (!name) return res.status(400).json({ error: 'El nombre es requerido' });
+      if (name.length > 200) {
+        return res.status(400).json({ error: 'El nombre no puede superar 200 caracteres' });
+      }
+      set('name', name);
+    }
+
+    if (has('email')) {
+      const email = String(body.email ?? '').trim();
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return res.status(400).json({ error: 'Correo electrónico inválido' });
+      }
+      if (email.length > 200) {
+        return res.status(400).json({ error: 'El correo no puede superar 200 caracteres' });
+      }
+      set('email', email || null);
+    }
+
+    if (has('phone')) {
+      const phone = String(body.phone ?? '').trim();
+      if (phone.length > 20) {
+        return res.status(400).json({ error: 'El teléfono no puede superar 20 caracteres' });
+      }
+      set('phone', phone || null);
+    }
+
+    // El vehículo propio solo aplica a domiciliarios; el resto de roles lo
+    // gestiona un administrador o el proveedor.
+    if (user.role === 'domiciliario') {
+      if (has('vehicle_type')) {
+        const value = body.vehicle_type;
+        if (value === null || value === '' || value === 'ninguno') {
+          set('vehicle_type', null);
+        } else if (SELF_VEHICLE_TYPES.has(String(value))) {
+          set('vehicle_type', String(value));
+        } else {
+          return res.status(400).json({ error: 'Tipo de vehículo inválido' });
+        }
+      }
+
+      if (has('vehicle_plate')) {
+        const plate = String(body.vehicle_plate ?? '').trim().toUpperCase();
+        if (plate.length > 50) {
+          return res.status(400).json({ error: 'La placa no puede superar 50 caracteres' });
+        }
+        set('vehicle_plate', plate || null);
+      }
+    }
+
+    if (!updates.length) {
+      return res.status(400).json({ error: 'No hay cambios para guardar' });
+    }
+
+    values.push(user.id);
+    const result = await query(
+      `UPDATE users SET ${updates.join(', ')}, updated_at = CURRENT_TIMESTAMP
+        WHERE id = $${values.length}
+        RETURNING id, username, name, email, phone, vehicle_type, vehicle_plate`,
+      values
+    );
+    if (!result.rowCount) return res.status(404).json({ error: 'Usuario no encontrado' });
+
+    await logAudit(req, 'update_profile', 'user', user.id, null, { fields: Object.keys(body) });
+    res.json(result.rows[0]);
   } catch (err) {
     next(err);
   }

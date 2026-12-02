@@ -221,15 +221,37 @@
   },
   "profile": {
     "loading": "Cargando perfil...",
+    "loadError": "No se pudo cargar tu perfil.",
     "updated": "Perfil actualizado exitosamente.",
+    "accountUpdated": "Datos de la cuenta actualizados.",
+    "vehicleUpdated": "Vehículo actualizado.",
+    "nameRequired": "El nombre es requerido.",
     "welcomeTitle": "¡Bienvenido a Xupply!",
-    "welcomeText": "Has creado tu cuenta con éxito. Ahora, completa la información de tu negocio para que otros puedan encontrarte. Al guardar, te llevaremos a configurar tu inventario.",
-    "title": "Perfil del Negocio",
-    "subtitle": "Personaliza la información pública de tu {{type}}.",
+    "welcomeText": "Has creado tu cuenta con éxito. Ahora, completa la información de tu negocio para que otros puedan encontrarte.",
+    "title": {
+      "business": "Perfil del Negocio",
+      "driver": "Mi perfil",
+      "platform": "Mi cuenta"
+    },
+    "subtitle": {
+      "business": "Personaliza la información pública de tu {{type}}.",
+      "driver": "Tus datos personales, tu vehículo y la seguridad de tu cuenta.",
+      "platform": "Tu cuenta, tu rol y los permisos asignados en Xupply."
+    },
     "type": {
       "supplier": "distribuidora",
       "restaurant": "restaurante"
     },
+    "tabs": {
+      "business": "Negocio",
+      "account": "Mi cuenta",
+      "personal": "Datos personales",
+      "vehicle": "Vehículo",
+      "role": "Rol y permisos",
+      "security": "Seguridad"
+    },
+    "businessSection": "Información del negocio",
+    "businessHint": "Estos datos son visibles para los demás usuarios de la plataforma.",
     "businessName": "Nombre del Negocio *",
     "nit": "NIT o Documento",
     "phone": "Teléfono",
@@ -241,8 +263,48 @@
     "descriptionPlaceholder": "Breve descripción de tu negocio...",
     "logoUrl": "URL del Logo",
     "coverUrl": "URL de Portada",
+    "accountSection": "Datos de la cuenta",
+    "accountHint": "Estos datos identifican tu usuario y no se publican en el perfil del negocio.",
+    "fullName": "Nombre completo *",
+    "username": "Usuario",
+    "emailLabel": "Correo electrónico",
+    "phoneLabel": "Teléfono",
+    "saveAccount": "Guardar datos",
+    "vehicleSection": "Vehículo de reparto",
+    "vehicleHint": "Si tu proveedor gestiona la asignación, estos datos también pueden ser actualizados por él.",
+    "vehicleType": "Tipo de vehículo",
+    "vehiclePlate": "Placa del vehículo",
+    "vehiclePlatePlaceholder": "Ej: ABC-123",
+    "vehicleNone": "Sin vehículo asignado",
+    "vehicleMoto": "Moto",
+    "vehicleCamion": "Camión",
+    "vehicleFurgon": "Furgón",
+    "vehicleCamioneta": "Camioneta",
+    "saveVehicle": "Guardar vehículo",
+    "roleSection": {
+      "title": "Rol y permisos",
+      "hint": "El rol y los permisos los asigna un administrador. Aquí solo se muestran.",
+      "assignedRole": "Rol asignado",
+      "permissions": "Permisos efectivos",
+      "empty": "Este rol no tiene permisos asignados."
+    },
+    "security": {
+      "title": "Cambiar contraseña",
+      "hint": "Usa al menos 10 caracteres. Por seguridad, al cambiarla se cerrará tu sesión.",
+      "current": "Contraseña actual",
+      "new": "Nueva contraseña",
+      "confirm": "Confirmar nueva contraseña",
+      "submit": "Actualizar contraseña",
+      "saving": "Actualizando...",
+      "required": "Completa los tres campos de contraseña.",
+      "tooShort": "La nueva contraseña debe tener al menos 10 caracteres.",
+      "mismatch": "Las contraseñas no coinciden.",
+      "changed": "Contraseña actualizada. Inicia sesión nuevamente.",
+      "error": "No se pudo actualizar la contraseña."
+    },
     "saving": "Guardando...",
-    "saveAndContinue": "Guardar y Continuar al Inventario"
+    "saveAndContinue": "Guardar y Continuar al Inventario",
+    "saveAndContinueCatalog": "Guardar y Continuar al Catálogo"
   },
   "verification": {
     "loadError": "No se pudo consultar el estado.",

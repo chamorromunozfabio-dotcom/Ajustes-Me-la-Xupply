@@ -12,7 +12,7 @@ import {
 function sectionFromPath(pathname: string): string {
   if (pathname.startsWith('/mercado')) return 'mercado';
   if (pathname.startsWith('/gestion') || pathname.startsWith('/comercio') || pathname.startsWith('/administracion')) return 'gestion';
-  if (pathname.startsWith('/ajustes')) return 'ajustes';
+  if (pathname.startsWith('/ajustes') || pathname.startsWith('/mi-perfil')) return 'ajustes';
   return 'inicio';
 }
 

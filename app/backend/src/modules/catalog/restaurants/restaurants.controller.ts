@@ -51,16 +51,18 @@ export async function updateMine(req: Request, res: Response, next: NextFunction
   try {
     const user = req.user!;
     if (!user.restaurant_id) return res.status(403).json({ error: 'El usuario no tiene un restaurante asociado' });
-    const { name, nit, phone, email, address, city, department, logo_url } = req.body;
+    const { name, nit, phone, email, address, city, department, logo_url, cover_url, category, description } = req.body;
     const result = await query(
       `UPDATE restaurants
        SET name = COALESCE($2, name), nit = COALESCE($3, nit), phone = COALESCE($4, phone),
            email = COALESCE($5, email), address = COALESCE($6, address),
            city = COALESCE($7, city), department = COALESCE($8, department),
-           logo_url = COALESCE($9, logo_url), updated_at = CURRENT_TIMESTAMP
+           logo_url = COALESCE($9, logo_url), cover_url = COALESCE($10, cover_url),
+           category = COALESCE($11, category), description = COALESCE($12, description),
+           updated_at = CURRENT_TIMESTAMP
        WHERE id = $1
        RETURNING ${RESTAURANT_COLUMNS}`,
-      [user.restaurant_id, name, nit, phone, email, address, city, department, logo_url]
+      [user.restaurant_id, name, nit, phone, email, address, city, department, logo_url, cover_url, category, description]
     );
     if (!result.rowCount) return res.status(404).json({ error: 'Restaurante no encontrado' });
     res.json(result.rows[0]);

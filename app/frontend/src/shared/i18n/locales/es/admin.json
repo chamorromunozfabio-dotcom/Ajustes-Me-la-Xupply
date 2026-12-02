@@ -373,7 +373,8 @@
     "notice": {
       "approved": "Cuenta aprobada: ya puede iniciar sesión.",
       "rejected": "Solicitud rechazada y solicitante notificado.",
-      "correction": "Corrección solicitada y solicitante notificado."
+      "correction": "Corrección solicitada y solicitante notificado.",
+      "next": "Decisión guardada. Siguiente expediente cargado."
     },
     "status": {
       "pending": "Pendiente",
@@ -394,9 +395,15 @@
       "all": "Todas"
     },
     "search_placeholder": "Buscar por nombre, NIT o correo…",
+    "queue_badge": "{{count}} pendientes",
+    "sort": {
+      "label": "Ordenar solicitudes",
+      "oldest": "Más antiguas primero",
+      "newest": "Más recientes primero"
+    },
     "list": {
       "title": "Solicitudes ({{count}})",
-      "hint": "Haz clic en una fila para revisar el expediente",
+      "hint": "Selecciona una solicitud para revisar el expediente",
       "empty": "No hay solicitudes en este estado.",
       "empty_search": "Prueba con otra búsqueda.",
       "empty_initial": "Cuando alguien se registre aparecerá aquí.",
@@ -406,7 +413,12 @@
       "submitted": "Enviada",
       "waiting": "Espera",
       "no_email": "Sin correo",
-      "no_city": "Sin ciudad"
+      "no_city": "Sin ciudad",
+      "documents_count": "{{count}}/3 docs"
+    },
+    "workspace": {
+      "empty_title": "Selecciona una solicitud",
+      "empty_text": "Elige un expediente de la bandeja para revisarlo aquí sin perder el contexto."
     },
     "detail": {
       "identity_line": "NIT {{nit}} · {{city}} · {{category}}",
@@ -438,6 +450,7 @@
     "decision": {
       "title": "Decisión de verificación",
       "placeholder": "Motivo u observaciones (obligatorio al rechazar o pedir correcciones)…",
+      "quick_reasons": "Motivos rápidos",
       "confirm_approve": "¿Confirmas la aprobación? La cuenta podrá iniciar sesión de inmediato.",
       "confirm_reject": "¿Confirmas el rechazo? El solicitante recibirá el motivo por correo.",
       "confirm_correction": "¿Confirmas solicitar correcciones? El solicitante recibirá el enlace para volver a cargar documentos.",
@@ -448,6 +461,18 @@
       "approve": "Aprobar",
       "request_correction": "Pedir corrección",
       "reject": "Rechazar"
+    },
+    "reasons": {
+      "reject": {
+        "illegible": "El documento es ilegible o está incompleto.",
+        "expired": "La Cámara de Comercio está vencida.",
+        "mismatch": "Los datos del RUT no coinciden con la información registrada."
+      },
+      "correction": {
+        "rut": "Adjunta el RUT actualizado y legible.",
+        "chamber": "Adjunta la Cámara de Comercio vigente.",
+        "id": "Adjunta la cédula del representante legal por ambas caras."
+      }
     },
     "note": {
       "title": "Nota interna (no se envía al solicitante)",

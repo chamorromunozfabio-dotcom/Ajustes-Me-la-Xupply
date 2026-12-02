@@ -247,13 +247,13 @@ av.sales agregado en common.json ES/EN.
 
 ### Domiciliario (flujo y shell tipo gerente)
 - **shared/ui/DriverLayout.tsx** *(nuevo)*: shell domiciliario con tabs Mi ruta y Ajustes (sin Inicio). Subnav en Mi ruta: Pedido asignado (/repartidor) y Mi ruta (/repartidor/ruta) como submenú.
-- **deliveries/pages/DriverAssignedOrder.tsx** *(nuevo)*: tarjeta de pedido asignado con info de productos, dirección, notas, estado, llave de seguridad, acciones por pasos **Marcar recibido / Iniciar viaje / Confirmar entrega**. Confirmación por código alfanumérico o escaneo QR con BarcodeDetector (fallback a ingreso manual).
+- **deliveries/pages/DriverAssignedOrder.tsx** *(nuevo)*: tarjeta de pedido asignado con info de productos, dirección, notas, estado, llave de seguridad y acciones por pasos **Marcar recibido / Iniciar viaje**. *(La confirmación con código/QR desde la vista del domiciliario se retiró el 2026-12-02; ahora la completa el restaurante — ver “Entregas con doble control”.)*
 - **Rutas**: /repartidor = pedido asignado; /repartidor/ruta = mapa/ruta en Deliveries focusMode; /pedidos y /pedidos/:id del domiciliario redirigen a /repartidor; /logistica no permite domiciliario. /ajustes envuelto con DriverLayout para domiciliario. BottomNav oculto para domiciliario; Navbar top nav oculto para domiciliario.
-- **Backend/datos**: agregado ecibido al enum delivery_status en BD local (ALTER TYPE ... ADD VALUE IF NOT EXISTS 'recibido' AFTER 'asignado'). Backend deliveries acepta ecibido; domiciliario solo puede ecibido/en_camino/entregado; ecibido pone orden en preparando si aplica. deliveries.read incluye ecibido en entregas activas. Frontend types/constants/i18n incluyen ecibido.
+- **Backend/datos**: agregado `recibido` al enum delivery_status en BD local (ALTER TYPE ... ADD VALUE IF NOT EXISTS 'recibido' AFTER 'asignado'). Backend deliveries acepta `recibido`; domiciliario solo puede `recibido`/`en_camino`/`llegando` (sin `entregado`, corregido el 2026-12-02). deliveries.read incluye `recibido` en entregas activas. Frontend types/constants/i18n incluyen `recibido`.
 
 ### Verificación
 - 
-pm run build --prefix app/frontend ✅.
+- `npm run build --prefix app/frontend` ✅.
 - Paridad de locales ES/EN revisada en los namespaces tocados.
 - Cambios locales registrados; pendiente commit/push si se solicita.
 
@@ -279,3 +279,39 @@ avigationUrl/wazeUrl). El hero genérico se conserva solo para el modo gerente/p
 pm run build --prefix app/frontend ✅.
 - Paridad de claves ES/EN en los 13 namespaces verificada por script ✅.
 - JSON de deliveries.json ES/EN válido ✅.
+
+## Módulo: Verificador + Mi perfil + entregas con doble control (2026-12-02)
+
+### Verificador (mesa de trabajo)
+- **admin/pages/VerificacionesAdmin.tsx**: bandeja en cards y mesa de trabajo en dos columnas desde `xl` (1280px); por debajo se conserva el modal. Orden por defecto del más antiguo al más reciente, con selector para invertir. SLA visual: normal, ámbar desde 24 h y rojo desde 48 h; badge de pendientes; skeletons y estados vacíos.
+- Al decidir, avance automático al siguiente expediente del filtro actual, toast de confirmación y aviso en el panel; el scroll vuelve al inicio al cambiar de caso.
+- Motivos rápidos de rechazo/subsanación que rellenan el campo de motivo.
+- **i18n** (admin.json ES/EN): claves de cola, orden, SLA, documentos, mesa vacía, motivos y aviso de siguiente expediente.
+
+### Mi perfil por rol
+- **Backend** (identity/auth/auth.controller.ts, auth.routes.ts): `GET /auth/me` devuelve `name`, `email`, `phone`, `vehicle_type`, `vehicle_plate` y permisos; nuevo `PUT /auth/me` con validación y auditoría. El login incluye los datos de perfil en `user`. Solo `domiciliario` puede editar su vehículo; el resto de roles lo gestiona admin/proveedor.
+- **Datos** (shared/lib/migrations.ts, DB/xupply_schema_postgresql.sql): columnas `vehicle_type` y `vehicle_plate` en `users`, con migración idempotente.
+- **Frontend** (identity/profile/pages/MyProfile.tsx, shared/context/AuthContext.tsx): `refreshUser()` para actualizar la sesión tras guardar. Variantes:
+  - gerente/proveedor: pestañas **Negocio** + **Mi cuenta** (datos de cuenta y contraseña).
+  - domiciliario: **Datos personales** + **Vehículo** + **Seguridad**.
+  - admin/verificador/técnico: **Cuenta** + **Rol/permisos** de solo lectura + **Seguridad**.
+- **Shell y navegación** (identity/profile/routes.tsx, AdminLayout, RestaurantLayout, SupplierLayout, DriverLayout, AjustesPage, HamburgerDrawer): `/mi-perfil` se renderiza dentro del shell del rol; se eliminó el botón Regresar duplicado y se conserva el del encabezado/shell. Etiquetas adaptadas: “Perfil del negocio”, “Mi perfil” y “Mi cuenta”.
+- **Perfil de negocio** (restaurants.controller.ts, suppliers.controller.ts): `updateMine` persiste `description`/`cover_url`; restaurantes también `category`.
+- **Nuevo usuario**: al guardar el negocio, gerente continúa a `/gestion/inventario` y proveedor a `/catalogo`.
+- **Contraseña**: reutiliza `/auth/change-password`; al cambiarla se cierra sesión y se muestra el aviso en `/login`.
+- **i18n** (identity.json y common.json ES/EN): títulos, pestañas, cuenta, vehículo, rol/permisos y seguridad.
+
+### Entregas con doble control (código)
+- **Backend** (deliveries.mutations.controller.ts): el domiciliario puede marcar `recibido`, `en_camino` y `llegando`; `entregado` sigue reservado a la confirmación con código (`POST /deliveries/:id/confirm`, gerente/admin). Se mantiene el bloqueo de `entregado` por `PATCH /status`.
+- **UI domiciliario** (DriverAssignedOrder.tsx, DeliveryActions.tsx): se retiró el formulario/escáner de confirmación propio; ahora muestra la llave de seguridad y el aviso de que el restaurante confirma. El admin puede abrir la confirmación desde Logística; el gerente la completa desde el detalle del pedido.
+- **UI restaurante** (OrderDetail.tsx, ConfirmDeliveryModal.tsx): entrada de código numérico de 4 dígitos; textos del modal orientados a “pide el código al domiciliario”. Se corrigieron acentos y claves faltantes en orders.json/deliveries.json ES/EN.
+- **Datos** (DB/xupply_schema_postgresql.sql, migrations.ts): `recibido` agregado al enum `delivery_status` y migración `ALTER TYPE ... ADD VALUE IF NOT EXISTS`.
+- Reemplaza el flujo anterior en el que el domiciliario confirmaba desde su vista (registro del 2026-12-01).
+
+### Verificación
+- `npm run build --prefix app/frontend` ✅ (`✓ built in 14.14s`).
+- `npm run build --prefix app/backend` ✅ (`tsc` sin errores).
+- Endpoints de perfil probados contra la BD local (`gerente`, `proveedor`, `domiciliario`) ✅.
+- Enum `delivery_status` probado en PostgreSQL 16.16 ✅.
+- Paridad de claves ES/EN: identity 284/284, common 208/208, orders 98/98, deliveries 175/175, admin 657/657 ✅.
+- Pendiente: validación visual en navegador por rol y hard refresh; QR del lado del restaurante queda como mejora futura (el flujo actual usa código de 4 dígitos).

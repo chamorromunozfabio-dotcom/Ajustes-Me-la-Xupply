@@ -6,7 +6,7 @@ import NotificationBell from './NotificationBell';
 import { IconGps, IconOrders, IconSettings } from './Icons';
 
 function sectionFromPath(pathname: string): string {
-  if (pathname.startsWith('/ajustes')) return 'ajustes';
+  if (pathname.startsWith('/ajustes') || pathname.startsWith('/mi-perfil')) return 'ajustes';
   return 'entrega';
 }
 

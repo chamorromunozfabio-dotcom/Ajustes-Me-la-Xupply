@@ -142,6 +142,9 @@
   "settings": {
     "title": "Settings & System",
     "profile": "Profile Settings",
+    "profile_business": "Business profile",
+    "profile_driver": "My profile",
+    "profile_platform": "My account",
     "alerts": "Alert Preferences",
     "terms": "Terms and Conditions",
     "order_sound_alerts": "Order sound alerts",

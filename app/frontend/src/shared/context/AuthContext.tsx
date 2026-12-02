@@ -36,6 +36,8 @@ interface AuthContextValue {
   login: (username: string, password: string) => Promise<void>;
   register: (data: RegisterData) => Promise<RegisterResult>;
   logout: () => void;
+  /** Recarga los datos del usuario autenticado sin cerrar sesión. */
+  refreshUser: () => Promise<void>;
   /** Recarga el inquilino (plan, nombre, logo) sin cerrar sesión. */
   refreshTenant: () => Promise<void>;
 }
@@ -129,6 +131,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     document.title = 'Xupply';
   };
 
+  const refreshUser = async () => {
+    const u = await api<User>('/auth/me');
+    setUser(u);
+  };
+
   const refreshTenant = async () => {
     const t = await api<TenantInfo>('/auth/tenant-info');
     setTenant(t);
@@ -136,7 +143,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, tenant, loading, login, register, logout, refreshTenant }}>
+    <AuthContext.Provider value={{ user, tenant, loading, login, register, logout, refreshUser, refreshTenant }}>
       {children}
     </AuthContext.Provider>
   );

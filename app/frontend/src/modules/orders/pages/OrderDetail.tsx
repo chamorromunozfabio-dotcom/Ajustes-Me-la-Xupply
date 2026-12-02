@@ -319,29 +319,9 @@ export default function OrderDetail() {
                     )}
                   </div>
                   {(latestDelivery.status === 'en_camino' || latestDelivery.status === 'llegando') && (
-                    <div style={{ marginTop: 12 }}>
-                      <label className="x-label" htmlFor="driver-confirm-code">{t('detail.confirm_code_label', { defaultValue: 'C?digo de entrega / QR' })}</label>
-                      <div className="ord-detail__confirm-row">
-                        <input
-                          id="driver-confirm-code"
-                          type="text"
-                          maxLength={8}
-                          value={securityKeyInput}
-                          onChange={(e) => setSecurityKeyInput(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
-                          placeholder={t('detail.code_placeholder', { defaultValue: 'Ej: 004B' })}
-                          className="x-input ord-detail__code-input"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => completeWithKey(latestDelivery.id)}
-                          disabled={verifyingKey || !securityKeyInput.trim()}
-                          className="x-btn x-btn--primary"
-                        >
-                          {verifyingKey ? t('detail.validating') : t('detail.confirm_delivery', { defaultValue: 'Confirmar entrega' })}
-                        </button>
-                      </div>
-                      {keyError && <p className="ord-detail__error">{keyError}</p>}
-                    </div>
+                    <p className="ord-detail__key-text" style={{ marginTop: 12 }}>
+                      {t('detail.awaiting_confirmation', { defaultValue: 'El restaurante confirmará la entrega con este código.' })}
+                    </p>
                   )}
                 </div>
               )}
@@ -365,9 +345,10 @@ export default function OrderDetail() {
                     <div className="ord-detail__confirm-row">
                       <input
                         type="text"
-                        maxLength={6}
+                        inputMode="numeric"
+                        maxLength={4}
                         value={securityKeyInput}
-                        onChange={(e) => setSecurityKeyInput(e.target.value.trim())}
+                        onChange={(e) => setSecurityKeyInput(e.target.value.replace(/\D/g, '').slice(0, 4))}
                         placeholder={t('detail.code_placeholder')}
                         className="x-input ord-detail__code-input"
                         aria-label={t('detail.code_placeholder')}

@@ -142,6 +142,9 @@
   "settings": {
     "title": "Configuración & Sistema",
     "profile": "Ajustes de Perfil",
+    "profile_business": "Perfil del negocio",
+    "profile_driver": "Mi perfil",
+    "profile_platform": "Mi cuenta",
     "alerts": "Preferencias de Alertas",
     "terms": "Términos y Condiciones",
     "order_sound_alerts": "Alertas sonoras de pedidos",

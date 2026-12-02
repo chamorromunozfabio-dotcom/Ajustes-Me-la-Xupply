@@ -442,7 +442,7 @@ export default function Deliveries({ focusMode = false }: { focusMode?: boolean 
       isDriver={isDriver}
       canManage={canManage}
       onStatusChange={changeStatus}
-      onConfirm={() => setConfirmModal(true)}
+      onConfirm={user?.role === 'admin' ? () => setConfirmModal(true) : undefined}
       onAssign={() => {
         setSelectedDriverId(selected.driver_id ? String(selected.driver_id) : '');
         setAssignModal(true);
@@ -680,7 +680,7 @@ export default function Deliveries({ focusMode = false }: { focusMode?: boolean 
         />
       )}
 
-      {/* Modal para confirmar entrega con código (Domiciliario) */}
+      {/* Modal para confirmar entrega con código (Admin; el gerente lo hace desde el detalle del pedido) */}
       {confirmModal && selected && (
         <ConfirmDeliveryModal
           orderCode={selected.order_code}

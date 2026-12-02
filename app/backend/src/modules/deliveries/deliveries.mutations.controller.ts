@@ -241,8 +241,8 @@ export async function updateStatus(req: Request, res: Response, next: NextFuncti
     const delivery = await query(`${deliverySelect()} WHERE d.id = $1${access.clause}`, [req.params.id, ...access.params]);
     if (!delivery.rowCount) return res.status(404).json({ error: 'Entrega no encontrada' });
     const del = delivery.rows[0];
-    if (user.role === 'domiciliario' && !['en_camino', 'llegando'].includes(status)) {
-      return res.status(403).json({ error: 'El domiciliario solo puede cambiar a en_camino o llegando' });
+    if (user.role === 'domiciliario' && !['recibido', 'en_camino', 'llegando'].includes(status)) {
+      return res.status(403).json({ error: 'El domiciliario solo puede cambiar a recibido, en_camino o llegando' });
     }
     if (user.role === 'gerente' && status !== 'fallido') {
       return res.status(403).json({ error: 'El restaurante solo puede reportar la entrega como fallida' });

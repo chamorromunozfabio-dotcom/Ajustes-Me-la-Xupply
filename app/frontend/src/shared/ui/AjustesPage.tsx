@@ -54,6 +54,11 @@ export default function AjustesPage() {
   const canTrack = isSupplier || isDomiciliario;
   // Back office, gerente, proveedor y domiciliario usan sus propios shells; aquí solo configuración.
   const showModules = !hasAdminAccess(user) && user?.role !== 'gerente' && !isSupplier && !isDomiciliario;
+  const profileLabel = isOwner
+    ? t('settings.profile_business')
+    : isDomiciliario
+      ? t('settings.profile_driver')
+      : t('settings.profile_platform');
 
   const linkClass =
     'flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 font-medium transition text-xs sm:text-sm dark:text-slate-200 dark:hover:bg-slate-800';
@@ -220,7 +225,7 @@ export default function AjustesPage() {
           <Link to="/mi-perfil" className={linkClass}>
             <span className="flex items-center gap-3">
               <IconSettings className="w-4 h-4 text-slate-500" />
-              <span>{t('settings.profile')}</span>
+              <span>{profileLabel}</span>
             </span>
           </Link>
 

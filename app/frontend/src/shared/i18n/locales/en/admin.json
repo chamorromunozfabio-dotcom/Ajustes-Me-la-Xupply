@@ -373,7 +373,8 @@
     "notice": {
       "approved": "Account approved: it can now sign in.",
       "rejected": "Request rejected and applicant notified.",
-      "correction": "Correction requested and applicant notified."
+      "correction": "Correction requested and applicant notified.",
+      "next": "Decision saved. Next case loaded."
     },
     "status": {
       "pending": "Pending",
@@ -394,9 +395,15 @@
       "all": "All"
     },
     "search_placeholder": "Search by name, NIT or email…",
+    "queue_badge": "{{count}} pending",
+    "sort": {
+      "label": "Sort requests",
+      "oldest": "Oldest first",
+      "newest": "Newest first"
+    },
     "list": {
       "title": "Requests ({{count}})",
-      "hint": "Click a row to review the case file",
+      "hint": "Select a request to review the case file",
       "empty": "There are no requests in this status.",
       "empty_search": "Try another search.",
       "empty_initial": "When someone signs up, they will appear here.",
@@ -406,7 +413,12 @@
       "submitted": "Submitted",
       "waiting": "Waiting",
       "no_email": "No email",
-      "no_city": "No city"
+      "no_city": "No city",
+      "documents_count": "{{count}}/3 docs"
+    },
+    "workspace": {
+      "empty_title": "Select a request",
+      "empty_text": "Choose a case from the inbox to review it here without losing context."
     },
     "detail": {
       "identity_line": "NIT {{nit}} · {{city}} · {{category}}",
@@ -438,6 +450,7 @@
     "decision": {
       "title": "Verification decision",
       "placeholder": "Reason or notes (required when rejecting or requesting corrections)…",
+      "quick_reasons": "Quick reasons",
       "confirm_approve": "Confirm approval? The account will be able to sign in immediately.",
       "confirm_reject": "Confirm rejection? The applicant will receive the reason by email.",
       "confirm_correction": "Confirm requesting corrections? The applicant will receive the link to upload documents again.",
@@ -448,6 +461,18 @@
       "approve": "Approve",
       "request_correction": "Request correction",
       "reject": "Reject"
+    },
+    "reasons": {
+      "reject": {
+        "illegible": "The document is illegible or incomplete.",
+        "expired": "The Chamber of Commerce certificate is expired.",
+        "mismatch": "The RUT data does not match the registered information."
+      },
+      "correction": {
+        "rut": "Attach an updated, legible RUT.",
+        "chamber": "Attach a current Chamber of Commerce certificate.",
+        "id": "Attach the legal representative's ID (both sides)."
+      }
     },
     "note": {
       "title": "Internal note (not sent to the applicant)",

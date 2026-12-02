@@ -13,7 +13,7 @@ function IconShield({ className }: { className?: string }) {
   );
 }
 
-export default function AdminLayout() {
+export default function AdminLayout({ children }: { children?: React.ReactNode }) {
   const { user } = useAuth();
   const { t } = useLanguage();
   const navigate = useNavigate();
@@ -113,7 +113,7 @@ export default function AdminLayout() {
             </button>
           </div>
         )}
-        <Outlet />
+        {children ?? <Outlet />}
       </main>
     </div>
   );

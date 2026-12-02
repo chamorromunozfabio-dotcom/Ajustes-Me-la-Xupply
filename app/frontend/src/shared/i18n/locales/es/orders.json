@@ -86,7 +86,12 @@
     "schedule_optional": "Fecha y hora estimada (opcional):",
     "save_assign": "Asignar Domiciliario y Guardar",
     "order_updated": "Pedido actualizado → {{status}}",
-    "delivery_created": "Entrega creada y asignada al domiciliario exitosamente"
+    "delivery_created": "Entrega creada y asignada al domiciliario exitosamente",
+    "mark_received": "Marcar recibido",
+    "start_trip": "Iniciar viaje",
+    "code_placeholder": "Ej: 4821",
+    "awaiting_confirmation": "El restaurante confirmará la entrega con este código.",
+    "delivery_updated": "Estado de entrega actualizado"
   },
   "status": {
     "nuevo": "Nuevo",

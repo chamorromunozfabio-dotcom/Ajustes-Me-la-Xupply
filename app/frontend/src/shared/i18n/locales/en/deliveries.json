@@ -190,13 +190,14 @@
   },
   "confirm": {
     "title": "Confirm delivery {{code}}",
-    "hint_before": "Ask the customer/restaurant for the ",
+    "hint_before": "Ask the driver for the ",
     "hint_emphasis": "4-digit confirmation code",
-    "hint_after": " generated for this order:",
+    "hint_after": " before completing the delivery:",
     "code_label": "Confirmation code",
-    "code_placeholder": "E.g. 004B",
+    "code_placeholder": "e.g. 4821",
     "submit": "Validate and complete delivery",
-    "qr_hint": "If the customer shows a QR, scan it with your phone camera and enter the code here.",
+    "awaiting_restaurant": "The restaurant will confirm the delivery with this code. Keep the key visible.",
+    "qr_hint": "If the driver shows you a QR, scan it with the camera and enter the code here.",
     "scan_qr": "Scan QR",
     "stop_scan": "Stop camera",
     "qr_unsupported": "Your browser does not support QR scanning. Enter the code manually."

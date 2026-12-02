@@ -1,13 +1,14 @@
 import { Router } from 'express';
 import { authRequired, roleRequired } from '../../../shared/middleware/auth';
 import { loginLimiter, registerLimiter } from './auth.service';
-import { register, login, me, roles, tenantInfo, subscriptionPlan, logout, changePassword, notifyMe } from './auth.controller';
+import { register, login, me, updateMe, roles, tenantInfo, subscriptionPlan, logout, changePassword, notifyMe } from './auth.controller';
 
 const router = Router();
 
 router.post('/register', registerLimiter, register);
 router.post('/login', loginLimiter, login);
 router.get('/me', authRequired, me);
+router.put('/me', authRequired, updateMe);
 router.get('/roles', authRequired, roles);
 router.get('/tenant-info', authRequired, tenantInfo);
 router.post('/subscription-plan', authRequired, roleRequired('admin'), subscriptionPlan);

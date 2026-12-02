@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, KeyRound, MapPin, Play, UserRoundPlus } from 'lucide-react';
+import { CheckCircle2, KeyRound, Play, UserRoundPlus } from 'lucide-react';
 import { Delivery } from '../../../shared/types';
 
 export default function DeliveryActions({
@@ -14,7 +14,7 @@ export default function DeliveryActions({
   isDriver: boolean;
   canManage: boolean;
   onStatusChange: (id: number, status: string) => void;
-  onConfirm: () => void;
+  onConfirm?: () => void;
   onAssign: () => void;
 }) {
   const { t } = useTranslation('deliveries');
@@ -50,12 +50,13 @@ export default function DeliveryActions({
               <Play aria-hidden="true" /> {t('actions.start_trip')}
             </button>
           )}
-          {(selected.status === 'en_camino' || selected.status === 'llegando') && (
-            <button type="button" onClick={onConfirm} className="dlv-actions__btn dlv-actions__btn--done">
-              <CheckCircle2 aria-hidden="true" /> {t('actions.confirm_with_code')}
-            </button>
-          )}
         </>
+      )}
+
+      {onConfirm && (selected.status === 'en_camino' || selected.status === 'llegando') && (
+        <button type="button" onClick={onConfirm} className="dlv-actions__btn dlv-actions__btn--done">
+          <CheckCircle2 aria-hidden="true" /> {t('actions.confirm_with_code')}
+        </button>
       )}
 
       {canManage && (

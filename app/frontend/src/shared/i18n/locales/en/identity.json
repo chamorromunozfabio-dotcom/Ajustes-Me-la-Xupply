@@ -221,15 +221,37 @@
   },
   "profile": {
     "loading": "Loading profile...",
+    "loadError": "Could not load your profile.",
     "updated": "Profile updated successfully.",
+    "accountUpdated": "Account details updated.",
+    "vehicleUpdated": "Vehicle updated.",
+    "nameRequired": "Name is required.",
     "welcomeTitle": "Welcome to Xupply!",
-    "welcomeText": "You've created your account successfully. Now complete your business information so others can find you. When you save, we'll take you to set up your inventory.",
-    "title": "Business Profile",
-    "subtitle": "Customize the public information for your {{type}}.",
+    "welcomeText": "You've created your account successfully. Now complete your business information so others can find you.",
+    "title": {
+      "business": "Business Profile",
+      "driver": "My profile",
+      "platform": "My account"
+    },
+    "subtitle": {
+      "business": "Customize the public information for your {{type}}.",
+      "driver": "Your personal details, your vehicle and your account security.",
+      "platform": "Your account, your role and the permissions assigned in Xupply."
+    },
     "type": {
       "supplier": "wholesale business",
       "restaurant": "restaurant"
     },
+    "tabs": {
+      "business": "Business",
+      "account": "My account",
+      "personal": "Personal details",
+      "vehicle": "Vehicle",
+      "role": "Role & permissions",
+      "security": "Security"
+    },
+    "businessSection": "Business information",
+    "businessHint": "This information is visible to other users on the platform.",
     "businessName": "Business Name *",
     "nit": "Tax ID or Document",
     "phone": "Phone",
@@ -241,8 +263,48 @@
     "descriptionPlaceholder": "A brief description of your business...",
     "logoUrl": "Logo URL",
     "coverUrl": "Cover Image URL",
+    "accountSection": "Account details",
+    "accountHint": "This information identifies your user and is not published on the business profile.",
+    "fullName": "Full name *",
+    "username": "Username",
+    "emailLabel": "Email address",
+    "phoneLabel": "Phone",
+    "saveAccount": "Save details",
+    "vehicleSection": "Delivery vehicle",
+    "vehicleHint": "If your supplier manages the assignment, they can also update this information.",
+    "vehicleType": "Vehicle type",
+    "vehiclePlate": "Vehicle plate",
+    "vehiclePlatePlaceholder": "E.g.: ABC-123",
+    "vehicleNone": "No vehicle assigned",
+    "vehicleMoto": "Motorcycle",
+    "vehicleCamion": "Truck",
+    "vehicleFurgon": "Van",
+    "vehicleCamioneta": "Pickup truck",
+    "saveVehicle": "Save vehicle",
+    "roleSection": {
+      "title": "Role & permissions",
+      "hint": "An administrator assigns the role and permissions. They are shown here for reference.",
+      "assignedRole": "Assigned role",
+      "permissions": "Effective permissions",
+      "empty": "This role has no permissions assigned."
+    },
+    "security": {
+      "title": "Change password",
+      "hint": "Use at least 10 characters. For security, changing it will sign you out.",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm new password",
+      "submit": "Update password",
+      "saving": "Updating...",
+      "required": "Complete all three password fields.",
+      "tooShort": "The new password must be at least 10 characters long.",
+      "mismatch": "The passwords do not match.",
+      "changed": "Password updated. Please sign in again.",
+      "error": "Could not update the password."
+    },
     "saving": "Saving...",
-    "saveAndContinue": "Save and Continue to Inventory"
+    "saveAndContinue": "Save and Continue to Inventory",
+    "saveAndContinueCatalog": "Save and Continue to Catalog"
   },
   "verification": {
     "loadError": "Could not check the status.",

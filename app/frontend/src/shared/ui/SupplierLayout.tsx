@@ -9,7 +9,7 @@ import {
 } from './Icons';
 
 function sectionFromPath(pathname: string): string {
-  if (pathname.startsWith('/ajustes')) return 'ajustes';
+  if (pathname.startsWith('/ajustes') || pathname.startsWith('/mi-perfil')) return 'ajustes';
   if (
     pathname.startsWith('/catalogo') ||
     pathname.startsWith('/pedidos') ||

@@ -119,7 +119,7 @@
     "confirm_with_code": "Confirmar entrega",
     "assign_driver": "Asignar / cambiar domiciliario",
     "mark_received": "Marcar pedido recibido",
-    "scan_or_code": "Escanea el QR o ingresa el c?digo de seguridad"
+    "scan_or_code": "Escanea el QR o ingresa el código de seguridad"
   },
   "fleet": {
     "title": "Flota registrada ({{count}})",
@@ -190,15 +190,16 @@
   },
   "confirm": {
     "title": "Confirmar entrega {{code}}",
-    "hint_before": "Solicita al cliente/restaurante el ",
+    "hint_before": "Pide al domiciliario el ",
     "hint_emphasis": "código de confirmación de 4 dígitos",
-    "hint_after": " generado para este pedido:",
+    "hint_after": " antes de finalizar la entrega:",
     "code_label": "Código de confirmación",
-    "code_placeholder": "Ej: 004B",
+    "code_placeholder": "Ej: 4821",
     "submit": "Validar y finalizar entrega",
-    "qr_hint": "Si el cliente te muestra un QR, escan?alo con la c?mara de tu celular e ingresa el c?digo aqu?.",
+    "awaiting_restaurant": "El restaurante confirmará la entrega con este código. Mantén la llave visible.",
+    "qr_hint": "Si el domiciliario te muestra un QR, escanéalo con la cámara e ingresa el código aquí.",
     "scan_qr": "Escanear QR",
-    "stop_scan": "Detener c?mara",
-    "qr_unsupported": "Tu navegador no soporta escaneo QR. Ingresa el c?digo manualmente."
+    "stop_scan": "Detener cámara",
+    "qr_unsupported": "Tu navegador no soporta escaneo QR. Ingresa el código manualmente."
   }
 }

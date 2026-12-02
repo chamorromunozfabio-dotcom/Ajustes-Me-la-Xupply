@@ -66,6 +66,11 @@ export default function HamburgerDrawer({ isOpen, onClose }: HamburgerDrawerProp
   const isOwner = user?.role === 'gerente' || user?.role === 'proveedor_admin';
   const isRestaurant = !isSupplier && !isAdmin && (!!user?.restaurant_id || user?.role === 'gerente');
   const canTrack = isAdmin || isSupplier || isDomiciliario;
+  const profileLabel = isOwner
+    ? t('settings.profile_business')
+    : isDomiciliario
+      ? t('settings.profile_driver')
+      : t('settings.profile_platform');
 
   const linkItemClass =
     'flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 font-medium transition text-xs sm:text-sm dark:text-slate-200 dark:hover:bg-slate-800';
@@ -311,7 +316,7 @@ export default function HamburgerDrawer({ isOpen, onClose }: HamburgerDrawerProp
                 className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 font-medium transition text-left text-xs sm:text-sm dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 <IconSettings className="w-4 h-4 text-slate-500" />
-                <span>{t('settings.profile')}</span>
+                <span>{profileLabel}</span>
               </Link>
 
 

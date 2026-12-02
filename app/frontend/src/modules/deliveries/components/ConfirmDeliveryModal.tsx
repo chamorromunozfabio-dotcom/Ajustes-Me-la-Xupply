@@ -30,7 +30,7 @@ export default function ConfirmDeliveryModal({
             inputMode="numeric"
             maxLength={4}
             value={code}
-            onChange={(e) => onCodeChange(e.target.value)}
+            onChange={(e) => onCodeChange(e.target.value.replace(/\D/g, '').slice(0, 4))}
             placeholder={t('confirm.code_placeholder')}
             className="x-input dlv-modal__code"
             required
