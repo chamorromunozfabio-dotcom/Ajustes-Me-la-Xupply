@@ -304,6 +304,7 @@ pm run build --prefix app/frontend ✅.
 ### Entregas con doble control (código)
 - **Backend** (deliveries.mutations.controller.ts): el domiciliario puede marcar `recibido`, `en_camino` y `llegando`; `entregado` sigue reservado a la confirmación con código (`POST /deliveries/:id/confirm`, gerente/admin). Se mantiene el bloqueo de `entregado` por `PATCH /status`.
 - **UI domiciliario** (DriverAssignedOrder.tsx, DeliveryActions.tsx): se retiró el formulario/escáner de confirmación propio; ahora muestra la llave de seguridad y el aviso de que el restaurante confirma. El admin puede abrir la confirmación desde Logística; el gerente la completa desde el detalle del pedido.
+- **Acción de llegada** (DriverAssignedOrder.tsx, DeliveryActions.tsx): se agregó el botón “Estoy llegando al destino” para pasar de `en_camino` a `llegando`; el backend ya aceptaba el estado, pero la UI no ofrecía la acción.
 - **UI restaurante** (OrderDetail.tsx, ConfirmDeliveryModal.tsx): entrada de código numérico de 4 dígitos; textos del modal orientados a “pide el código al domiciliario”. Se corrigieron acentos y claves faltantes en orders.json/deliveries.json ES/EN.
 - **Datos** (DB/xupply_schema_postgresql.sql, migrations.ts): `recibido` agregado al enum `delivery_status` y migración `ALTER TYPE ... ADD VALUE IF NOT EXISTS`.
 - Reemplaza el flujo anterior en el que el domiciliario confirmaba desde su vista (registro del 2026-12-01).
@@ -314,4 +315,6 @@ pm run build --prefix app/frontend ✅.
 - Endpoints de perfil probados contra la BD local (`gerente`, `proveedor`, `domiciliario`) ✅.
 - Enum `delivery_status` probado en PostgreSQL 16.16 ✅.
 - Paridad de claves ES/EN: identity 284/284, common 208/208, orders 98/98, deliveries 175/175, admin 657/657 ✅.
+- Flujo de entrega probado por API (pedido #1 / entrega #3): domiciliario `recibido` → `en_camino` → `llegando`; intento de confirmación del domiciliario 403; confirmación del gerente con código 200 y entrega/pedido en `entregado` ✅.
+- `npm run build --prefix app/frontend` ✅ tras agregar la acción de llegada.
 - Pendiente: validación visual en navegador por rol y hard refresh; QR del lado del restaurante queda como mejora futura (el flujo actual usa código de 4 dígitos).

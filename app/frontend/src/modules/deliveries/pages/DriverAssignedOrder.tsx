@@ -112,6 +112,7 @@ export default function DriverAssignedOrder() {
           <div className="flex flex-wrap gap-2">
             {d.status === 'asignado' && <button type="button" disabled={busy==='recibido'} onClick={() => changeStatus('recibido')} className="x-btn x-btn--primary"><Play className="w-4 h-4" />{t('actions.mark_received', { ns: 'deliveries' })}</button>}
             {d.status === 'recibido' && <button type="button" disabled={busy==='en_camino'} onClick={() => changeStatus('en_camino')} className="x-btn x-btn--primary"><Play className="w-4 h-4" />{t('actions.start_trip', { ns: 'deliveries' })}</button>}
+            {d.status === 'en_camino' && <button type="button" disabled={busy==='llegando'} onClick={() => changeStatus('llegando')} className="x-btn"><MapPin className="w-4 h-4" />{t('actions.arriving', { ns: 'deliveries' })}</button>}
           </div>
 
           {(d.status === 'en_camino' || d.status === 'llegando') && (

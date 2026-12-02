@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, KeyRound, Play, UserRoundPlus } from 'lucide-react';
+import { CheckCircle2, KeyRound, MapPin, Play, UserRoundPlus } from 'lucide-react';
 import { Delivery } from '../../../shared/types';
 
 export default function DeliveryActions({
@@ -48,6 +48,15 @@ export default function DeliveryActions({
               className="dlv-actions__btn dlv-actions__btn--start"
             >
               <Play aria-hidden="true" /> {t('actions.start_trip')}
+            </button>
+          )}
+          {selected.status === 'en_camino' && (
+            <button
+              type="button"
+              onClick={() => onStatusChange(selected.id, 'llegando')}
+              className="dlv-actions__btn dlv-actions__btn--start"
+            >
+              <MapPin aria-hidden="true" /> {t('actions.arriving')}
             </button>
           )}
         </>
