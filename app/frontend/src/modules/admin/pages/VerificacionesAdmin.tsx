@@ -540,11 +540,53 @@ export default function VerificacionesAdmin() {
         </ul>
       </div>
 
-      {/* Decisión */}
-      {canDecide && (
-        <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-700">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            {t('verifications.decision.title')}
+      {/* Nota interna */}
+      <div className="rounded-xl border border-dashed border-slate-300 p-3 dark:border-slate-700">
+        <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          {t('verifications.note.title')}
+        </p>
+        <div className="mt-2 flex gap-2">
+          <input
+            value={note}
+            onChange={(event) => setNote(event.target.value)}
+            placeholder={t('verifications.note.placeholder')}
+            className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+          />
+          <button
+            type="button"
+            onClick={() => void addNote()}
+            disabled={saving || note.trim().length < 2}
+            className="rounded-xl bg-slate-800 px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-900 disabled:opacity-50 dark:bg-slate-700 dark:hover:bg-slate-600"
+          >
+            {t('common.save')}
+          </button>
+        </div>
+      </div>
+
+      {detailError && detail && (
+        <p className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-semibold text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300">
+          {detailError}
+        </p>
+      )}
+    </div>
+  ) : null;
+
+  // La decisión vive fuera del área con scroll para que los botones no se pierdan
+  // al revisar expedientes largos.
+  const decisionBox = canDecide && detail ? (
+    <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
+      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        {t('verifications.decision.title')}
+      </p>
+
+      {pendingDecision ? (
+        <div className="mt-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs dark:border-amber-500/40 dark:bg-amber-500/10">
+          <p className="font-bold text-amber-900 dark:text-amber-200">
+            {pendingDecision === 'aprobar'
+              ? t('verifications.decision.confirm_approve')
+              : pendingDecision === 'rechazar'
+              ? t('verifications.decision.confirm_reject')
+              : t('verifications.decision.confirm_correction')}
           </p>
           <textarea
             value={reason}
@@ -574,97 +616,67 @@ export default function VerificacionesAdmin() {
             </div>
           )}
 
-          {pendingDecision ? (
-            <div className="mt-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs dark:border-amber-500/40 dark:bg-amber-500/10">
-              <p className="font-bold text-amber-900 dark:text-amber-200">
-                {pendingDecision === 'aprobar'
-                  ? t('verifications.decision.confirm_approve')
-                  : pendingDecision === 'rechazar'
-                  ? t('verifications.decision.confirm_reject')
-                  : t('verifications.decision.confirm_correction')}
-              </p>
-              <div className="mt-2 flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => void submitDecision()}
-                  disabled={saving}
-                  className={`rounded-xl px-3 py-2 text-xs font-bold text-white transition disabled:opacity-60 ${
-                    pendingDecision === 'aprobar'
-                      ? 'bg-emerald-600 hover:bg-emerald-700'
-                      : pendingDecision === 'rechazar'
-                      ? 'bg-rose-600 hover:bg-rose-700'
-                      : 'bg-amber-600 hover:bg-amber-700'
-                  }`}
-                >
-                  {saving ? t('verifications.decision.saving') : t('verifications.decision.confirm')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPendingDecision(null)}
-                  disabled={saving}
-                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-600 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
-                >
-                  {t('common.cancel')}
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
-              <button
-                type="button"
-                onClick={() => setPendingDecision('aprobar')}
-                disabled={!detail.checks.documents_complete}
-                className="rounded-xl bg-emerald-600 py-2 text-xs font-bold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
-                title={detail.checks.documents_complete ? t('verifications.decision.approve_title') : t('verifications.decision.missing_documents_title')}
-              >
-                {t('verifications.decision.approve')}
-              </button>
-              <button
-                type="button"
-                onClick={() => setPendingDecision('subsanar')}
-                className="rounded-xl bg-amber-600 py-2 text-xs font-bold text-white transition hover:bg-amber-700"
-              >
-                {t('verifications.decision.request_correction')}
-              </button>
-              <button
-                type="button"
-                onClick={() => setPendingDecision('rechazar')}
-                className="rounded-xl bg-rose-600 py-2 text-xs font-bold text-white transition hover:bg-rose-700"
-              >
-                {t('verifications.decision.reject')}
-              </button>
-            </div>
+          {detailError && (
+            <p className="mt-2 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 font-semibold text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300">
+              {detailError}
+            </p>
           )}
-        </div>
-      )}
 
-      {/* Nota interna */}
-      <div className="rounded-xl border border-dashed border-slate-300 p-3 dark:border-slate-700">
-        <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          {t('verifications.note.title')}
-        </p>
-        <div className="mt-2 flex gap-2">
-          <input
-            value={note}
-            onChange={(event) => setNote(event.target.value)}
-            placeholder={t('verifications.note.placeholder')}
-            className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-          />
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => void submitDecision()}
+              disabled={saving}
+              className={`rounded-xl px-3 py-2 text-xs font-bold text-white transition disabled:opacity-60 ${
+                pendingDecision === 'aprobar'
+                  ? 'bg-emerald-600 hover:bg-emerald-700'
+                  : pendingDecision === 'rechazar'
+                  ? 'bg-rose-600 hover:bg-rose-700'
+                  : 'bg-amber-600 hover:bg-amber-700'
+              }`}
+            >
+              {saving ? t('verifications.decision.saving') : t('verifications.decision.confirm')}
+            </button>
+            <button
+              type="button"
+              onClick={() => setPendingDecision(null)}
+              disabled={saving}
+              className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-600 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
+            >
+              {t('common.cancel')}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
           <button
             type="button"
-            onClick={() => void addNote()}
-            disabled={saving || note.trim().length < 2}
-            className="rounded-xl bg-slate-800 px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-900 disabled:opacity-50 dark:bg-slate-700 dark:hover:bg-slate-600"
+            onClick={() => setPendingDecision('aprobar')}
+            disabled={!detail?.checks.documents_complete}
+            className="rounded-xl bg-emerald-600 py-2 text-xs font-bold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+            title={
+              detail?.checks.documents_complete
+                ? t('verifications.decision.approve_title')
+                : t('verifications.decision.missing_documents_title')
+            }
           >
-            {t('common.save')}
+            {t('verifications.decision.approve')}
+          </button>
+          <button
+            type="button"
+            onClick={() => setPendingDecision('subsanar')}
+            className="rounded-xl bg-amber-600 py-2 text-xs font-bold text-white transition hover:bg-amber-700"
+          >
+            {t('verifications.decision.request_correction')}
+          </button>
+          <button
+            type="button"
+            onClick={() => setPendingDecision('rechazar')}
+            className="rounded-xl bg-rose-600 py-2 text-xs font-bold text-white transition hover:bg-rose-700"
+          >
+            {t('verifications.decision.reject')}
           </button>
         </div>
-      </div>
-
-      {detailError && detail && (
-        <p className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-semibold text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300">
-          {detailError}
-        </p>
       )}
     </div>
   ) : null;
@@ -864,10 +876,10 @@ export default function VerificacionesAdmin() {
         {/* Expediente en escritorio (mesa de trabajo) */}
         {isWide && (
           <aside className="min-w-0">
-            <div ref={detailPanelRef} className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="sticky top-20 flex max-h-[calc(100dvh-16rem)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
               {selected ? (
                 <>
-                  <div className="mb-3 flex items-start justify-between gap-3 border-b border-slate-200 pb-3 dark:border-slate-800">
+                  <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 p-4 pb-3 dark:border-slate-800">
                     <div className="min-w-0">
                       <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                         {entityLabel(selected.entity_type)}
@@ -885,10 +897,20 @@ export default function VerificacionesAdmin() {
                       <IconClose className="h-4 w-4" />
                     </button>
                   </div>
-                  {detailBody}
+                  {decisionBox && (
+                    <div className="shrink-0 border-b border-slate-200 p-3 dark:border-slate-800">
+                      {decisionBox}
+                    </div>
+                  )}
+                  <div
+                    ref={detailPanelRef}
+                    className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4"
+                  >
+                    {detailBody}
+                  </div>
                 </>
               ) : (
-                <div className="flex min-h-[320px] flex-col items-center justify-center px-6 text-center">
+                <div className="flex min-h-[320px] flex-col items-center justify-center px-6 py-10 text-center">
                   <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500">
                     <IconDocument className="h-5 w-5" />
                   </span>
@@ -910,6 +932,7 @@ export default function VerificacionesAdmin() {
           title={`${entityLabel(selected.entity_type)} · ${selected.name}`}
           onClose={closeDetail}
           maxWidth="max-w-4xl"
+          footer={decisionBox}
         >
           {detailBody}
         </Modal>

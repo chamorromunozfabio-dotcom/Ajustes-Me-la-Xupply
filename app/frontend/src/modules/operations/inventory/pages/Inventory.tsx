@@ -228,7 +228,9 @@ export default function Inventory() {
               <label className="mb-1 block text-sm font-medium">{t('fields.cost_per_unit')}</label>
               <input type="number" step="0.01" value={form.cost_per_unit} onChange={set('cost_per_unit')} className={input} />
             </div>
-            <button className="w-full rounded bg-brand py-2 text-white">{t('save')}</button>
+            <div className="x-form-actions">
+              <button className="w-full rounded bg-brand py-2 text-white">{t('save')}</button>
+            </div>
           </form>
         </Modal>
       )}

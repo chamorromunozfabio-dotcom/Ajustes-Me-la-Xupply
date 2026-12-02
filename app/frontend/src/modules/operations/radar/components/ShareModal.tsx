@@ -101,13 +101,15 @@ export function ShareModal({ ...props }: Props) {
               {t('share_modal.privacy')}
             </div>
 
-            <button
-              onClick={createShare}
-              disabled={busy || !shareForm.supplier_id || (shareForm.scope === 'categoria' && !shareForm.category)}
-              className="w-full rounded-xl bg-brand py-2.5 text-sm font-bold text-white hover:bg-brand-dark disabled:opacity-50 shadow transition active:scale-95"
-            >
-              {t('share_modal.submit')}
-            </button>
+            <div className="x-form-actions">
+              <button
+                onClick={createShare}
+                disabled={busy || !shareForm.supplier_id || (shareForm.scope === 'categoria' && !shareForm.category)}
+                className="w-full rounded-xl bg-brand py-2.5 text-sm font-bold text-white hover:bg-brand-dark disabled:opacity-50 shadow transition active:scale-95"
+              >
+                {t('share_modal.submit')}
+              </button>
+            </div>
           </div>
         </Modal>
       )}

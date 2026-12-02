@@ -206,7 +206,7 @@ export default function Register() {
 
   if (result) {
     return (
-      <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-50 px-4 py-10 dark:bg-[#0b1120]">
+      <div className="relative flex min-h-screen items-center justify-center overflow-clip bg-slate-50 px-4 py-10 dark:bg-[#0b1120]">
         <div className="absolute -top-40 -left-40 h-[600px] w-[600px] rounded-full bg-amber-300/30 blur-[120px] dark:bg-amber-500/10" />
         <div className="absolute -bottom-40 -right-40 h-[600px] w-[600px] rounded-full bg-emerald-300/30 blur-[120px] dark:bg-emerald-500/10" />
         <div className="relative z-10 w-full max-w-lg rounded-3xl border border-white/50 bg-white/85 p-8 text-center shadow-2xl backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/85">
@@ -266,7 +266,7 @@ export default function Register() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-50 px-4 py-8 dark:bg-[#0b1120]">
+    <div className="relative flex min-h-screen items-center justify-center overflow-clip bg-slate-50 px-4 py-8 dark:bg-[#0b1120]">
       <div className="pointer-events-none absolute -top-40 -left-40 h-[600px] w-[600px] rounded-full bg-sky-400/30 blur-[120px] dark:bg-sky-500/10" />
       <div className="pointer-events-none absolute -bottom-40 -right-40 h-[600px] w-[600px] rounded-full bg-emerald-400/30 blur-[120px] dark:bg-emerald-500/10" />
 
@@ -558,7 +558,7 @@ export default function Register() {
             </>
           )}
 
-          <div className="flex items-center gap-2 pt-1">
+          <div className="x-form-actions">
             {step > 0 && (
               <button
                 type="button"

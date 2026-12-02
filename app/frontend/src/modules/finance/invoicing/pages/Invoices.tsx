@@ -230,7 +230,9 @@ export default function Invoices() {
                 {t('invoices.modal.add_item')}
               </button>
             </div>
-            <button onClick={submit} className="w-full rounded bg-brand py-2 text-white">{t('invoices.modal.issue')}</button>
+            <div className="x-form-actions">
+              <button onClick={submit} className="w-full rounded bg-brand py-2 text-white">{t('invoices.modal.issue')}</button>
+            </div>
           </div>
         </Modal>
       )}
@@ -259,7 +261,7 @@ export default function Invoices() {
               </p>
             </div>
 
-            <div className="flex gap-3 justify-end pt-2">
+            <div className="x-form-actions">
               <button
                 onClick={() => {
                   setAnularId(null);

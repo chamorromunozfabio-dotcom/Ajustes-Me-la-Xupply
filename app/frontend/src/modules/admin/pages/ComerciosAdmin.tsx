@@ -282,7 +282,7 @@ export default function ComerciosAdmin() {
                 <input type="checkbox" name="is_main" defaultChecked={editItem?.is_main} id="is_main" value="true" />
                 <label htmlFor="is_main" className="text-sm">{t('stores.branches.is_main')}</label>
               </div>
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="x-form-actions">
                 <button type="button" onClick={() => { setShowModal(null); setEditItem(null); }} className="x-btn">{t('common.cancel')}</button>
                 <button type="submit" className="x-btn x-btn--primary">{t('common.save')}</button>
               </div>
@@ -417,7 +417,7 @@ export default function ComerciosAdmin() {
                 <input name="address" defaultValue={editItem?.address} className="x-input w-full" />
               </div>
             </div>
-            <div className="flex justify-end gap-2 pt-2">
+            <div className="x-form-actions">
               <button type="button" onClick={() => { setShowModal(null); setEditItem(null); }} className="x-btn">{t('common.cancel')}</button>
               <button type="submit" className="x-btn x-btn--primary">{t('common.save')}</button>
             </div>

@@ -36,14 +36,16 @@ export default function ConfirmDeliveryModal({
             required
           />
         </div>
-        <button
-          type="button"
-          onClick={onConfirm}
-          disabled={code.length < 4}
-          className="dlv-actions__btn dlv-actions__btn--done"
-        >
-          <CheckCircle2 aria-hidden="true" /> {t('confirm.submit')}
-        </button>
+        <div className="x-form-actions">
+          <button
+            type="button"
+            onClick={onConfirm}
+            disabled={code.length < 4}
+            className="dlv-actions__btn dlv-actions__btn--done"
+          >
+            <CheckCircle2 aria-hidden="true" /> {t('confirm.submit')}
+          </button>
+        </div>
       </div>
     </Modal>
   );

@@ -534,14 +534,16 @@ export default function OrderDetail() {
                 className="x-input"
               />
             </div>
-            <button
-              type="button"
-              onClick={createDelivery}
-              disabled={!deliveryForm.driver_id}
-              className="x-btn x-btn--primary x-btn--block ord-detail__modal-actions"
-            >
-              {t('detail.save_assign')}
-            </button>
+            <div className="x-form-actions">
+              <button
+                type="button"
+                onClick={createDelivery}
+                disabled={!deliveryForm.driver_id}
+                className="x-btn x-btn--primary x-btn--block ord-detail__modal-actions"
+              >
+                {t('detail.save_assign')}
+              </button>
+            </div>
           </div>
         </Modal>
       )}

@@ -15,7 +15,7 @@ const inputClass =
 const labelClass =
   'mb-1.5 block text-xs font-bold uppercase text-slate-700 dark:text-slate-300';
 const cardClass =
-  'overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900';
+  'overflow-clip rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900';
 const cardHeaderClass =
   'border-b border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-800/50 sm:p-6';
 const cardTitleClass = 'text-lg font-black text-slate-900 dark:text-white';
@@ -299,7 +299,7 @@ export default function MyProfile() {
             />
           </div>
         </div>
-        <div className="flex justify-end border-t border-slate-200 pt-5 dark:border-slate-800">
+        <div className="x-form-actions">
           <button type="submit" disabled={changingPassword} className={primaryButtonClass}>
             {changingPassword ? t('profile.security.saving') : t('profile.security.submit')}
           </button>
@@ -470,7 +470,7 @@ export default function MyProfile() {
                     />
                   </div>
                 </div>
-                <div className="flex justify-end border-t border-slate-200 pt-5 dark:border-slate-800">
+                <div className="x-form-actions">
                   <button type="submit" disabled={savingBusiness} className={primaryButtonClass}>
                     {savingBusiness
                       ? t('profile.saving')
@@ -540,7 +540,7 @@ export default function MyProfile() {
                       />
                     </div>
                   </div>
-                  <div className="flex justify-end border-t border-slate-200 pt-5 dark:border-slate-800">
+                  <div className="x-form-actions">
                     <button type="submit" disabled={savingAccount} className={primaryButtonClass}>
                       {savingAccount ? t('profile.saving') : t('profile.saveAccount')}
                     </button>
@@ -596,7 +596,7 @@ export default function MyProfile() {
                     />
                   </div>
                 </div>
-                <div className="flex justify-end border-t border-slate-200 pt-5 dark:border-slate-800">
+                <div className="x-form-actions">
                   <button type="submit" disabled={savingVehicle} className={primaryButtonClass}>
                     {savingVehicle ? t('profile.saving') : t('profile.saveVehicle')}
                   </button>

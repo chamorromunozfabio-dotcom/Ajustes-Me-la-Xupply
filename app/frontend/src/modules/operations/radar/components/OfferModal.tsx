@@ -84,13 +84,15 @@ export function OfferModal({ ...props }: Props) {
                 </div>
               )}
 
-              <button
-                onClick={sendOffer}
-                disabled={busy || !offerForm.offered_qty || !offerForm.offered_price}
-                className="w-full rounded-xl bg-emerald-600 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 disabled:opacity-50 shadow transition active:scale-95"
-              >
-                {t('offer_modal.submit')}
-              </button>
+              <div className="x-form-actions">
+                <button
+                  onClick={sendOffer}
+                  disabled={busy || !offerForm.offered_qty || !offerForm.offered_price}
+                  className="w-full rounded-xl bg-emerald-600 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 disabled:opacity-50 shadow transition active:scale-95"
+                >
+                  {t('offer_modal.submit')}
+                </button>
+              </div>
             </div>
           </Modal>
         )}

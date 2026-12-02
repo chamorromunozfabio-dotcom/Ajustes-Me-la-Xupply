@@ -203,7 +203,7 @@ export default function CookieConsent() {
               />
             </div>
 
-            <div className="flex justify-end gap-3 pt-4">
+            <div className="x-form-actions">
               <button
                 onClick={acceptAll}
                 className="rounded border border-gray-300 bg-white px-4 py-2 font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"

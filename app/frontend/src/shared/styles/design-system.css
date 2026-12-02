@@ -248,6 +248,52 @@
   color: var(--x-muted);
 }
 
+/* Barra de acciones de formularios: se queda visible mientras se hace scroll. */
+.x-form-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--x-border);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 18px 32px -24px rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(10px);
+}
+
+.dark .x-form-actions {
+  background: rgba(15, 23, 42, 0.94);
+  box-shadow: 0 18px 32px -24px rgba(0, 0, 0, 0.8);
+}
+
+.x-form-actions--split {
+  justify-content: space-between;
+}
+
+@media (max-width: 639px) {
+  .x-form-actions {
+    padding: 10px 12px;
+    /* Respeta el área segura del dispositivo (isla dinámica / indicador). */
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  .x-form-actions > .x-btn,
+  .x-form-actions > button {
+    flex: 1 1 auto;
+  }
+
+  /* En los shells móviles la barra flota por encima del dock inferior. */
+  body:has(.x-shell-bottomnav) .x-shell-main .x-form-actions {
+    bottom: 5.5rem;
+  }
+}
+
 /* ---------- Estados y badges ---------- */
 
 .x-badge {

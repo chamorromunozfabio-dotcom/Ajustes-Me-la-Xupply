@@ -318,3 +318,25 @@ pm run build --prefix app/frontend ✅.
 - Flujo de entrega probado por API (pedido #1 / entrega #3): domiciliario `recibido` → `en_camino` → `llegando`; intento de confirmación del domiciliario 403; confirmación del gerente con código 200 y entrega/pedido en `entregado` ✅.
 - `npm run build --prefix app/frontend` ✅ tras agregar la acción de llegada.
 - Pendiente: validación visual en navegador por rol y hard refresh; QR del lado del restaurante queda como mejora futura (el flujo actual usa código de 4 dígitos).
+
+---
+
+## Módulo: Botones de acción fijos al hacer scroll + verificaciones (2026-12-02)
+
+### Barra de acciones fija en formularios (`.x-form-actions`)
+- **shared/styles/design-system.css**: nueva clase `.x-form-actions` (`position: sticky; bottom: 0`, fondo translúcido con blur, borde, radio, `z-index: 20`), variante `.x-form-actions--split` (`justify-content: space-between`) y ajustes móviles: botones repartidos (`flex: 1 1 auto`), `padding-bottom` con `env(safe-area-inset-bottom)` y elevación sobre `.x-shell-bottomnav` (`bottom: 5.5rem`). Variante oscura con fondo `rgba(15,23,42,0.94)`.
+- Pies de formulario reemplazados por `.x-form-actions` en: `MyProfile` (4 formularios), `Register`, `Catalog` (modal producto y modal de personalización), `Inventory`, `ComerciosAdmin` (2), `RolesAdmin` (form de rol y modal de permisos, este último con `--split`), `UserFormModal`, `TeamUserFormModal`, `OrderDetail` (modal de asignación), `NewVehicleModal`, `AssignDriverModal`, `AssignVehicleModal`, `ConfirmDeliveryModal`, `Invoices` (crear factura y anular), `Accounting`, `OfferModal`, `ShareModal` y `CookieConsent` (modal de preferencias).
+- Tarjetas largas con `overflow-hidden` cambiadas a `overflow-clip` (MyProfile, contenedor de Register) para no romper el `position: sticky`.
+
+### Verificaciones: botones de decisión siempre visibles
+- **Problema**: “Aprobar / Pedir corrección / Rechazar” estaban al final del expediente y el panel con scroll los dejaba fuera de pantalla.
+- **admin/pages/VerificacionesAdmin.tsx**: la sección de decisión salió del área con scroll. En escritorio queda fija bajo el encabezado del expediente; en móvil queda como pie fijo del modal. Al elegir una acción, el motivo + motivos rápidos + Confirmar/Cancelar se expanden en el mismo lugar y el error de guardado se muestra allí; el panel usa `max-h-[calc(100dvh-16rem)]` para caber en la pantalla sin cortarse.
+- **shared/ui/Modal.tsx**: nueva prop opcional `footer` (acciones fijas al pie del modal; el contenido central es lo único que hace scroll). Los modales existentes sin `footer` no cambian su comportamiento.
+
+### Verificación
+- `npm run build --prefix app/frontend` ✅ (`✓ built in 13.13s`).
+- Validado con Chrome headless:
+  - Escritorio 1440×904: los tres botones de decisión visibles al abrir el expediente y fijos al desplazar el contenido; flujo de rechazo (motivo + motivos rápidos + confirmar) visible sin scroll.
+  - Móvil 390×740: botones fijos al pie del modal mientras el contenido se desplaza.
+  - Sticky de `.x-form-actions` validado antes en Mi perfil (claro/oscuro), modal de personalización del catálogo y registro en móvil.
+- Sin cambios de backend ni de datos; sin commit (pendiente si se solicita).

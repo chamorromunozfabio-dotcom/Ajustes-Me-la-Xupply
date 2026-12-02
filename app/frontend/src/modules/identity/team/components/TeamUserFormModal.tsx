@@ -156,7 +156,7 @@ export default function TeamUserFormModal({
           </div>
         )}
 
-        <div className="flex gap-2 pt-3 border-t border-slate-200">
+        <div className="x-form-actions">
           <button
             type="submit"
             className="x-btn x-btn--primary flex-1 justify-center"

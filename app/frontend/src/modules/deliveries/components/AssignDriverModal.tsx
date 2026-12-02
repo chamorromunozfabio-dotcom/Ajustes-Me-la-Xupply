@@ -77,15 +77,17 @@ export default function AssignDriverModal({
           ) : null}
         </div>
 
-        <button
-          type="button"
-          onClick={onAssign}
-          disabled={!selectedDriverId || !selectedVehicleId || Boolean(assignmentLoadError)}
-          className="x-btn x-btn--primary x-btn--block"
-        >
-          <UserRoundPlus aria-hidden="true" className="w-3.5 h-3.5" />
-          {t('assign.submit')}
-        </button>
+        <div className="x-form-actions">
+          <button
+            type="button"
+            onClick={onAssign}
+            disabled={!selectedDriverId || !selectedVehicleId || Boolean(assignmentLoadError)}
+            className="x-btn x-btn--primary x-btn--block"
+          >
+            <UserRoundPlus aria-hidden="true" className="w-3.5 h-3.5" />
+            {t('assign.submit')}
+          </button>
+        </div>
       </div>
     </Modal>
   );

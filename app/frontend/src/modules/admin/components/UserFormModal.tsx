@@ -166,7 +166,7 @@ export default function UserFormModal({
           </div>
         </div>
 
-        <div className="flex justify-end gap-2 pt-2">
+        <div className="x-form-actions">
           <button type="button" onClick={onClose} className="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">{t('common.cancel')}</button>
           <button type="submit" className="px-4 py-2 text-sm font-bold text-white bg-brand hover:bg-brand-dark rounded-xl">
             {editingUser ? t('common.save_changes') : t('users.form.create_title')}

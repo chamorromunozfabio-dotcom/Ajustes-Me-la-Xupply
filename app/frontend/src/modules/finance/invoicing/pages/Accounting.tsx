@@ -143,7 +143,9 @@ export default function Accounting() {
                 </select>
               </div>
             </div>
-            <button onClick={submit} className="w-full rounded bg-brand py-2 text-white">{t('accounting.modal.save')}</button>
+            <div className="x-form-actions">
+              <button onClick={submit} className="w-full rounded bg-brand py-2 text-white">{t('accounting.modal.save')}</button>
+            </div>
           </div>
         </Modal>
       )}

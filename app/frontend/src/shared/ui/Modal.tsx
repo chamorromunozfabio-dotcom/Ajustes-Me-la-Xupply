@@ -13,12 +13,15 @@ export default function Modal({
   title,
   onClose,
   children,
+  footer,
   maxWidth = 'max-w-lg',
   zIndex = 99999,
 }: {
   title: string;
   onClose: () => void;
   children: ReactNode;
+  /** Acciones fijas al pie del modal; el contenido central es el único que hace scroll. */
+  footer?: ReactNode;
   maxWidth?: string;
   zIndex?: number;
 }) {
@@ -73,7 +76,9 @@ export default function Modal({
       role="presentation"
     >
       <div
-        className={`relative max-h-[calc(100dvh-2rem)] w-full ${maxWidth} overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-2xl dark:border-slate-700 dark:bg-slate-900`}
+        className={`relative max-h-[calc(100dvh-2rem)] w-full ${maxWidth} rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:p-6 ${
+          footer ? 'flex flex-col overflow-hidden' : 'overflow-y-auto overscroll-contain'
+        }`}
         style={{ zIndex: zIndex + 1 }}
         onMouseDown={(e) => e.stopPropagation()}
         onClick={(e) => e.stopPropagation()}
@@ -82,7 +87,7 @@ export default function Modal({
         aria-labelledby={titleId}
         tabIndex={-1}
       >
-        <div className="mb-4 flex items-start justify-between gap-3 border-b border-slate-200 pb-3 dark:border-slate-800">
+        <div className="mb-4 flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 pb-3 dark:border-slate-800">
           <h3 id={titleId} className="text-lg font-bold text-slate-800 dark:text-white leading-snug pr-1">{title}</h3>
           <button
             type="button"
@@ -93,7 +98,14 @@ export default function Modal({
             <IconClose className="h-5 w-5" />
           </button>
         </div>
-        {children}
+        {footer ? (
+          <>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{children}</div>
+            <div className="mt-3 shrink-0">{footer}</div>
+          </>
+        ) : (
+          children
+        )}
       </div>
     </div>
   );

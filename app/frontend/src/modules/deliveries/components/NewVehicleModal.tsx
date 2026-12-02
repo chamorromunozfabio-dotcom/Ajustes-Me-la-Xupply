@@ -97,15 +97,17 @@ export default function NewVehicleModal({
           />
         </div>
 
-        <button
-          type="button"
-          onClick={onCreate}
-          disabled={!form.name.trim() || !form.plate.trim()}
-          className="x-btn x-btn--primary x-btn--block"
-        >
-          <Save aria-hidden="true" className="w-3.5 h-3.5" />
-          {t('vehicle.submit')}
-        </button>
+        <div className="x-form-actions">
+          <button
+            type="button"
+            onClick={onCreate}
+            disabled={!form.name.trim() || !form.plate.trim()}
+            className="x-btn x-btn--primary x-btn--block"
+          >
+            <Save aria-hidden="true" className="w-3.5 h-3.5" />
+            {t('vehicle.submit')}
+          </button>
+        </div>
       </div>
     </Modal>
   );

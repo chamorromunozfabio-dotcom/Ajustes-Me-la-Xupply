@@ -588,22 +588,24 @@ export default function Catalog() {
               );
             })()}
 
-            <div className="cat__modal-actions">
-              <button
-                type="button"
-                onClick={() => setCustomizingProduct(null)}
-                className="x-btn"
-              >
-                {t('cancel')}
-              </button>
-              <button
-                type="button"
-                onClick={handleAddCustomized}
-                className="x-btn x-btn--primary"
-              >
-                <ShoppingBasket aria-hidden="true" className="w-4 h-4" />
-                {t('add_customized')}
-              </button>
+            <div className="x-form-actions">
+              <div className="cat__modal-actions">
+                <button
+                  type="button"
+                  onClick={() => setCustomizingProduct(null)}
+                  className="x-btn"
+                >
+                  {t('cancel')}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleAddCustomized}
+                  className="x-btn x-btn--primary"
+                >
+                  <ShoppingBasket aria-hidden="true" className="w-4 h-4" />
+                  {t('add_customized')}
+                </button>
+              </div>
             </div>
           </div>
         </Modal>
@@ -674,9 +676,11 @@ export default function Catalog() {
                 <input type="number" step="0.01" min="0" value={form.stock_available} onChange={set('stock_available')} className={input} />
               </div>
             </div>
-            <button type="submit" className="x-btn x-btn--primary x-btn--block cat__submit">
-              {editing ? t('save_changes') : t('create_product')}
-            </button>
+            <div className="x-form-actions">
+              <button type="submit" className="x-btn x-btn--primary x-btn--block cat__submit">
+                {editing ? t('save_changes') : t('create_product')}
+              </button>
+            </div>
           </form>
         </Modal>
       )}

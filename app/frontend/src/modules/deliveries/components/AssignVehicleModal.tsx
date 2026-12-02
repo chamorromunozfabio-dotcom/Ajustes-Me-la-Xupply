@@ -54,10 +54,12 @@ export default function AssignVehicleModal({
           </select>
         </div>
 
-        <button type="button" onClick={onConfirm} className="x-btn x-btn--primary x-btn--block">
-          <Truck aria-hidden="true" className="w-3.5 h-3.5" />
-          {t('assign.confirm_vehicle')}
-        </button>
+        <div className="x-form-actions">
+          <button type="button" onClick={onConfirm} className="x-btn x-btn--primary x-btn--block">
+            <Truck aria-hidden="true" className="w-3.5 h-3.5" />
+            {t('assign.confirm_vehicle')}
+          </button>
+        </div>
       </div>
     </Modal>
   );

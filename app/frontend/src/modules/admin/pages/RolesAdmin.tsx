@@ -255,7 +255,7 @@ export default function RolesAdmin() {
                 className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm dark:text-white"
               />
             </div>
-            <div className="flex justify-end gap-2 pt-2">
+            <div className="x-form-actions">
               <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm font-semibold rounded-xl text-slate-600 hover:bg-slate-100">{t('common.cancel')}</button>
               <button type="submit" className="px-4 py-2 text-sm font-bold text-white bg-brand hover:bg-brand-dark rounded-xl">{t('common.save')}</button>
             </div>
@@ -295,7 +295,7 @@ export default function RolesAdmin() {
                   </div>
                 ))}
               </div>
-              <div className="flex justify-between items-center pt-4 border-t border-slate-200 dark:border-slate-700">
+              <div className="x-form-actions x-form-actions--split">
                 <p className="text-xs text-slate-500 font-bold">{t('roles.perms.selected_count', { count: rolePermissions.size })}</p>
                 <div className="flex gap-2">
                   <button onClick={() => setShowPermsModal(null)} className="px-4 py-2 text-sm font-semibold text-slate-600 rounded-xl hover:bg-slate-100">{t('common.cancel')}</button>
