@@ -340,3 +340,48 @@ pm run build --prefix app/frontend ✅.
   - Móvil 390×740: botones fijos al pie del modal mientras el contenido se desplaza.
   - Sticky de `.x-form-actions` validado antes en Mi perfil (claro/oscuro), modal de personalización del catálogo y registro en móvil.
 - Sin cambios de backend ni de datos; sin commit (pendiente si se solicita).
+
+---
+
+## Módulo: Cuenta, Ajustes y contenido técnico (2026-12-03)
+
+### Menú de cuenta único
+- **`shared/ui/AccountMenu.tsx`** *(nuevo)*: avatar con iniciales, nombre, rol y comercio; menú con **Mi cuenta** y **Cerrar Sesión**. Cierra al hacer clic fuera o con `Escape`; **Mi cuenta** apunta a `/admin/ajustes` para back office y a `/ajustes` para el resto.
+- **`Navbar.tsx`**: se eliminaron el botón de logout y el chip de usuario del header; ahora integra `AccountMenu` (con nombre visible en escritorio ancho). En Ajustes se usa la barra global también en móvil para que gerente/proveedor/domiciliario no muestren su cabecera de shell. Técnico excluido de los enlaces rápidos del navbar.
+- **`RestaurantLayout` / `SupplierLayout` / `DriverLayout`**: se retiró el tab/enlace **Ajustes** de la navegación duplicada y se agregó `AccountMenu` en la cabecera móvil. **`BottomNav`** ya no muestra el botón Menú/Ajustes y no se renderiza para técnico. **`Dashboard`** quitó el botón Ajustes; el acceso queda solo en el avatar.
+
+### Ajustes independiente y centrado
+- **`identity/profile/routes.tsx`**: `/ajustes` renderiza `AjustesPage` directo, sin `RestaurantLayout`, `SupplierLayout` ni `DriverLayout`; se eliminó `AjustesRoute` y los wrappers `RestaurantAjustesRoute`/`SupplierAjustesRoute` de `operations/restaurant/routes.tsx`.
+- **`admin/routes.tsx`**: `/admin/ajustes` sale del `AdminLayout` y se protege con `AdminAccessAllowed`; la página conserva solo la Navbar global y el contenedor centrado `max-w-3xl`.
+
+### Espacio de contenido del técnico
+- **`AdminLayout.tsx`**: para `tecnico` el rail muestra **Resumen**, **Landing**, **Aplicación** y **Guía de contenido**; los paths nuevos se agregaron a `rootPaths` para no mostrar "Regresar". Admin/verificador conservan su rail habitual.
+- **`admin/routes.tsx`**: rutas `/admin/contenido/resumen|landing|app|guia`; `/admin/contenido` redirige al técnico a `resumen` y para admin conserva el editor general. Los envoltorios `ContenidoLanding`/`ContenidoApp` fijan la superficie y ocultan el selector.
+- **`ContenidoAdmin.tsx`**: props `initialSurface` y `showSurfaceSwitcher`; la pestaña inicial corresponde a la superficie; el enlace **Ver landing** del encabezado solo se muestra en landing y apunta a `/landing`.
+- **`ContenidoResumen.tsx`** *(nuevo)*: estado de landing y app, contadores, checklist y acciones **Ver landing** (nueva pestaña `/landing`) y **Ver app** (modal con `ShellPreview` usando el contenido publicado). Sin botones de edición repetidos.
+- **`ContenidoGuia.tsx`** *(nuevo)*: flujo recomendado, buenas prácticas y límites del CMS; un solo enlace **Volver al resumen** y sin botones de edición.
+
+### Landing pública sin chrome de la app
+- **`public/landing/routes.tsx`**: nueva ruta `/landing`.
+- **`App.tsx`**: en `/landing` no se monta `ShellLayer`, Navbar, BottomNav ni el widget de IA y el `main` no aplica el ancho/padding del shell, de modo que la landing se ve como sitio público incluso con sesión iniciada.
+- **`shell/routes.tsx` / `AccessDenied.tsx`**: el técnico se redirige siempre a `/admin/contenido/resumen`.
+- **`Landing.css`**: `#fx` recibe `width: 100%; height: 100%`; elimina el desbordamiento horizontal de 15 px que producía el canvas al usar `window.innerWidth` con barra de scroll.
+
+### Responsive
+- **`ContentEditor.css`**: a ≤480 px el encabezado del mockup (`ShellPreview`) hace wrap y la navegación pasa a una segunda fila centrada, sin recortar marca ni acciones en el modal **Ver app**.
+
+### i18n
+- **`common.json` ES/EN**: claves `nav.admin_content_overview`, `nav.admin_content_landing`, `nav.admin_content_app`, `nav.admin_content_guide`.
+- **`admin.json` ES/EN**: textos de `content.hub.*` (estado, stats, checklist, vista previa) y `content.guide.*` (flujo, reglas, límites).
+- Solo se tradujo UI; nombres/roles/datos de la BD se siguen mostrando tal cual.
+
+### Verificación
+- `npm run build --prefix app/frontend` ✅ (`✓ built in 12.85s`).
+- Chrome headless 1440×900 y 390×844, ES/EN:
+  - Resumen: rail correcto y solo **Ver landing**/**Ver app** como acciones de contenido; modal abre, muestra `ShellPreview` y cierra con `Escape`.
+  - Guía: un único **Volver al resumen**, sin botones de edición.
+  - Editores: sin selector de superficie; **Ver landing** solo en landing; app sin enlace.
+  - Técnico: `/`, `/admin` y `/admin/contenido` terminan en `/admin/contenido/resumen`.
+  - Admin: `/admin/contenido` conserva el selector; `/admin/ajustes` y `/ajustes` sin rail.
+  - `/landing` carga en escritorio y móvil sin Navbar de la app; sin excepciones de consola.
+  - 0 px de desbordamiento horizontal en las vistas probadas.

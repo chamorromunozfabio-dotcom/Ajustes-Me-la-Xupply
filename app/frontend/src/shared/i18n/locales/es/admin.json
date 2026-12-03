@@ -816,6 +816,76 @@
       "supplierTagline": "Etiqueta para proveedor",
       "driverTagline": "Etiqueta para domiciliario",
       "restaurantTagline": "Etiqueta para restaurante"
+    },
+    "hub": {
+      "eyebrow": "Mini-CMS · Técnico",
+      "title": "Resumen de contenido",
+      "lead": "Consulta el estado de la landing y de la interfaz, y entra directo a editar lo que necesites.",
+      "error": "No se pudo cargar el estado del contenido.",
+      "retry": "Reintentar",
+      "landing": {
+        "title": "Landing pública",
+        "description": "Textos, portada, secciones, banners y noticias de la página pública.",
+        "view": "Ver landing"
+      },
+      "app": {
+        "title": "Interfaz de la app",
+        "description": "Marca, colores, etiquetas, elementos visibles y aviso global para todas las cuentas.",
+        "view": "Ver app",
+        "preview_title": "Vista de la app",
+        "preview_note": "Así se ve la app con la configuración publicada."
+      },
+      "status": {
+        "published": "Publicado",
+        "disabled": "Desactivado",
+        "unpublished": "Sin publicar",
+        "updated": "Actualizado {{date}}",
+        "never": "Sin fecha de actualización"
+      },
+      "stats": {
+        "surfaces": "Superficies editables",
+        "published": "Publicadas",
+        "pending": "Por publicar"
+      },
+      "checklist": {
+        "title": "Antes de publicar",
+        "item1": "Revisa la vista previa en escritorio y móvil.",
+        "item2": "Comprueba enlaces e imágenes externas.",
+        "item3": "Guarda los cambios y publica la superficie.",
+        "item4": "Abre la landing para confirmar el resultado."
+      }
+    },
+    "guide": {
+      "eyebrow": "Mini-CMS · Técnico",
+      "title": "Guía de contenido",
+      "lead": "Buenas prácticas para mantener la landing y la interfaz claras, consistentes y seguras.",
+      "back": "Volver al resumen",
+      "workflow": {
+        "title": "Flujo recomendado",
+        "step1Title": "Elige la superficie",
+        "step1Text": "Landing para el sitio público; Aplicación para la experiencia dentro de la plataforma.",
+        "step2Title": "Edita por secciones",
+        "step2Text": "Usa las pestañas del editor y revisa la vista previa mientras escribes.",
+        "step3Title": "Guarda y publica",
+        "step3Text": "Guardar conserva el borrador; publicar activa el contenido para todos los usuarios.",
+        "step4Title": "Verifica el resultado",
+        "step4Text": "Abre la landing o entra a la app con otra cuenta para confirmar los cambios."
+      },
+      "rules": {
+        "title": "Buenas prácticas",
+        "text1": "Usa textos breves y directos; la landing debe explicar el valor en pocos segundos.",
+        "text2": "Mantén una sola paleta y una tipografía coherente en todas las secciones.",
+        "text3": "Usa URLs públicas http(s) para imágenes y enlaces; el CMS no sube archivos.",
+        "text4": "Revisa el contenido en español e inglés antes de publicar.",
+        "text5": "No incluyas HTML, scripts ni datos personales en los campos de texto."
+      },
+      "limits": {
+        "title": "Qué no hace el CMS",
+        "text1": "No sube archivos: las imágenes se referencian por URL.",
+        "text2": "No cambia permisos, usuarios ni configuración del sistema.",
+        "text3": "No edita pedidos, inventario ni datos de negocio."
+      },
+      "footer": "Si el contenido cambia de fondo, actualiza también la guía de estilo del equipo."
     }
   }
 }

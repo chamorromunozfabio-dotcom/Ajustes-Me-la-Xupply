@@ -3,7 +3,8 @@ import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import NotificationBell from './NotificationBell';
-import { IconGps, IconOrders, IconSettings } from './Icons';
+import AccountMenu from './AccountMenu';
+import { IconGps, IconOrders } from './Icons';
 
 function sectionFromPath(pathname: string): string {
   if (pathname.startsWith('/ajustes') || pathname.startsWith('/mi-perfil')) return 'ajustes';
@@ -21,7 +22,6 @@ export default function DriverLayout({ children }: { children: React.ReactNode }
 
   const tabs = [
     { key: 'entrega', label: t('nav.my_route', 'Mi ruta'), to: '/repartidor', icon: IconGps, end: true },
-    { key: 'ajustes', label: t('nav.settings'), to: '/ajustes', icon: IconSettings },
   ] as const;
 
   const subnavMap: Record<string, Array<{ to: string; label: string; icon: any; end?: boolean }>> = {
@@ -59,6 +59,7 @@ export default function DriverLayout({ children }: { children: React.ReactNode }
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <NotificationBell />
+          <AccountMenu />
         </div>
       </div>
 

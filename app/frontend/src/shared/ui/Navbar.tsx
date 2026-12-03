@@ -1,33 +1,33 @@
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useShellContent } from '../context/ShellContext';
 import { shellLabel } from '../lib/shellContent';
 import { useLanguage } from '../context/LanguageContext';
 import NotificationBell from './NotificationBell';
-import { IconCart, IconLogout } from './Icons';
+import AccountMenu from './AccountMenu';
+import { IconCart } from './Icons';
 import { useCart } from '../context/CartContext';
 import Logo from './Logo';
-import { roleDisplayName } from '../lib/dbLabels';
 
 export default function Navbar() {
-  const { user, tenant, logout } = useAuth();
+  const { user, tenant } = useAuth();
   const shell = useShellContent();
   const label = (key: keyof typeof shell.labels, fallback: string) =>
     shellLabel(shell, key, fallback);
   const { t } = useLanguage();
-  const navigate = useNavigate();
   const location = useLocation();
-
-  const handleLogout = () => {
-    logout();
-    navigate('/login');
-  };
 
   const isSupplier = user?.role === 'proveedor_admin';
   const isDomiciliario = user?.role === 'domiciliario';
   const isAdmin = user?.role === 'admin';
   const isVerifier = user?.role === 'verificador';
+  const isTecnico = user?.role === 'tecnico';
   const isGerente = user?.role === 'gerente';
+  const isSettingsPage =
+    location.pathname === '/ajustes' || location.pathname === '/admin/ajustes';
+  // Gerente, proveedor y domiciliario traen su propia cabecera móvil con el menú de cuenta.
+  // En Ajustes usan la barra global para que la página quede limpia y centrada.
+  const hasMobileShellHeader = (isGerente || isSupplier || isDomiciliario) && !isSettingsPage;
   const { count: cartCount } = useCart();
 
   const brandName = tenant && tenant.name && tenant.type !== 'platform'
@@ -50,7 +50,7 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`x-shell-header hidden sm:block sticky top-0 z-30 text-white shadow-md transition-colors duration-300 ${
+        className={`x-shell-header ${hasMobileShellHeader ? 'hidden sm:block' : 'block'} sticky top-0 z-30 text-white shadow-md transition-colors duration-300 ${
           isSupplier
             ? 'bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 dark:from-emerald-950 dark:via-teal-950 dark:to-emerald-950 border-b border-emerald-500/30'
             : 'bg-gradient-to-r from-sky-700 via-sky-600 to-sky-700 dark:from-slate-900 dark:via-sky-950 dark:to-slate-900 border-b border-sky-500/20'
@@ -88,7 +88,7 @@ export default function Navbar() {
           {/* Accesos Rápidos Principales (Desktop) */}
           {/* El back office (admin/verificador/tecnico) se maneja solo desde
               el rail lateral de AdminLayout; no duplicamos sus enlaces aquí. */}
-          {shell.visibility.showTopNav && !isAdmin && !isVerifier && user?.role !== 'gerente' && !isSupplier && !isDomiciliario ? (
+          {shell.visibility.showTopNav && !isAdmin && !isVerifier && !isGerente && !isTecnico && !isSupplier && !isDomiciliario ? (
             <nav className="x-shell-nav hidden sm:flex items-center gap-1.5 bg-black/15 p-1 rounded-2xl border border-white/10 backdrop-blur-md">
             <Link to="/" className={linkClass('/')}>
               <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -175,29 +175,10 @@ export default function Navbar() {
             ) : null}
 
             {shell.visibility.showUserChip ? (
-              <div className="x-shell-user-chip hidden sm:flex items-center gap-2.5 bg-black/20 px-3 py-1.5 rounded-xl border border-white/10 max-w-[220px]">
-                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                <div className="min-w-0 text-right leading-tight">
-                  <p className="text-[11px] font-bold truncate text-white">
-                    {user?.name || user?.username}
-                  </p>
-                  <p className="text-[10px] text-white/70 capitalize truncate">
-                    {roleDisplayName(user?.role)}
-                  </p>
-                </div>
-              </div>
-            ) : null}
-
-            {shell.visibility.showLogout ? (
-              <button
-                onClick={handleLogout}
-                className="x-shell-icon-btn x-shell-logout shrink-0 flex items-center justify-center h-9 w-9 rounded-xl bg-rose-500/80 hover:bg-rose-600 active:scale-95 text-white transition border border-rose-400/50 cursor-pointer"
-                title={t('nav.logout')}
-                aria-label={t('nav.logout')}
-              >
-                <IconLogout className="w-4 h-4" />
-              </button>
-            ) : null}
+              <AccountMenu showName />
+            ) : (
+              <AccountMenu />
+            )}
           </div>
         </div>
       </header>

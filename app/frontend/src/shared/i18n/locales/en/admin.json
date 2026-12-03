@@ -816,6 +816,76 @@
       "supplierTagline": "Tagline for supplier",
       "driverTagline": "Tagline for driver",
       "restaurantTagline": "Tagline for restaurant"
+    },
+    "hub": {
+      "eyebrow": "Mini-CMS · Technical",
+      "title": "Content overview",
+      "lead": "Check the status of the landing page and the interface, then jump straight into editing.",
+      "error": "Could not load the content status.",
+      "retry": "Retry",
+      "landing": {
+        "title": "Public landing",
+        "description": "Text, hero, sections, banners and news for the public site.",
+        "view": "View landing"
+      },
+      "app": {
+        "title": "App interface",
+        "description": "Brand, colors, labels, visible elements and global notice for every account.",
+        "view": "View app",
+        "preview_title": "App preview",
+        "preview_note": "This is how the app looks with the published settings."
+      },
+      "status": {
+        "published": "Published",
+        "disabled": "Disabled",
+        "unpublished": "Not published",
+        "updated": "Updated {{date}}",
+        "never": "No update date"
+      },
+      "stats": {
+        "surfaces": "Editable surfaces",
+        "published": "Published",
+        "pending": "Pending"
+      },
+      "checklist": {
+        "title": "Before publishing",
+        "item1": "Review the preview on desktop and mobile.",
+        "item2": "Check external links and images.",
+        "item3": "Save your changes and publish the surface.",
+        "item4": "Open the landing page to confirm the result."
+      }
+    },
+    "guide": {
+      "eyebrow": "Mini-CMS · Technical",
+      "title": "Content guide",
+      "lead": "Best practices to keep the landing page and the interface clear, consistent and safe.",
+      "back": "Back to overview",
+      "workflow": {
+        "title": "Recommended workflow",
+        "step1Title": "Choose the surface",
+        "step1Text": "Landing for the public site; Application for the experience inside the platform.",
+        "step2Title": "Edit by section",
+        "step2Text": "Use the editor tabs and check the preview as you type.",
+        "step3Title": "Save and publish",
+        "step3Text": "Saving keeps the draft; publishing activates the content for every user.",
+        "step4Title": "Verify the result",
+        "step4Text": "Open the landing page or sign in with another account to confirm the changes."
+      },
+      "rules": {
+        "title": "Best practices",
+        "text1": "Use short, direct copy; the landing page should explain the value in seconds.",
+        "text2": "Keep a single palette and consistent typography across all sections.",
+        "text3": "Use public http(s) URLs for images and links; the CMS does not upload files.",
+        "text4": "Review the content in Spanish and English before publishing.",
+        "text5": "Do not include HTML, scripts or personal data in text fields."
+      },
+      "limits": {
+        "title": "What the CMS does not do",
+        "text1": "It does not upload files: images are referenced by URL.",
+        "text2": "It does not change permissions, users or system settings.",
+        "text3": "It does not edit orders, inventory or business data."
+      },
+      "footer": "If the content direction changes, update the team style guide as well."
     }
   }
 }

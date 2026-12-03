@@ -4,9 +4,10 @@ import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useLanguage } from '../context/LanguageContext';
 import NotificationBell from './NotificationBell';
+import AccountMenu from './AccountMenu';
 import {
   IconDashboard, IconCatalog, IconOrders, IconInventory,
-  IconGps, IconSuppliers, IconInvoice, IconAccounting, IconPlans, IconSettings, IconCart,
+  IconGps, IconSuppliers, IconInvoice, IconAccounting, IconPlans, IconCart,
 } from './Icons';
 
 function sectionFromPath(pathname: string): string {
@@ -30,7 +31,6 @@ export default function RestaurantLayout({ children }: { children: React.ReactNo
     { key: 'inicio', label: t('nav.home'), to: '/', icon: IconDashboard, end: true },
     { key: 'mercado', label: t('nav.market'), to: '/mercado/catalogo', icon: IconCatalog },
     { key: 'gestion', label: t('nav.management'), to: '/gestion/inventario', icon: IconInventory },
-    { key: 'ajustes', label: t('nav.settings'), to: '/ajustes', icon: IconSettings },
   ] as const;
 
   const subnavMap: Record<string, Array<{ to: string; label: string; icon: any }>> = {
@@ -89,6 +89,7 @@ export default function RestaurantLayout({ children }: { children: React.ReactNo
             )}
           </Link>
           <NotificationBell />
+          <AccountMenu />
         </div>
       </div>
 

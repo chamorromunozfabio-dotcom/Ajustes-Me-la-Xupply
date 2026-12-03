@@ -1,8 +1,14 @@
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import {
+  AppWindow,
+  ArrowLeft,
+  BookOpen,
+  Globe2,
+  LayoutDashboard,
+} from 'lucide-react';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
-import { IconDashboard, IconTeam, IconKey, IconDocument, IconSettings } from '../../../shared/ui/Icons';
+import { IconDashboard, IconTeam, IconKey, IconDocument } from '../../../shared/ui/Icons';
 import { hasAdminAccess, canManageContent, canVerifyAccounts } from '../../../shared/utils/permissions';
 
 function IconShield({ className }: { className?: string }) {
@@ -11,6 +17,13 @@ function IconShield({ className }: { className?: string }) {
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.956 11.956 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
     </svg>
   );
+}
+
+interface RailItem {
+  to: string;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+  end?: boolean;
 }
 
 export default function AdminLayout({ children }: { children?: React.ReactNode }) {
@@ -26,27 +39,47 @@ export default function AdminLayout({ children }: { children?: React.ReactNode }
   const canConfig = user?.role === 'admin' || !!user?.permissions?.includes('config');
   const canVerify = canVerifyAccounts(user);
   const canContent = canManageContent(user);
+  const isTechnician = user?.role === 'tecnico';
 
-  const navItems = [
-    ...(canConfig
-      ? [
-          { to: '/admin', label: t('nav.admin_activity'), end: true, icon: IconDashboard },
-          { to: '/admin/usuarios', label: t('nav.admin_users'), icon: IconTeam },
-          { to: '/admin/roles', label: t('nav.admin_roles'), icon: IconKey },
-          { to: '/admin/permisos', label: t('nav.admin_permissions'), icon: IconShield },
-          { to: '/admin/comercios', label: t('nav.admin_stores'), icon: IconTeam },
-        ]
-      : []),
-    ...(canVerify
-      ? [{ to: '/admin/verificaciones', label: t('nav.admin_verifications'), icon: IconShield }]
-      : []),
-    ...(canContent
-      ? [{ to: '/admin/contenido', label: t('nav.admin_content'), icon: IconDocument }]
-      : []),
-    { to: '/admin/ajustes', label: t('nav.admin_settings'), icon: IconSettings },
+  // El técnico vive del contenido: el rail ofrece su flujo completo en lugar
+  // de un único enlace al editor.
+  const technicianNav: RailItem[] = [
+    { to: '/admin/contenido/resumen', label: t('nav.admin_content_overview'), end: true, icon: LayoutDashboard },
+    { to: '/admin/contenido/landing', label: t('nav.admin_content_landing'), icon: Globe2 },
+    { to: '/admin/contenido/app', label: t('nav.admin_content_app'), icon: AppWindow },
+    { to: '/admin/contenido/guia', label: t('nav.admin_content_guide'), icon: BookOpen },
   ];
 
-  const rootPaths = new Set(['/admin', '/admin/verificaciones', '/admin/contenido', '/admin/ajustes']);
+  const navItems: RailItem[] = isTechnician && canContent
+    ? technicianNav
+    : [
+        ...(canConfig
+          ? [
+              { to: '/admin', label: t('nav.admin_activity'), end: true, icon: IconDashboard },
+              { to: '/admin/usuarios', label: t('nav.admin_users'), icon: IconTeam },
+              { to: '/admin/roles', label: t('nav.admin_roles'), icon: IconKey },
+              { to: '/admin/permisos', label: t('nav.admin_permissions'), icon: IconShield },
+              { to: '/admin/comercios', label: t('nav.admin_stores'), icon: IconTeam },
+            ]
+          : []),
+        ...(canVerify
+          ? [{ to: '/admin/verificaciones', label: t('nav.admin_verifications'), icon: IconShield }]
+          : []),
+        ...(canContent
+          ? [{ to: '/admin/contenido', label: t('nav.admin_content'), icon: IconDocument }]
+          : []),
+      ];
+
+  const rootPaths = new Set([
+    '/admin',
+    '/admin/verificaciones',
+    '/admin/contenido',
+    '/admin/contenido/resumen',
+    '/admin/contenido/landing',
+    '/admin/contenido/app',
+    '/admin/contenido/guia',
+    '/admin/ajustes',
+  ]);
   const showBack = !rootPaths.has(location.pathname);
   const handleBack = () => {
     if (window.history.length > 1) navigate(-1);

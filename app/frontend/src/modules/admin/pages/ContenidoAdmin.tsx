@@ -87,11 +87,19 @@ function clone<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T;
 }
 
-export default function ContenidoAdmin() {
+export default function ContenidoAdmin({
+  initialSurface = 'landing',
+  showSurfaceSwitcher = true,
+}: {
+  initialSurface?: SurfaceId;
+  showSurfaceSwitcher?: boolean;
+}) {
   const { t, i18n } = useTranslation('admin');
   const language = i18n.resolvedLanguage ?? i18n.language;
-  const [surface, setSurface] = useState<SurfaceId>('landing');
-  const [activeTab, setActiveTab] = useState<PreviewSection>('apariencia');
+  const [surface, setSurface] = useState<SurfaceId>(initialSurface);
+  const [activeTab, setActiveTab] = useState<PreviewSection>(
+    () => TABS.find((tab) => tab.surface === initialSurface)?.id ?? 'apariencia'
+  );
   const [previewWide, setPreviewWide] = useState(true);
   const [rows, setRows] = useState<Record<SurfaceId, ContentRow | null>>({
     landing: null,
@@ -287,26 +295,30 @@ export default function ContenidoAdmin() {
               : 'content.status.unpublished')}
           </span>
           {dirty[surface] ? <span className="ce__status ce__status--dirty"><i />{t('content.status.dirty')}</span> : null}
-          <a href="/" target="_blank" rel="noreferrer" className="ce__link">{t('content.header.view_landing')}</a>
+          {surface === 'landing' ? (
+            <a href="/landing" target="_blank" rel="noreferrer" className="ce__link">{t('content.header.view_landing')}</a>
+          ) : null}
         </div>
       </header>
 
-      <div className="ce__surface" aria-label={t('content.aria.surface')}>
-        {SURFACES.map((item) => {
-          const Icon = item.icon;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              className={`${surface === item.id ? 'ce__surface--active' : ''}${dirty[item.id] ? ' ce__surface--dirty' : ''}`}
-              onClick={() => switchSurface(item.id)}
-            >
-              <Icon size={14} className="ce__surface-icon" />
-              {t(item.labelKey)}
-            </button>
-          );
-        })}
-      </div>
+      {showSurfaceSwitcher ? (
+        <div className="ce__surface" aria-label={t('content.aria.surface')}>
+          {SURFACES.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={`${surface === item.id ? 'ce__surface--active' : ''}${dirty[item.id] ? ' ce__surface--dirty' : ''}`}
+                onClick={() => switchSurface(item.id)}
+              >
+                <Icon size={14} className="ce__surface-icon" />
+                {t(item.labelKey)}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
 
       <div className="ce__toolbar">
         <button type="button" className="ce__btn ce__btn--primary" disabled={saving} onClick={save}>

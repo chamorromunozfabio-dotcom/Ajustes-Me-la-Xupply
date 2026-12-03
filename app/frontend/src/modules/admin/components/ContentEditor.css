@@ -1201,6 +1201,22 @@ textarea.ce-input {
   color: var(--shell-primary, #0284c7);
 }
 
+/* En pantallas estrechas la navegación del mockup pasa a una segunda fila
+   para que la marca y las acciones no se recorten. */
+@media (max-width: 480px) {
+  .sp__header {
+    flex-wrap: wrap;
+  }
+
+  .sp__nav {
+    order: 3;
+    flex: 1 0 100%;
+    margin-left: 0;
+    margin-top: 4px;
+    justify-content: center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cp__aur i {
     animation: none;

@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { roleDisplayName } from '../lib/dbLabels';
 
 function homeForRole(role?: string): { to: string; labelKey: string } {
-  if (role === 'tecnico') return { to: '/admin/contenido', labelKey: 'accessDenied.home.content' };
+  if (role === 'tecnico') return { to: '/admin/contenido/resumen', labelKey: 'accessDenied.home.content' };
   if (role === 'admin' || role === 'verificador') return { to: '/admin', labelKey: 'accessDenied.home.admin' };
   if (role === 'domiciliario') return { to: '/repartidor', labelKey: 'accessDenied.home.driver' };
   return { to: '/', labelKey: 'accessDenied.home.panel' };

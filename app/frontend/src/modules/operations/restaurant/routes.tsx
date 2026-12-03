@@ -65,20 +65,6 @@ export const restaurantRoutes: React.ReactElement[] = [
   <Route key="r-admin-proveedores" path="/administracion/proveedores" element={<Navigate to="/mercado/proveedores" replace />} />,
 ];
 
-const AjustesPage = lazy(() => import('../../../shared/ui/AjustesPage'));
-
-export function RestaurantAjustesRoute({ children }: { children: React.ReactNode }) {
-  const { user } = useAuth();
-  if (user?.role === 'gerente') return <RestaurantLayout><AjustesPage /></RestaurantLayout>;
-  return <>{children}</>;
-}
-
-export function SupplierAjustesRoute({ children }: { children: React.ReactNode }) {
-  const { user } = useAuth();
-  if (user?.role === 'proveedor_admin') return <SupplierLayout><AjustesPage /></SupplierLayout>;
-  return <>{children}</>;
-}
-
 export const restaurantLegacyRoutes: React.ReactElement[] = [
   <Route key="legacy-catalogo" path="/catalogo" element={<Legacy to="/mercado/catalogo"><RolesAllowed roles={['admin', 'gerente', 'proveedor_admin']}><Catalog /></RolesAllowed></Legacy>} />,
   <Route key="legacy-pedidos" path="/pedidos" element={<Legacy to="/mercado/pedidos"><RequireAuth><Orders /></RequireAuth></Legacy>} />,

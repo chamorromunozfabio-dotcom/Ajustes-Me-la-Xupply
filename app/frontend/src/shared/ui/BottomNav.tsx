@@ -3,7 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { useShellContent } from '../context/ShellContext';
 import { shellLabel } from '../lib/shellContent';
 import { useLanguage } from '../context/LanguageContext';
-import { Home, Search, ShoppingBag, Menu, Package, Truck, Radar } from 'lucide-react';
+import { Home, Search, Package, Truck, Radar } from 'lucide-react';
 
 export default function BottomNav() {
   const { user } = useAuth();
@@ -19,7 +19,7 @@ export default function BottomNav() {
   const isDomiciliario = user.role === 'domiciliario';
   const isAdmin = user.role === 'admin';
 
-  if (isAdmin || user.role === 'verificador') return null; // Admin/back office usan layout de escritorio
+  if (isAdmin || user.role === 'verificador' || user.role === 'tecnico') return null; // Admin/back office usan layout de escritorio
   if (user.role === 'gerente') return null; // Gerente usa el shell superior de Restaurante
   if (isSupplier) return null; // Proveedor usa el mismo shell de tabs (con sus propios menús)
   if (isDomiciliario) return null; // Domiciliario usa DriverLayout, como gerente
@@ -79,11 +79,6 @@ export default function BottomNav() {
             <span>{label('orders', t('nav.orders'))}</span>
           </Link>
         )}
-
-        <Link to="/ajustes" className={navItemClass('/ajustes')}>
-          <Menu className="w-5 h-5" strokeWidth={isActive('/ajustes') ? 2.5 : 2} />
-          <span>{t('nav.settings')}</span>
-        </Link>
       </div>
     </nav>
   );

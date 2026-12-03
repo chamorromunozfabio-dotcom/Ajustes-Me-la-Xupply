@@ -1,7 +1,7 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { ChevronRight, Info, Menu, RefreshCw } from 'lucide-react';
+import { ChevronRight, Info, RefreshCw } from 'lucide-react';
 import './Dashboard.css';
 import { api } from '../../../../shared/api/client';
 import { useAuth } from '../../../../shared/context/AuthContext';
@@ -416,11 +416,6 @@ return (
         </div>
 
         <div className="dash__actions">
-          <Link to="/ajustes" className="x-btn">
-            <Menu size={15} />
-            {t('settings')}
-          </Link>
-
           {isAdmin ? (
             <Link to="/admin" className="x-btn x-btn--primary">
               <IconKey className="w-4 h-4" />

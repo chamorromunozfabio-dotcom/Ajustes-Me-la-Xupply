@@ -3,9 +3,10 @@ import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import NotificationBell from './NotificationBell';
+import AccountMenu from './AccountMenu';
 import {
   IconDashboard, IconCatalog, IconOrders, IconInventory,
-  IconGps, IconInvoice, IconAccounting, IconTeam, IconSettings,
+  IconGps, IconInvoice, IconAccounting, IconTeam,
 } from './Icons';
 
 function sectionFromPath(pathname: string): string {
@@ -39,7 +40,6 @@ export default function SupplierLayout({ children }: { children: React.ReactNode
     { key: 'inicio', label: t('nav.home'), to: '/', icon: IconDashboard, end: true },
     { key: 'mercado', label: t('nav.sales'), to: '/catalogo', icon: IconCatalog },
     { key: 'gestion', label: t('nav.management'), to: '/radar', icon: IconInventory },
-    { key: 'ajustes', label: t('nav.settings'), to: '/ajustes', icon: IconSettings },
   ] as const;
 
   const subnavMap: Record<string, Array<{ to: string; label: string; icon: any }>> = {
@@ -85,6 +85,7 @@ export default function SupplierLayout({ children }: { children: React.ReactNode
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <NotificationBell />
+          <AccountMenu />
         </div>
       </div>
 
