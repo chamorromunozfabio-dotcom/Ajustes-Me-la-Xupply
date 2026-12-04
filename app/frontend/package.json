@@ -12,7 +12,7 @@
     "build:apk": "tsc -b && vite build && cap sync android"
   },
   "dependencies": {
-    "@capacitor/android": "^8.5.1",
+    "@capacitor/android": "^8.6.3",
     "@capacitor/core": "^8.5.1",
     "@capacitor/geolocation": "^8.2.2",
     "@capgo/capacitor-updater": "^8.52.1",
