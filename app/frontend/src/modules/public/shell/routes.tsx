@@ -9,7 +9,7 @@ import SupplierLayout from '../../../shared/ui/SupplierLayout';
 
 function RootRoute() {
   const { user, loading } = useAuth();
-  if (loading) return <div className="p-8 text-center text-gray-500 bg-slate-50 dark:bg-[#0b1120] min-h-screen">Cargando...</div>;
+  if (loading) return <div className="p-8 text-center text-gray-500 bg-slate-50 dark:bg-[#0f172a] min-h-screen">Cargando...</div>;
   if (user) {
     if (user.role === 'admin') return <Navigate to="/admin" replace />;
     if (user.role === 'verificador') return <Navigate to="/admin/verificaciones" replace />;

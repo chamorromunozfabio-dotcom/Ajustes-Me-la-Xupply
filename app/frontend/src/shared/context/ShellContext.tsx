@@ -24,6 +24,29 @@ interface ContentRow {
   is_active: boolean;
 }
 
+function hexToChannels(hex: string): string | null {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return null;
+  const n = parseInt(m[1], 16);
+  const r = (n >> 16) & 255;
+  const g = (n >> 8) & 255;
+  const b = n & 255;
+  return `${r} ${g} ${b}`;
+}
+
+function applyShellAppearance(content: ShellContent) {
+  if (typeof document === 'undefined') return;
+  const root = document.documentElement;
+  const a = content.appearance;
+  const set = (name: string, value: string) => root.style.setProperty(name, value);
+  set('--shell-primary', a.primaryColor);
+  set('--shell-page-bg-light', a.pageBackgroundLight);
+  set('--shell-page-bg-dark', a.pageBackgroundDark);
+  set('--shell-page-text', a.pageTextColor);
+  const channels = hexToChannels(a.primaryColor);
+  if (channels) set('--shell-primary-channels', channels);
+}
+
 /** Carga una sola vez el bloque `ui.shell` y resuelve la vista del rol activo. */
 export function ShellProvider({ children }: { children: ReactNode }) {
   const { i18n } = useTranslation('ui');
@@ -74,6 +97,10 @@ export function ShellProvider({ children }: { children: ReactNode }) {
       ? resolveShellContentForRole(published.body, role, published.is_active)
       : getDefaultShellContent();
   }, [previewBody, published, role, language]);
+
+  useEffect(() => {
+    applyShellAppearance(content);
+  }, [content]);
 
   return <ShellContext.Provider value={content}>{children}</ShellContext.Provider>;
 }

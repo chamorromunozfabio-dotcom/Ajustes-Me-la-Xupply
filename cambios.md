@@ -33,6 +33,7 @@ Contraseña para **todos** los usuarios: `demo1234` (restablecida el 2026-11-27;
 - **i18n ES/EN**: claves nuevas de secciones/labels/preview en `admin.json`; textos hardcodeados de `AppLivePreview` movidos a i18n.
 - **Verificaci?n**: claves i18n revisadas y `npm run build --prefix app/frontend` OK. Pendiente verificaci?n visual manual (390px/escritorio, ES/EN) y comprobaci?n en navegador del iframe/datos por rol.
 
+- **Modo oscuro Opci?n A (neutro profesional)**: `shared/styles/index.css` define tokens dark con jerarqu?a (fondo `#0f172a`, superficie `#172233`, control `#1d2a3d`, borde `#2b3a52`, texto `#e6edf7`/`#9aaabc`) y reemplaza overrides globales duros por mapeos consistentes; la transici?n de tema se limit? a superficies/controles (sin `*`) y respeta `prefers-reduced-motion`. `shared/styles/design-system.css` unifica `--x-surface/soft/border/fg` en light/dark. `Navbar.tsx` usa superficie s?lida neutra en dark (sin degradado cargado). `App.tsx`, `modules/public/shell/routes.tsx` y `shared/lib/shellContent.ts` alinean el fondo dark por defecto. `shared/context/ShellContext.tsx` aplica variables CSS del shell (`--shell-primary`, fondos/texto/canales) para que los colores del CMS impacten el tema. `ContentEditor.css` alinea sus tokens dark. Build OK (`npm run build --prefix app/frontend`).
 ---
 
 ## Módulo: `modules/public/landing/hooks.ts` (interacciones)

@@ -147,7 +147,7 @@ export const DEFAULT_SHELL_CONTENT: ShellContent = {
     headerTo: '#0369a1',
     headerTextColor: '#ffffff',
     pageBackgroundLight: '#f8fafc',
-    pageBackgroundDark: '#0b1120',
+    pageBackgroundDark: '#0f172a',
     pageTextColor: '#1e293b',
   },
   labels: {

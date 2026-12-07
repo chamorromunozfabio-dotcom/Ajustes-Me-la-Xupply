@@ -8,9 +8,13 @@
   --x-radius: 16px;
   --x-radius-lg: 22px;
   --x-space: 16px;
-  --x-shadow: 0 16px 40px -26px rgba(15, 23, 42, 0.5);
+  --x-shadow: 0 14px 34px -24px rgba(15, 23, 42, 0.35);
+  --x-surface: #ffffff;
+  --x-surface-soft: #f8fafc;
+  --x-border: #e2e8f0;
+  --x-fg: #0f172a;
 
-  /* Escala única de capas fijas. Los módulos nuevos deben usar estas variables. */
+  /* Escala ?nica de capas fijas. Los m?dulos nuevos deben usar estas variables. */
   --x-z-dock: 40;
   --x-z-drawer: 50;
   --x-z-widget: 60;
@@ -21,9 +25,14 @@
 }
 
 .dark .x-shell-app {
-  --x-muted: #94a3b8;
-  --x-muted-strong: #cbd5e1;
-  --x-shadow: 0 18px 44px -26px rgba(0, 0, 0, 0.8);
+  /* Dark neutro con jerarqu?a: fondo < card < control. */
+  --x-muted: #9aaabc;
+  --x-muted-strong: #c7d3e2;
+  --x-shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.55);
+  --x-surface: #172233;
+  --x-surface-soft: #1d2a3d;
+  --x-border: #2b3a52;
+  --x-fg: #e6edf7;
 }
 
 /* ---------- Estructura de página ---------- */
@@ -221,7 +230,7 @@
 }
 .x-select option { color: #0f172a; background: #ffffff; }
 .dark .x-input, .dark .x-select, .dark .x-textarea { background: var(--x-surface-soft); color: var(--x-fg, #e2e8f0); border-color: var(--x-border); color-scheme: dark; }
-.dark .x-select option { color: #e2e8f0; background: #1e293b; }
+.dark .x-select option { color: #e6edf7; background: #1d2a3d; }
 
 .x-textarea {
   min-height: 84px;

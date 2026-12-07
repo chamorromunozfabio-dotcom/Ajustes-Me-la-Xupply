@@ -68,7 +68,7 @@
 }
 
 .dark .ce__rolepick {
-  background: #111c31;
+  background: #1d2a3d;
 }
 
 .ce__rolepick-label {
@@ -292,7 +292,7 @@
 }
 .dark .ce__btn--restore {
   border-color: #334155;
-  background: #111c31;
+  background: #1d2a3d;
   color: #cbd5e1;
 }
 
@@ -890,7 +890,7 @@ textarea.ce-input {
   isolation: isolate;
   overflow: hidden;
   border-radius: 14px;
-  border: 1px solid #1e293b;
+  border: 1px solid #2b3a52;
   background-color: var(--bg, #0b1120);
   color: var(--text, #f8fafc);
   font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
@@ -1285,7 +1285,7 @@ textarea.ce-input {
 .sp {
   overflow: hidden;
   border-radius: 14px;
-  border: 1px solid #1e293b;
+  border: 1px solid #2b3a52;
   background: var(--shell-page-light, #f8fafc);
   color: var(--shell-page-text, #1e293b);
   font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;

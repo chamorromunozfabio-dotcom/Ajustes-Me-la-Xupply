@@ -50,10 +50,10 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`x-shell-header ${hasMobileShellHeader ? 'hidden sm:block' : 'block'} sticky top-0 z-30 text-white shadow-md transition-colors duration-300 ${
+        className={`x-shell-header ${hasMobileShellHeader ? 'hidden sm:block' : 'block'} sticky top-0 z-30 text-white shadow-sm transition-colors duration-200 ${
           isSupplier
-            ? 'bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 dark:from-emerald-950 dark:via-teal-950 dark:to-emerald-950 border-b border-emerald-500/30'
-            : 'bg-gradient-to-r from-sky-700 via-sky-600 to-sky-700 dark:from-slate-900 dark:via-sky-950 dark:to-slate-900 border-b border-sky-500/20'
+            ? 'bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 dark:bg-none dark:bg-[#172233] border-b border-emerald-500/30 dark:border-emerald-700/40'
+            : 'bg-gradient-to-r from-sky-700 via-sky-600 to-sky-700 dark:bg-none dark:bg-[#172233] border-b border-sky-500/20 dark:border-slate-700/70'
         }`}
       >
         <div className="x-shell-header__inner mx-auto max-w-7xl px-4 py-2.5 flex items-center justify-between gap-3">
@@ -89,7 +89,7 @@ export default function Navbar() {
           {/* El back office (admin/verificador/tecnico) se maneja solo desde
               el rail lateral de AdminLayout; no duplicamos sus enlaces aquí. */}
           {shell.visibility.showTopNav && !isAdmin && !isVerifier && !isGerente && !isTecnico && !isSupplier && !isDomiciliario ? (
-            <nav className="x-shell-nav hidden sm:flex items-center gap-1.5 bg-black/15 p-1 rounded-2xl border border-white/10 backdrop-blur-md">
+            <nav className="x-shell-nav hidden sm:flex items-center gap-1.5 bg-black/15 dark:bg-white/[0.04] p-1 rounded-2xl border border-white/10 dark:border-white/10 backdrop-blur-md">
             <Link to="/" className={linkClass('/')}>
               <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />

@@ -4,36 +4,113 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Transición suave global para cambios de tema */
-*,
-*::before,
-*::after {
-  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
-  transition-duration: 250ms;
+:root {
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-surface-2: #f1f5f9;
+  --app-surface-3: #e8eef6;
+  --app-border: #e2e8f0;
+  --app-text: #0f172a;
+  --app-text-muted: #64748b;
+}
+
+.dark {
+  /* Opci?n A: dark neutro profesional (slate/azul gris, con jerarqu?a). */
+  --app-bg: #0f172a;
+  --app-surface: #172233;
+  --app-surface-2: #1d2a3d;
+  --app-surface-3: #24324a;
+  --app-border: #2b3a52;
+  --app-text: #e6edf7;
+  --app-text-muted: #9aaabc;
+}
+
+/* Transici?n de tema solo en superficies clave (evita sensaci?n lenta/sucia). */
+body,
+.x-shell-app,
+.x-card,
+.x-btn,
+.x-input,
+.x-select,
+.x-textarea,
+.ce,
+.ce__panel,
+.ce__preview,
+.ce__subnav,
+nav,
+button,
+input,
+select,
+textarea {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 180ms;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-body {
-  @apply bg-slate-50 text-slate-900 antialiased transition-colors duration-300;
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .x-shell-app,
+  .x-card,
+  .x-btn,
+  .x-input,
+  .x-select,
+  .x-textarea,
+  .ce,
+  nav,
+  button,
+  input,
+  select,
+  textarea {
+    transition-duration: 0ms;
+  }
 }
 
-/* Soporte Global para Modo Oscuro */
+body {
+  @apply antialiased;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+}
+
+/* Soporte global para modo oscuro: compatibilidad con clases existentes,
+   pero con jerarqu?a (fondo < superficie < controles). */
 .dark body {
-  background-color: #0b1120;
-  color: #f8fafc;
+  background-color: var(--app-bg);
+  color: var(--app-text);
 }
 
 .dark .bg-white {
-  background-color: #1e293b;
-  color: #f8fafc;
+  background-color: var(--app-surface);
+  color: var(--app-text);
 }
 
-.dark .bg-slate-50 {
-  background-color: #0f172a;
-}
-
+.dark .bg-slate-50,
 .dark .bg-gray-50 {
-  background-color: #0f172a;
+  background-color: var(--app-bg);
+}
+
+.dark .bg-slate-100,
+.dark .bg-gray-100 {
+  background-color: var(--app-surface-2);
+}
+
+/* Unifica superficies oscuras comunes (menus, modales, widgets). */
+.dark .bg-slate-800,
+.dark .bg-slate-900 {
+  background-color: var(--app-surface);
+}
+
+.dark .bg-slate-950 {
+  background-color: #0b1220;
+}
+
+.dark .border-slate-700,
+.dark .border-slate-800 {
+  border-color: var(--app-border);
+}
+
+.dark .hover\:bg-slate-800:hover,
+.dark .hover\:bg-slate-700:hover {
+  background-color: var(--app-surface-3);
 }
 
 .dark .border-slate-200,
@@ -41,30 +118,41 @@ body {
 .dark .border-gray-200,
 .dark .border-gray-100,
 .dark .border {
-  border-color: #334155;
+  border-color: var(--app-border);
 }
 
 .dark .text-slate-900,
 .dark .text-slate-800,
 .dark .text-gray-900,
 .dark .text-gray-800 {
-  color: #f8fafc;
+  color: var(--app-text);
+}
+
+.dark .text-slate-700,
+.dark .text-gray-700 {
+  color: #d3dce9;
 }
 
 .dark .text-slate-600,
 .dark .text-slate-500,
 .dark .text-gray-600,
 .dark .text-gray-500 {
-  color: #94a3b8;
+  color: var(--app-text-muted);
 }
 
 .dark input,
 .dark select,
 .dark textarea {
-  background-color: #1e293b;
-  border-color: #334155;
-  color: #f8fafc;
+  background-color: var(--app-surface-2);
+  border-color: var(--app-border);
+  color: var(--app-text);
 }
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #7f8da1;
+}
+
 /* ------------------------------------------------------------------ */
 /* Mapa de logistica (DeliveryMap)                                     */
 /* ------------------------------------------------------------------ */
