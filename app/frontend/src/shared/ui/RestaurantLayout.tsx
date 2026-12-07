@@ -2,7 +2,9 @@ import { Link, NavLink, Navigate, useLocation, useNavigate } from 'react-router-
 import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { useShellContent } from '../context/ShellContext';
 import { useLanguage } from '../context/LanguageContext';
+import { shellLabel } from '../lib/shellContent';
 import NotificationBell from './NotificationBell';
 import AccountMenu from './AccountMenu';
 import {
@@ -23,21 +25,23 @@ export default function RestaurantLayout({ children }: { children: React.ReactNo
   const navigate = useNavigate();
   const { t } = useLanguage();
   const { count: cartCount } = useCart();
+  const shell = useShellContent();
+  const label = (key: keyof typeof shell.labels, fallback: string) => shellLabel(shell, key, fallback);
 
   if (!user) return <Navigate to="/login" replace />;
   if (user.role !== 'gerente') return <>{children}</>;
 
   const tabs = [
-    { key: 'inicio', label: t('nav.home'), to: '/', icon: IconDashboard, end: true },
-    { key: 'mercado', label: t('nav.market'), to: '/mercado/catalogo', icon: IconCatalog },
-    { key: 'gestion', label: t('nav.management'), to: '/gestion/inventario', icon: IconInventory },
+    { key: 'inicio', label: label('home', t('nav.home')), to: '/', icon: IconDashboard, end: true },
+    { key: 'mercado', label: label('market', t('nav.market')), to: '/mercado/catalogo', icon: IconCatalog },
+    { key: 'gestion', label: label('management', t('nav.management')), to: '/gestion/inventario', icon: IconInventory },
   ] as const;
 
   const subnavMap: Record<string, Array<{ to: string; label: string; icon: any }>> = {
     mercado: [
-      { to: '/mercado/catalogo', label: t('nav.catalog'), icon: IconCatalog },
-      { to: '/mercado/pedidos', label: t('nav.orders'), icon: IconOrders },
-      { to: '/mercado/proveedores', label: t('nav.suppliers'), icon: IconSuppliers },
+      { to: '/mercado/catalogo', label: label('catalog', t('nav.catalog')), icon: IconCatalog },
+      { to: '/mercado/pedidos', label: label('orders', t('nav.orders')), icon: IconOrders },
+      { to: '/mercado/proveedores', label: label('directory', t('nav.suppliers')), icon: IconSuppliers },
     ],
     gestion: [
       { to: '/gestion/inventario', label: t('nav.inventory'), icon: IconInventory },

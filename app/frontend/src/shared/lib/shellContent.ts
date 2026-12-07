@@ -1,9 +1,10 @@
 /**
- * Contenido editable del "shell" global de la aplicación.
+ * Contenido editable del "shell" de la aplicación.
  *
- * Se publica en `site_content` con slug `ui.shell` y lo consume el menú,
- * la barra inferior, el logo y el fondo de todas las vistas. Igual que la
- * landing, si no hay fila activa se usan estos valores.
+ * Se publica en `site_content` con slug `ui.shell`. El formato actual guarda
+ * una configuración completa por rol de negocio (todo por rol) y cada rol se
+ * publica de forma independiente. El formato anterior (un solo objeto global)
+ * se sigue leyendo como respaldo para compatibilidad.
  *
  * Los campos son seguros por diseño: texto React (escapado), colores hex,
  * URLs http(s) o rutas internas y booleanos. Nunca HTML ni JavaScript.
@@ -19,6 +20,16 @@ import {
 } from './safeValues';
 
 export const SHELL_CONTENT_SLUG = 'ui.shell';
+
+export const SHELL_PREVIEW_ROLES = [
+  'admin',
+  'gerente',
+  'proveedor_admin',
+  'domiciliario',
+  'verificador',
+] as const;
+
+export type ShellPreviewRole = (typeof SHELL_PREVIEW_ROLES)[number];
 
 export interface ShellBrand {
   productName: string;
@@ -44,11 +55,16 @@ export interface ShellAppearance {
 
 export interface ShellLabels {
   home: string;
+  market: string;
+  management: string;
+  sales: string;
   catalog: string;
   orders: string;
+  assignedOrder: string;
   cart: string;
   menu: string;
   logout: string;
+  activity: string;
   panel: string;
   users: string;
   roles: string;
@@ -96,6 +112,23 @@ export interface ShellContent {
   notice: ShellNotice;
 }
 
+export interface ShellRoleState {
+  is_active: boolean;
+  content: ShellContent;
+  updated_at?: string | null;
+}
+
+export type ShellRoleStates = Record<ShellPreviewRole, ShellRoleState>;
+
+export interface ShellByRoleContent {
+  version: 2;
+  roles: Partial<Record<ShellPreviewRole, Partial<ShellRoleState>>>;
+}
+
+export function isShellPreviewRole(value: unknown): value is ShellPreviewRole {
+  return typeof value === 'string' && (SHELL_PREVIEW_ROLES as readonly string[]).includes(value);
+}
+
 export const DEFAULT_SHELL_CONTENT: ShellContent = {
   brand: {
     productName: 'Xupply',
@@ -119,11 +152,16 @@ export const DEFAULT_SHELL_CONTENT: ShellContent = {
   },
   labels: {
     home: '',
+    market: '',
+    management: '',
+    sales: '',
     catalog: '',
     orders: '',
+    assignedOrder: '',
     cart: '',
     menu: '',
     logout: '',
+    activity: '',
     panel: '',
     users: '',
     roles: '',
@@ -256,4 +294,86 @@ export function mergeShellContent(input: unknown): ShellContent {
       linkUrl: safeLinkValue(notice.linkUrl),
     },
   };
+}
+
+function mergeRoleState(
+  input: unknown,
+  fallback: ShellRoleState,
+  forceActive?: boolean
+): ShellRoleState {
+  const raw = asRecord(input);
+  const hasNestedContent = raw.content && typeof raw.content === 'object' && !Array.isArray(raw.content);
+  const contentSource = hasNestedContent ? raw.content : input;
+  const updatedAt = typeof raw.updated_at === 'string' ? raw.updated_at : fallback.updated_at ?? null;
+  return {
+    is_active: typeof forceActive === 'boolean' ? forceActive : safeBoolean(raw.is_active, fallback.is_active),
+    content: mergeShellContent(contentSource ?? fallback.content),
+    updated_at: updatedAt,
+  };
+}
+
+/** Lee el body guardado (nuevo por rol o legado global) y entrega estados por rol. */
+export function mergeShellRoleStates(input: unknown, legacyIsActive = true): ShellRoleStates {
+  const raw = asRecord(input);
+  const roles = asRecord(raw.roles);
+  const isByRole = raw.version === 2 && Object.keys(roles).length > 0;
+  const legacyState: ShellRoleState = {
+    is_active: legacyIsActive,
+    content: mergeShellContent(input),
+    updated_at: null,
+  };
+
+  const result = {} as ShellRoleStates;
+  for (const role of SHELL_PREVIEW_ROLES) {
+    if (isByRole && role in roles) {
+      result[role] = mergeRoleState(roles[role], legacyState);
+    } else {
+      // Compatibilidad: el contenido global anterior se usa como base de cada rol.
+      result[role] = { ...legacyState, content: mergeShellContent(input) };
+    }
+  }
+  return result;
+}
+
+export function getDefaultShellRoleStates(): ShellRoleStates {
+  return mergeShellRoleStates(getDefaultShellContent(), true);
+}
+
+export function buildShellByRoleBody(states: ShellRoleStates): ShellByRoleContent {
+  const roles = {} as ShellByRoleContent['roles'];
+  for (const role of SHELL_PREVIEW_ROLES) {
+    const state = states[role];
+    roles[role] = {
+      is_active: !!state?.is_active,
+      content: mergeShellContent(state?.content),
+      updated_at: state?.updated_at ?? null,
+    };
+  }
+  return { version: 2, roles };
+}
+
+export function resolveShellContentForRole(
+  input: unknown,
+  role: string | null | undefined,
+  legacyIsActive = true
+): ShellContent {
+  const raw = asRecord(input);
+  const roles = asRecord(raw.roles);
+  const isByRole = raw.version === 2 && Object.keys(roles).length > 0;
+
+  if (isByRole) {
+    // Cada rol es independiente: si el suyo no está publicado, se ven los defaults.
+    const states = mergeShellRoleStates(input, legacyIsActive);
+    if (isShellPreviewRole(role) && states[role].is_active) return states[role].content;
+    return getDefaultShellContent();
+  }
+
+  // Formato anterior: un único bloque global para cualquier rol.
+  return legacyIsActive && input ? mergeShellContent(input) : getDefaultShellContent();
+}
+
+export function shellRoleLabel(role: ShellPreviewRole): string {
+  const key = `role.${role}`;
+  const value = i18n.t(`common:${key}`);
+  return typeof value === 'string' && value !== key ? value : role;
 }

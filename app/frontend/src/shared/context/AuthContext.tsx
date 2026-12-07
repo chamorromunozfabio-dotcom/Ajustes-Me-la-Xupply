@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, ReactNode, useEffect } from 'react';
+import { createContext, useContext, useState, ReactNode, useEffect, useMemo } from 'react';
 import { api, getToken, setToken, clearToken } from '../api/client';
 import { connectSocket, disconnectSocket, getSocket } from '../api/socket';
 import { User, TenantInfo } from '../types';
@@ -142,8 +142,39 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     document.title = getDisplayName(t);
   };
 
+  const value = useMemo<AuthContextValue>(() => {
+    if (!user) return { user, tenant, loading, login, register, logout, refreshUser, refreshTenant };
+    const inIframe = typeof window !== 'undefined' && window.parent !== window;
+    const previewName = typeof window !== 'undefined' && window.name.startsWith('xupply-preview:') ? window.name.slice('xupply-preview:'.length) : null;
+    const previewParam = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('previewRole') : null;
+    const isPreviewWindow = typeof window !== 'undefined' && (window.location.pathname.startsWith('/__preview/') || (inIframe && !!previewName));
+    const canPreview = user.role === 'tecnico' || user.role === 'admin';
+    const previewRole = isPreviewWindow && canPreview ? (previewName || previewParam) : null;
+    const allowed = new Set(['admin', 'gerente', 'proveedor_admin', 'domiciliario', 'verificador']);
+    if (!previewRole || !allowed.has(previewRole)) {
+      return { user, tenant, loading, login, register, logout, refreshUser, refreshTenant };
+    }
+    const previewTenant = previewRole === 'gerente'
+      ? { type: 'restaurant' as const, id: user.restaurant_id ?? 1, name: tenant?.name || 'Restaurante demo' }
+      : previewRole === 'proveedor_admin'
+      ? { type: 'supplier' as const, id: user.supplier_id ?? 1, name: tenant?.name || 'Proveedor demo' }
+      : previewRole === 'domiciliario'
+      ? { type: 'supplier' as const, id: user.supplier_id ?? 1, name: tenant?.name || 'Proveedor demo' }
+      : tenant;
+    return {
+      user: { ...user, role: previewRole, permissions: [] },
+      tenant: previewTenant,
+      loading,
+      login,
+      register,
+      logout,
+      refreshUser,
+      refreshTenant,
+    };
+  }, [user, tenant, loading]);
+
   return (
-    <AuthContext.Provider value={{ user, tenant, loading, login, register, logout, refreshUser, refreshTenant }}>
+    <AuthContext.Provider value={value}>
       {children}
     </AuthContext.Provider>
   );

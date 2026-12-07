@@ -543,17 +543,26 @@
       "shell": "Interfaz de la app"
     },
     "tabs": {
-      "appearance": "Apariencia",
-      "home": "Inicio",
-      "product": "Producto",
-      "trust": "Confianza",
-      "closing": "Cierre",
+      "appearance": "Fondo y animaciones",
+      "home": "Portada y menú",
+      "product": "Producto y simulador",
+      "trust": "Confianza y testimonios",
+      "closing": "Cierre y pie de página",
       "news": "Banners y noticias",
-      "brand": "Marca",
-      "colors": "Colores y fondo",
-      "labels": "Etiquetas",
-      "visibility": "Visibilidad",
-      "notice": "Aviso global"
+      "brand": "Marca y logo",
+      "colors": "Colores de la app",
+      "header": "Barra superior: textos y botones",
+      "notice": "Banner de aviso",
+      "desc_appearance": "Cambia el fondo, la aurora, las partículas y los colores de la landing.",
+      "desc_home": "Edita el menú superior, el título principal, la cinta de características, los indicadores y las palabras destacadas.",
+      "desc_product": "Ajusta las tarjetas de características y el simulador de la landing.",
+      "desc_trust": "Edita los roles, los pasos, la comparativa y los testimonios.",
+      "desc_closing": "Cambia el bloque final de llamada a la acción y el pie de página.",
+      "desc_news": "Gestiona los banners promocionales y las noticias de la landing.",
+      "desc_brand": "Cambia el nombre del producto, el logo y la frase que aparecen en la barra superior de la app.",
+      "desc_colors": "Ajusta los colores de la barra superior, botones, fondos y textos de toda la app.",
+      "desc_header": "Cambia los nombres de los menús y la frase de cabecera de este rol, y activa o desactiva iconos de la barra: notificaciones, usuario, tema, idioma, carrito y salir. No cambia los datos ni las pantallas.",
+      "desc_notice": "Muestra una franja de aviso en la parte superior de todas las páginas de la app."
     },
     "error": {
       "load": "No se pudo cargar el contenido",
@@ -562,9 +571,10 @@
     },
     "success": {
       "landing_saved": "Contenido de la landing guardado correctamente.",
-      "shell_saved": "Interfaz global guardada. Los cambios ya se aplican a todas las vistas.",
+      "shell_saved": "Interfaz de {{role}} guardada. Los cambios ya se aplican a esa vista.",
       "landing_published": "Contenido publicado en la landing.",
-      "shell_published": "Interfaz global publicada en la app.",
+      "shell_published": "Interfaz de {{role}} publicada en la app.",
+      "shell_unpublished": "Interfaz de {{role}} desactivada; esa vista vuelve a los valores originales.",
       "unpublished": "Contenido desactivado; se muestran los valores originales.",
       "restored": "Valores originales restaurados en el editor. Recuerda guardar."
     },
@@ -575,14 +585,15 @@
       "title_landing": "Contenido de la landing",
       "title_shell": "Interfaz de la aplicación",
       "lead_landing": "Edita textos, colores, fondo, animaciones, banners y noticias sin tocar código. La vista previa se actualiza mientras escribes.",
-      "lead_shell": "Cambia marca, colores, fondo, etiquetas y elementos visibles del menú en todas las cuentas. Solo campos seguros: sin HTML ni scripts.",
+      "lead_shell": "Cambia marca, colores, fondo, etiquetas y elementos visibles del menú solo para el rol seleccionado. Solo campos seguros: sin HTML ni scripts.",
+      "lead_shell_role": "Estás editando la vista de {{role}}. Guarda y publica solo este rol cuando la previsualización esté lista.",
       "view_landing": "Ver landing ↗"
     },
     "payload": {
       "title_landing": "Contenido de la landing",
       "label_landing": "Landing",
-      "title_shell": "Interfaz global",
-      "label_shell": "Interfaz"
+      "title_shell": "Interfaz por rol",
+      "label_shell": "Interfaz · roles"
     },
     "status": {
       "published": "Publicado",
@@ -603,10 +614,25 @@
     },
     "aria": {
       "surface": "Superficie a editar",
+      "role": "Rol a editar y publicar",
       "sections": "Secciones del contenido",
       "preview_width": "Ancho de la vista previa",
       "desktop": "Vista de escritorio",
-      "mobile": "Vista móvil"
+      "mobile": "Vista móvil",
+      "actions": "Acciones de contenido"
+    },
+    "rolebar": {
+      "title": "Vistas de la aplicación",
+      "field": "Vista",
+      "copy": "Elige el rol que quieres editar. Cada vista tiene su propio borrador y publicación."
+    },
+    "subnav": {
+      "title": "Secciones"
+    },
+    "actions": {
+      "title": "Acciones del editor",
+      "note_shell": "Los cambios se guardan y publican solo para {{role}}.",
+      "note_landing": "Los cambios se guardan y publican para la landing pública."
     },
     "panel": {
       "editing": "Editando",
@@ -617,7 +643,43 @@
       "title": "Vista previa",
       "live_upper": "EN VIVO",
       "note_landing": "La vista usa los mismos estilos que la landing. Guarda y publica para verla en `/`.",
-      "note_shell": "La vista usa las mismas variables que la app. Guarda y publica para verlo en cualquier cuenta."
+      "note_shell": "La vista usa las mismas variables que la app. Guarda y publica para verla en el rol seleccionado.",
+      "note_shell_role": "La vista previa usa la configuración del rol seleccionado. Guarda y publica ese rol para verlo en su cuenta.",
+      "live_view": "Vista real (rol simulado)",
+      "reload": "Recargar",
+      "restricted": "La vista real solo está disponible para técnico o admin.",
+      "data_note": "Muestra la interfaz real de la app con el rol seleccionado. Los datos vienen de la sesión actual, por eso algunos módulos pueden verse vacíos en roles no administrativos.",
+      "iframe_title": "Vista real de {{role}}"
+    },
+    "preview_roles": {
+      "admin_tagline": "Panel de control",
+      "gerente_tagline": "Operación de restaurante",
+      "proveedor_tagline": "Catálogo mayorista",
+      "driver_tagline": "Rutas y entregas",
+      "verificador_tagline": "Verificación de comercios",
+      "admin_user": "Administrador",
+      "gerente_user": "Gerente",
+      "proveedor_user": "Proveedor",
+      "domiciliario_user": "Domiciliario",
+      "verificador_user": "Verificador",
+      "admin_eyebrow": "Vista del back office",
+      "admin_title": "Control de la operación",
+      "admin_note": "Usuarios, roles, comercios y auditoría en un solo lugar.",
+      "gerente_eyebrow": "Vista del restaurante",
+      "gerente_title": "Pedidos y catálogo",
+      "gerente_note": "Revisa pedidos, proveedores y el estado del inventario.",
+      "proveedor_admin_eyebrow": "Vista del proveedor",
+      "proveedor_admin_title": "Catálogo y despachos",
+      "proveedor_admin_note": "Gestiona precios, stock y pedidos recibidos.",
+      "domiciliario_eyebrow": "Vista del domiciliario",
+      "domiciliario_title": "Ruta de entregas",
+      "domiciliario_note": "Próxima entrega, distancia y tiempo estimado.",
+      "verificador_eyebrow": "Vista del verificador",
+      "verificador_title": "Cola de verificaciones",
+      "verificador_note": "Revisa solicitudes pendientes y documentos de comercios.",
+      "metric_1": "Activos",
+      "metric_2": "Pendientes",
+      "metric_3": "Cumplimiento"
     },
     "preview_section": {
       "palette": "Paleta actual",
@@ -625,13 +687,14 @@
       "on": "activa",
       "off": "off",
       "words": "Frases animadas",
-      "shell_eyebrow": "Vista de la app para cualquier rol",
+      "shell_eyebrow": "Vista de la app por rol",
       "recent_orders": "Pedidos recientes",
-      "shell_note": "Los colores del encabezado, fondo y botones se aplican en todas las vistas."
+      "shell_note": "Los colores y etiquetas se aplican solo al rol seleccionado cuando lo publicas."
     },
     "restore": {
       "target_landing": "la landing",
-      "target_shell": "la interfaz global",
+      "target_shell": "la interfaz del rol",
+      "target_shell_role": "la interfaz de {{role}}",
       "confirm": "¿Restaurar todos los valores originales de {{target}} en el editor? No afecta a lo ya publicado hasta que guardes."
     },
     "select": {
@@ -778,8 +841,8 @@
       "pageBackgroundLight": "Fondo claro de la app",
       "pageBackgroundDark": "Fondo oscuro de la app",
       "pageTextColor": "Color del texto de la app",
-      "labels": "Etiquetas de la interfaz",
-      "visibility": "Elementos visibles",
+      "labels": "Nombres de menús y frase de cabecera",
+      "visibility": "Botones e iconos visibles en la barra",
       "notice": "Aviso global",
       "enabled": "Activo",
       "text": "Texto",
@@ -794,11 +857,16 @@
       "showUserChip": "Datos del usuario en la barra",
       "showLogout": "Salida rápida",
       "home": "Inicio",
+      "market": "Mercado",
+      "management": "Gestión",
+      "sales": "Ventas",
       "catalog": "Catálogo",
       "orders": "Pedidos",
+      "assignedOrder": "Pedido asignado",
       "cart": "Carrito",
       "menu": "Menú",
       "logout": "Cerrar sesión",
+      "activity": "Actividad",
       "panel": "Panel",
       "users": "Usuarios",
       "permissions": "Permisos",
@@ -811,16 +879,16 @@
       "dashboard": "Dashboard",
       "radar": "Radar",
       "verifications": "Verificaciones",
-      "adminTagline": "Etiqueta para admin",
-      "verifierTagline": "Etiqueta para verificador",
-      "supplierTagline": "Etiqueta para proveedor",
-      "driverTagline": "Etiqueta para domiciliario",
-      "restaurantTagline": "Etiqueta para restaurante"
+      "adminTagline": "Frase bajo la marca (admin)",
+      "verifierTagline": "Frase bajo la marca (verificador)",
+      "supplierTagline": "Frase bajo la marca (proveedor)",
+      "driverTagline": "Frase bajo la marca (domiciliario)",
+      "restaurantTagline": "Frase bajo la marca (restaurante)"
     },
     "hub": {
       "eyebrow": "Mini-CMS · Técnico",
       "title": "Resumen de contenido",
-      "lead": "Consulta el estado de la landing y de la interfaz, y entra directo a editar lo que necesites.",
+      "lead": "Consulta el estado de la landing y de la interfaz por rol, y entra directo a editar lo que necesites.",
       "error": "No se pudo cargar el estado del contenido.",
       "retry": "Reintentar",
       "landing": {
@@ -830,10 +898,12 @@
       },
       "app": {
         "title": "Interfaz de la app",
-        "description": "Marca, colores, etiquetas, elementos visibles y aviso global para todas las cuentas.",
+        "description": "Marca, colores, etiquetas y visibilidad configurados por rol. Cada rol se publica por separado.",
         "view": "Ver app",
-        "preview_title": "Vista de la app",
-        "preview_note": "Así se ve la app con la configuración publicada."
+        "preview_title": "Vista de la app por rol",
+        "preview_select": "Selecciona un rol para previsualizar",
+        "preview_note": "Así se ve la configuración guardada de ese rol. Publica el rol desde el editor para aplicarla en su cuenta.",
+        "status_roles": "{{published}} de {{total}} roles publicados"
       },
       "status": {
         "published": "Publicado",
@@ -843,16 +913,17 @@
         "never": "Sin fecha de actualización"
       },
       "stats": {
+        "items": "Elementos editables",
         "surfaces": "Superficies editables",
-        "published": "Publicadas",
+        "published": "Publicados",
         "pending": "Por publicar"
       },
       "checklist": {
         "title": "Antes de publicar",
-        "item1": "Revisa la vista previa en escritorio y móvil.",
+        "item1": "Revisa la vista previa del rol en escritorio y móvil.",
         "item2": "Comprueba enlaces e imágenes externas.",
-        "item3": "Guarda los cambios y publica la superficie.",
-        "item4": "Abre la landing para confirmar el resultado."
+        "item3": "Guarda los cambios y publica solo el rol seleccionado.",
+        "item4": "Abre la landing o una cuenta del rol para confirmar el resultado."
       }
     },
     "guide": {
@@ -867,9 +938,9 @@
         "step2Title": "Edita por secciones",
         "step2Text": "Usa las pestañas del editor y revisa la vista previa mientras escribes.",
         "step3Title": "Guarda y publica",
-        "step3Text": "Guardar conserva el borrador; publicar activa el contenido para todos los usuarios.",
+        "step3Text": "Guardar conserva el borrador; publicar activa la vista solo para el rol elegido.",
         "step4Title": "Verifica el resultado",
-        "step4Text": "Abre la landing o entra a la app con otra cuenta para confirmar los cambios."
+        "step4Text": "Abre la landing o entra con una cuenta del rol publicado para confirmar los cambios."
       },
       "rules": {
         "title": "Buenas prácticas",

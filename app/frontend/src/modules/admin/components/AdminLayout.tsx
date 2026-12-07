@@ -7,7 +7,9 @@ import {
   LayoutDashboard,
 } from 'lucide-react';
 import { useAuth } from '../../../shared/context/AuthContext';
+import { useShellContent } from '../../../shared/context/ShellContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
+import { shellLabel } from '../../../shared/lib/shellContent';
 import { IconDashboard, IconTeam, IconKey, IconDocument } from '../../../shared/ui/Icons';
 import { hasAdminAccess, canManageContent, canVerifyAccounts } from '../../../shared/utils/permissions';
 
@@ -29,6 +31,8 @@ interface RailItem {
 export default function AdminLayout({ children }: { children?: React.ReactNode }) {
   const { user } = useAuth();
   const { t } = useLanguage();
+  const shell = useShellContent();
+  const label = (key: keyof typeof shell.labels, fallback: string) => shellLabel(shell, key, fallback);
   const navigate = useNavigate();
   const location = useLocation();
   
@@ -55,15 +59,15 @@ export default function AdminLayout({ children }: { children?: React.ReactNode }
     : [
         ...(canConfig
           ? [
-              { to: '/admin', label: t('nav.admin_activity'), end: true, icon: IconDashboard },
-              { to: '/admin/usuarios', label: t('nav.admin_users'), icon: IconTeam },
-              { to: '/admin/roles', label: t('nav.admin_roles'), icon: IconKey },
-              { to: '/admin/permisos', label: t('nav.admin_permissions'), icon: IconShield },
-              { to: '/admin/comercios', label: t('nav.admin_stores'), icon: IconTeam },
+              { to: '/admin', label: label('activity', t('nav.admin_activity')), end: true, icon: IconDashboard },
+              { to: '/admin/usuarios', label: label('users', t('nav.admin_users')), icon: IconTeam },
+              { to: '/admin/roles', label: label('roles', t('nav.admin_roles')), icon: IconKey },
+              { to: '/admin/permisos', label: label('permissions', t('nav.admin_permissions')), icon: IconShield },
+              { to: '/admin/comercios', label: label('stores', t('nav.admin_stores')), icon: IconTeam },
             ]
           : []),
         ...(canVerify
-          ? [{ to: '/admin/verificaciones', label: t('nav.admin_verifications'), icon: IconShield }]
+          ? [{ to: '/admin/verificaciones', label: label('verifications', t('nav.admin_verifications')), icon: IconShield }]
           : []),
         ...(canContent
           ? [{ to: '/admin/contenido', label: t('nav.admin_content'), icon: IconDocument }]
@@ -85,6 +89,44 @@ export default function AdminLayout({ children }: { children?: React.ReactNode }
     if (window.history.length > 1) navigate(-1);
     else navigate('/admin');
   };
+
+  if (isTechnician && canContent) {
+    return (
+      <div className="flex flex-col gap-4 h-full">
+        <div className="sticky top-14 z-20 rounded-2xl border border-slate-200/80 bg-white/95 p-2 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
+          <p className="mb-1.5 text-center text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400 dark:text-slate-500">
+            {t('nav.admin_content_panel')}
+          </p>
+          <nav
+            className="flex flex-wrap items-center justify-center gap-1 sm:gap-2"
+            aria-label={t('nav.admin_content_panel')}
+          >
+            {technicianNav.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  `inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold transition ${
+                    isActive
+                      ? 'bg-brand text-white shadow-sm'
+                      : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                  }`
+                }
+              >
+                <item.icon className="h-4 w-4 shrink-0" />
+                <span>{item.label}</span>
+              </NavLink>
+            ))}
+          </nav>
+        </div>
+
+        <main className="flex-1 overflow-x-hidden min-h-[500px]">
+          {children ?? <Outlet />}
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col md:flex-row gap-4 h-full">

@@ -543,17 +543,26 @@
       "shell": "App interface"
     },
     "tabs": {
-      "appearance": "Appearance",
-      "home": "Home",
-      "product": "Product",
-      "trust": "Trust",
-      "closing": "Closing",
+      "appearance": "Background and animations",
+      "home": "Hero and menu",
+      "product": "Product and simulator",
+      "trust": "Trust and testimonials",
+      "closing": "Closing and footer",
       "news": "Banners and news",
-      "brand": "Brand",
-      "colors": "Colors and background",
-      "labels": "Labels",
-      "visibility": "Visibility",
-      "notice": "Global notice"
+      "brand": "Brand and logo",
+      "colors": "App colors",
+      "header": "Top bar: texts and buttons",
+      "notice": "Notice banner",
+      "desc_appearance": "Changes the landing background, aurora, particles and colors.",
+      "desc_home": "Edits the top menu, main title, feature marquee, statistics and highlighted words.",
+      "desc_product": "Adjusts the feature cards and the landing simulator.",
+      "desc_trust": "Edits the roles, steps, comparison and testimonials.",
+      "desc_closing": "Changes the final call-to-action block and the footer.",
+      "desc_news": "Manages the promotional banners and landing news.",
+      "desc_brand": "Changes the product name, logo and tagline shown in the app header.",
+      "desc_colors": "Adjusts the header, buttons, backgrounds and text colors across the app.",
+      "desc_header": "Changes the menu names and header tagline for this role, and turns header icons on or off: notifications, user, theme, language, cart and log out. It does not change data or screens.",
+      "desc_notice": "Shows a notice bar at the top of every app page."
     },
     "error": {
       "load": "Could not load content",
@@ -562,9 +571,10 @@
     },
     "success": {
       "landing_saved": "Landing content saved successfully.",
-      "shell_saved": "Global interface saved. Changes already apply to all views.",
+      "shell_saved": "{{role}} interface saved. Changes already apply to that view.",
       "landing_published": "Content published on the landing page.",
-      "shell_published": "Global interface published in the app.",
+      "shell_published": "{{role}} interface published in the app.",
+      "shell_unpublished": "{{role}} interface disabled; that view returns to the original values.",
       "unpublished": "Content disabled; original values are shown.",
       "restored": "Original values restored in the editor. Remember to save."
     },
@@ -575,14 +585,15 @@
       "title_landing": "Landing content",
       "title_shell": "Application interface",
       "lead_landing": "Edit texts, colors, background, animations, banners and news without touching code. The preview updates as you type.",
-      "lead_shell": "Change branding, colors, background, labels and visible menu items across all accounts. Only safe fields: no HTML or scripts.",
+      "lead_shell": "Change branding, colors, background, labels and visible menu items only for the selected role. Only safe fields: no HTML or scripts.",
+      "lead_shell_role": "You are editing the {{role}} view. Save and publish only this role when the preview is ready.",
       "view_landing": "View landing ↗"
     },
     "payload": {
       "title_landing": "Landing content",
       "label_landing": "Landing",
-      "title_shell": "Global interface",
-      "label_shell": "Interface"
+      "title_shell": "Interface by role",
+      "label_shell": "Interface · roles"
     },
     "status": {
       "published": "Published",
@@ -603,10 +614,25 @@
     },
     "aria": {
       "surface": "Surface to edit",
+      "role": "Role to edit and publish",
       "sections": "Content sections",
       "preview_width": "Preview width",
       "desktop": "Desktop view",
-      "mobile": "Mobile view"
+      "mobile": "Mobile view",
+      "actions": "Content actions"
+    },
+    "rolebar": {
+      "title": "App views",
+      "field": "View",
+      "copy": "Choose the role you want to edit. Each view has its own draft and publication."
+    },
+    "subnav": {
+      "title": "Sections"
+    },
+    "actions": {
+      "title": "Editor actions",
+      "note_shell": "Changes are saved and published only for {{role}}.",
+      "note_landing": "Changes are saved and published for the public landing page."
     },
     "panel": {
       "editing": "Editing",
@@ -617,7 +643,43 @@
       "title": "Preview",
       "live_upper": "LIVE",
       "note_landing": "The preview uses the same styles as the landing page. Save and publish to see it at `/`.",
-      "note_shell": "The preview uses the same variables as the app. Save and publish to see it on any account."
+      "note_shell": "The preview uses the same variables as the app. Save and publish to see it for the selected role.",
+      "note_shell_role": "This preview uses the selected role's settings. Save and publish that role to apply it to its account.",
+      "live_view": "Live view (simulated role)",
+      "reload": "Reload",
+      "restricted": "The live view is only available to technician or admin.",
+      "data_note": "Shows the real app interface for the selected role. Data comes from the current session, so some modules may appear empty in non-admin roles.",
+      "iframe_title": "Live view for {{role}}"
+    },
+    "preview_roles": {
+      "admin_tagline": "Control panel",
+      "gerente_tagline": "Restaurant operations",
+      "proveedor_tagline": "Wholesale catalog",
+      "driver_tagline": "Routes and deliveries",
+      "verificador_tagline": "Business verification",
+      "admin_user": "Administrator",
+      "gerente_user": "Manager",
+      "proveedor_user": "Supplier",
+      "domiciliario_user": "Driver",
+      "verificador_user": "Verifier",
+      "admin_eyebrow": "Back office view",
+      "admin_title": "Operations control",
+      "admin_note": "Users, roles, businesses and audit in one place.",
+      "gerente_eyebrow": "Restaurant view",
+      "gerente_title": "Orders and catalog",
+      "gerente_note": "Review orders, suppliers and inventory status.",
+      "proveedor_admin_eyebrow": "Supplier view",
+      "proveedor_admin_title": "Catalog and dispatches",
+      "proveedor_admin_note": "Manage prices, stock and incoming orders.",
+      "domiciliario_eyebrow": "Driver view",
+      "domiciliario_title": "Delivery route",
+      "domiciliario_note": "Next stop, distance and estimated time.",
+      "verificador_eyebrow": "Verifier view",
+      "verificador_title": "Verification queue",
+      "verificador_note": "Review pending requests and business documents.",
+      "metric_1": "Active",
+      "metric_2": "Pending",
+      "metric_3": "Fulfillment"
     },
     "preview_section": {
       "palette": "Current palette",
@@ -625,13 +687,14 @@
       "on": "on",
       "off": "off",
       "words": "Animated phrases",
-      "shell_eyebrow": "App view for any role",
+      "shell_eyebrow": "App view by role",
       "recent_orders": "Recent orders",
-      "shell_note": "Header, background and button colors are applied across all views."
+      "shell_note": "Colors and labels apply only to the selected role when you publish it."
     },
     "restore": {
       "target_landing": "the landing page",
-      "target_shell": "the global interface",
+      "target_shell": "the role interface",
+      "target_shell_role": "the {{role}} interface",
       "confirm": "Restore all original values of {{target}} in the editor? This does not affect what is already published until you save."
     },
     "select": {
@@ -778,8 +841,8 @@
       "pageBackgroundLight": "App light background",
       "pageBackgroundDark": "App dark background",
       "pageTextColor": "App text color",
-      "labels": "Interface labels",
-      "visibility": "Visible elements",
+      "labels": "Menu names and header tagline",
+      "visibility": "Buttons and icons shown in the header",
       "notice": "Global notice",
       "enabled": "Enabled",
       "text": "Text",
@@ -794,11 +857,16 @@
       "showUserChip": "User details in the header",
       "showLogout": "Quick logout",
       "home": "Home",
+      "market": "Market",
+      "management": "Management",
+      "sales": "Sales",
       "catalog": "Catalog",
       "orders": "Orders",
+      "assignedOrder": "Assigned order",
       "cart": "Cart",
       "menu": "Menu",
       "logout": "Log out",
+      "activity": "Activity",
       "panel": "Panel",
       "users": "Users",
       "permissions": "Permissions",
@@ -811,16 +879,16 @@
       "dashboard": "Dashboard",
       "radar": "Radar",
       "verifications": "Verifications",
-      "adminTagline": "Tagline for admin",
-      "verifierTagline": "Tagline for verifier",
-      "supplierTagline": "Tagline for supplier",
-      "driverTagline": "Tagline for driver",
-      "restaurantTagline": "Tagline for restaurant"
+      "adminTagline": "Tagline under the brand (admin)",
+      "verifierTagline": "Tagline under the brand (verifier)",
+      "supplierTagline": "Tagline under the brand (supplier)",
+      "driverTagline": "Tagline under the brand (driver)",
+      "restaurantTagline": "Tagline under the brand (restaurant)"
     },
     "hub": {
       "eyebrow": "Mini-CMS · Technical",
       "title": "Content overview",
-      "lead": "Check the status of the landing page and the interface, then jump straight into editing.",
+      "lead": "Check the status of the landing page and the per-role interface, then jump straight into editing.",
       "error": "Could not load the content status.",
       "retry": "Retry",
       "landing": {
@@ -830,10 +898,12 @@
       },
       "app": {
         "title": "App interface",
-        "description": "Brand, colors, labels, visible elements and global notice for every account.",
+        "description": "Brand, colors, labels and visibility set per role. Each role is published separately.",
         "view": "View app",
-        "preview_title": "App preview",
-        "preview_note": "This is how the app looks with the published settings."
+        "preview_title": "App preview by role",
+        "preview_select": "Select a role to preview",
+        "preview_note": "This is the saved configuration for that role. Publish the role in the editor to apply it to its account.",
+        "status_roles": "{{published}} of {{total}} roles published"
       },
       "status": {
         "published": "Published",
@@ -843,16 +913,17 @@
         "never": "No update date"
       },
       "stats": {
+        "items": "Editable items",
         "surfaces": "Editable surfaces",
         "published": "Published",
         "pending": "Pending"
       },
       "checklist": {
         "title": "Before publishing",
-        "item1": "Review the preview on desktop and mobile.",
+        "item1": "Review the role preview on desktop and mobile.",
         "item2": "Check external links and images.",
-        "item3": "Save your changes and publish the surface.",
-        "item4": "Open the landing page to confirm the result."
+        "item3": "Save your changes and publish only the selected role.",
+        "item4": "Open the landing page or an account of that role to confirm the result."
       }
     },
     "guide": {
@@ -867,9 +938,9 @@
         "step2Title": "Edit by section",
         "step2Text": "Use the editor tabs and check the preview as you type.",
         "step3Title": "Save and publish",
-        "step3Text": "Saving keeps the draft; publishing activates the content for every user.",
+        "step3Text": "Saving keeps the draft; publishing activates the view only for the selected role.",
         "step4Title": "Verify the result",
-        "step4Text": "Open the landing page or sign in with another account to confirm the changes."
+        "step4Text": "Open the landing page or sign in with an account of the published role to confirm the changes."
       },
       "rules": {
         "title": "Best practices",

@@ -154,12 +154,12 @@ export default function Navbar() {
 
           {/* Acciones del Lado Derecho */}
           <div className="x-shell-actions flex items-center gap-2 sm:gap-2.5 ml-auto">
-            {isGerente && (
+            {isGerente && shell.visibility.showCart && (
               <Link
                 to="/mercado/carrito"
                 className="x-shell-icon-btn relative shrink-0 flex items-center justify-center h-9 w-9 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white transition border border-white/15 cursor-pointer"
-                title={t('nav.cart')}
-                aria-label={t('nav.cart')}
+                title={label('cart', t('nav.cart'))}
+                aria-label={label('cart', t('nav.cart'))}
               >
                 <IconCart className="w-4 h-4" />
                 {cartCount > 0 && (

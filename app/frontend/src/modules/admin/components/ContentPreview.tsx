@@ -11,6 +11,7 @@ export type PreviewSection =
   | 'novedades'
   | 'shell-brand'
   | 'shell-colors'
+  | 'shell-header'
   | 'shell-labels'
   | 'shell-visibility'
   | 'shell-notice';

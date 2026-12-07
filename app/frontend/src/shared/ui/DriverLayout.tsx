@@ -1,7 +1,9 @@
 import { NavLink, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useShellContent } from '../context/ShellContext';
 import { useLanguage } from '../context/LanguageContext';
+import { shellLabel } from '../lib/shellContent';
 import NotificationBell from './NotificationBell';
 import AccountMenu from './AccountMenu';
 import { IconGps, IconOrders } from './Icons';
@@ -16,18 +18,20 @@ export default function DriverLayout({ children }: { children: React.ReactNode }
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { t } = useLanguage();
+  const shell = useShellContent();
+  const label = (key: keyof typeof shell.labels, fallback: string) => shellLabel(shell, key, fallback);
 
   if (!user) return <Navigate to="/login" replace />;
   if (user.role !== 'domiciliario') return <>{children}</>;
 
   const tabs = [
-    { key: 'entrega', label: t('nav.my_route', 'Mi ruta'), to: '/repartidor', icon: IconGps, end: true },
+    { key: 'entrega', label: label('myRoute', t('nav.my_route', 'Mi ruta')), to: '/repartidor', icon: IconGps, end: true },
   ] as const;
 
   const subnavMap: Record<string, Array<{ to: string; label: string; icon: any; end?: boolean }>> = {
     entrega: [
-      { to: '/repartidor', label: t('nav.assigned_order', 'Pedido asignado'), icon: IconOrders, end: true },
-      { to: '/repartidor/ruta', label: t('nav.my_route', 'Mi ruta'), icon: IconGps },
+      { to: '/repartidor', label: label('assignedOrder', t('nav.assigned_order', 'Pedido asignado')), icon: IconOrders, end: true },
+      { to: '/repartidor/ruta', label: label('myRoute', t('nav.my_route', 'Mi ruta')), icon: IconGps },
     ],
   };
 

@@ -24,7 +24,14 @@ Contraseña para **todos** los usuarios: `demo1234` (restablecida el 2026-11-27;
 > Estado: cambios listos para subir a GitHub. Build del frontend verificado: `✓ built in 11.76s`.
 > API funcionando en `http://localhost:4000` (`/api/health` → `HTTP 200`, `db: connected`, `tables_ready: true`).
 
-> Sesión 2026-11-30: cierre de cobertura i18n ES/EN (13 namespaces pareados), etiquetas de roles/permisos que llegan de la BD traducidas al mostrarse (helper `dbLabels.ts`), landing/shell reactivos al cambio de idioma. Build OK (`✓ built in 14.49s`).
+> Sesi?n 2026-12-07: contenido por rol con vista previa real y secciones m?s claras.
+- **Shell por rol (v2)**: `shared/lib/shellContent.ts` modela estado por rol (`admin/gerente/proveedor_admin/domiciliario/verificador`) con defaults, merge y resolve por rol; `shared/context/ShellContext.tsx` resuelve el contenido publicado seg?n el rol autenticado.
+- **Editor de Aplicaci?n por rol** (`ContenidoAdmin.tsx`): selector de vista de negocio, borradores/guardar/publicar/despublicar/restaurar aislados por rol, y etiquetas/visibilidad filtradas a lo que cada vista usa realmente. `ContenidoResumen.tsx` muestra conteo por rol y abre vista previa de app.
+- **Vista previa real** (`modules/admin/components/AppLivePreview.tsx`): iframe same-origin (`/__preview...`) con simulaci?n de rol solo para `tecnico/admin` (query `previewRole` + `window.name`), sin impersonaci?n backend. `AuthContext` expone el rol simulado solo en preview; `ShellContext` aplica el borrador vivo por `postMessage` (`xupply:preview-shell` / `xupply:preview-ready`); `App.tsx` soporta `/__preview` y oculta chrome/cookie/feedback en preview.
+- **Secciones m?s claras**: el men? lateral de Aplicaci?n qued? en 4 secciones con descripci?n: **Marca y logo**, **Colores de la app**, **Barra superior: textos y botones** (nombres de men?s/frase de cabecera + iconos visibles) y **Banner de aviso**. Los men?s/etiquetas mostrados dependen del rol seleccionado.
+- **Etiquetas aplicadas en la UI real**: `RestaurantLayout`, `SupplierLayout`, `DriverLayout`, `AdminLayout`, `Navbar` (carrito) y `AccountMenu` (salir) usan `useShellContent` + `shellLabel`. Se agregaron claves de shell `market/management/sales/assignedOrder/activity` y visibilidad `showCart`/`showLogout`; `showCart` solo aplica a gerente.
+- **i18n ES/EN**: claves nuevas de secciones/labels/preview en `admin.json`; textos hardcodeados de `AppLivePreview` movidos a i18n.
+- **Verificaci?n**: claves i18n revisadas y `npm run build --prefix app/frontend` OK. Pendiente verificaci?n visual manual (390px/escritorio, ES/EN) y comprobaci?n en navegador del iframe/datos por rol.
 
 ---
 

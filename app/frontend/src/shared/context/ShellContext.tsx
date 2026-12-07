@@ -8,9 +8,10 @@ import {
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../api/client';
+import { useAuth } from './AuthContext';
 import {
   getDefaultShellContent,
-  mergeShellContent,
+  resolveShellContentForRole,
   SHELL_CONTENT_SLUG,
   type ShellContent,
 } from '../lib/shellContent';
@@ -23,11 +24,30 @@ interface ContentRow {
   is_active: boolean;
 }
 
-/** Carga una sola vez el bloque `ui.shell` publicado por el Técnico. */
+/** Carga una sola vez el bloque `ui.shell` y resuelve la vista del rol activo. */
 export function ShellProvider({ children }: { children: ReactNode }) {
   const { i18n } = useTranslation('ui');
+  const { user } = useAuth();
   const language = i18n.resolvedLanguage ?? i18n.language;
-  const [published, setPublished] = useState<unknown>(null);
+  const role = user?.role ?? null;
+  const [published, setPublished] = useState<{ body: unknown; is_active: boolean } | null>(null);
+  const [previewBody, setPreviewBody] = useState<unknown | null>(null);
+
+  useEffect(() => {
+    const isPreviewWindow = typeof window !== 'undefined' && (window.parent !== window || window.location.pathname.startsWith('/__preview/'));
+    if (!isPreviewWindow) return;
+    const handler = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
+      const data = event.data as { type?: string; content?: unknown } | null;
+      if (!data || data.type !== 'xupply:preview-shell') return;
+      setPreviewBody(data.content ?? null);
+    };
+    window.addEventListener('message', handler);
+    try {
+      window.parent.postMessage({ type: 'xupply:preview-ready' }, window.location.origin);
+    } catch {}
+    return () => window.removeEventListener('message', handler);
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -35,7 +55,7 @@ export function ShellProvider({ children }: { children: ReactNode }) {
       .then((rows) => {
         if (!alive || !Array.isArray(rows)) return;
         const row = rows.find((item) => item.slug === SHELL_CONTENT_SLUG && item.is_active);
-        setPublished(row?.body ?? null);
+        setPublished(row ? { body: row.body ?? null, is_active: row.is_active } : null);
       })
       .catch(() => {
         // Sin API o sin fila: se mantiene la interfaz original.
@@ -45,11 +65,15 @@ export function ShellProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // El label del aviso por defecto depende del idioma: se recalcula al cambiarlo.
-  const content = useMemo(
-    () => (published ? mergeShellContent(published) : getDefaultShellContent()),
-    [published, language]
-  );
+  // Vista previa en vivo: el editor envía el borrador por postMessage.
+  const content = useMemo(() => {
+    if (previewBody) {
+      return resolveShellContentForRole(previewBody, role, true);
+    }
+    return published
+      ? resolveShellContentForRole(published.body, role, published.is_active)
+      : getDefaultShellContent();
+  }, [previewBody, published, role, language]);
 
   return <ShellContext.Provider value={content}>{children}</ShellContext.Provider>;
 }

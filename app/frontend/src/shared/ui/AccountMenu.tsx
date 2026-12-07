@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useShellContent } from '../context/ShellContext';
 import { useLanguage } from '../context/LanguageContext';
+import { shellLabel } from '../lib/shellContent';
 import { roleDisplayName } from '../lib/dbLabels';
 import { hasAdminAccess } from '../utils/permissions';
 import { IconLogout, IconSettings } from './Icons';
@@ -20,6 +22,7 @@ function initials(name?: string | null, username?: string | null): string {
  */
 export default function AccountMenu({ showName = false }: { showName?: boolean }) {
   const { user, tenant, logout } = useAuth();
+  const shell = useShellContent();
   const navigate = useNavigate();
   const { t } = useLanguage();
 
@@ -123,17 +126,19 @@ export default function AccountMenu({ showName = false }: { showName?: boolean }
               <span>{t('settings.profile_platform')}</span>
             </Link>
 
-            <div className="mt-1 border-t border-slate-100 pt-2 dark:border-slate-800">
-              <button
-                type="button"
-                role="menuitem"
-                onClick={handleLogout}
-                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-bold text-rose-600 transition hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10"
-              >
-                <IconLogout className="h-4 w-4" />
-                <span>{t('nav.logout')}</span>
-              </button>
-            </div>
+            {shell.visibility.showLogout ? (
+              <div className="mt-1 border-t border-slate-100 pt-2 dark:border-slate-800">
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={handleLogout}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-bold text-rose-600 transition hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10"
+                >
+                  <IconLogout className="h-4 w-4" />
+                  <span>{shellLabel(shell, 'logout', t('nav.logout'))}</span>
+                </button>
+              </div>
+            ) : null}
           </div>
         </div>
       )}

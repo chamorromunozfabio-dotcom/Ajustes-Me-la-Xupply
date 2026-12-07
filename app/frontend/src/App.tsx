@@ -54,7 +54,12 @@ export default function App() {
   // La landing también se puede abrir desde el panel con la sesión activa,
   // sin la barra ni los menús de la aplicación.
   const isLandingPreview = location.pathname === '/landing';
-  const showAppChrome = !!user && !isLandingPreview;
+  const inPreviewFrame = typeof window !== 'undefined' && window.parent !== window && window.name.startsWith('xupply-preview:');
+  const isRolePreview = location.pathname.startsWith('/__preview') || inPreviewFrame;
+  const previewPath = location.pathname.startsWith('/__preview')
+    ? (location.pathname.replace(/^\/__preview/, '') || '/')
+    : location.pathname;
+  const showAppChrome = !!user && !isLandingPreview && !isRolePreview;
 
   return (
     <ShellProvider>
@@ -63,21 +68,21 @@ export default function App() {
         <div className="x-shell-app min-h-screen bg-slate-50 text-slate-800 dark:bg-[#0b1120] dark:text-slate-100 antialiased transition-colors duration-300">
           {showAppChrome && <Navbar />}
           <main
-            key={location.pathname}
+            key={previewPath}
             className={`x-shell-main ${showAppChrome ? 'mx-auto max-w-7xl px-4 py-6 pb-24 sm:pb-6' : ''}`}
           >
             <AppErrorBoundary>
               <Suspense fallback={loading}>
-                <Routes>
+                <Routes location={isRolePreview ? { ...location, pathname: previewPath } : location}>
                   {allRoutes}
                 </Routes>
               </Suspense>
             </AppErrorBoundary>
           </main>
           {showAppChrome && <BottomNav />}
-          {showAppChrome && (user.role === 'gerente' || user.role === 'proveedor_admin') && <AiFloatingWidget />}
-          <CookieConsent />
-          <FeedbackHost />
+          {showAppChrome && user && (user.role === 'gerente' || user.role === 'proveedor_admin') && <AiFloatingWidget />}
+          {!isRolePreview && <CookieConsent />}
+          {!isRolePreview && <FeedbackHost />}
         </div>
       </Suspense>
     </ShellProvider>

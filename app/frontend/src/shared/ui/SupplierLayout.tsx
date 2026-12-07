@@ -1,7 +1,9 @@
 import { NavLink, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useShellContent } from '../context/ShellContext';
 import { useLanguage } from '../context/LanguageContext';
+import { shellLabel } from '../lib/shellContent';
 import NotificationBell from './NotificationBell';
 import AccountMenu from './AccountMenu';
 import {
@@ -32,24 +34,26 @@ export default function SupplierLayout({ children }: { children: React.ReactNode
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { t } = useLanguage();
+  const shell = useShellContent();
+  const label = (key: keyof typeof shell.labels, fallback: string) => shellLabel(shell, key, fallback);
 
   if (!user) return <Navigate to="/login" replace />;
   if (user.role !== 'proveedor_admin') return <>{children}</>;
 
   const tabs = [
-    { key: 'inicio', label: t('nav.home'), to: '/', icon: IconDashboard, end: true },
-    { key: 'mercado', label: t('nav.sales'), to: '/catalogo', icon: IconCatalog },
-    { key: 'gestion', label: t('nav.management'), to: '/radar', icon: IconInventory },
+    { key: 'inicio', label: label('home', t('nav.home')), to: '/', icon: IconDashboard, end: true },
+    { key: 'mercado', label: label('sales', t('nav.sales')), to: '/catalogo', icon: IconCatalog },
+    { key: 'gestion', label: label('management', t('nav.management')), to: '/radar', icon: IconInventory },
   ] as const;
 
   const subnavMap: Record<string, Array<{ to: string; label: string; icon: any }>> = {
     mercado: [
-      { to: '/catalogo', label: t('nav.my_catalog'), icon: IconCatalog },
-      { to: '/pedidos', label: t('nav.orders'), icon: IconOrders },
-      { to: '/clientes', label: t('nav.clients'), icon: IconTeam },
+      { to: '/catalogo', label: label('myCatalog', t('nav.my_catalog')), icon: IconCatalog },
+      { to: '/pedidos', label: label('orders', t('nav.orders')), icon: IconOrders },
+      { to: '/clientes', label: label('clients', t('nav.clients')), icon: IconTeam },
     ],
     gestion: [
-      { to: '/radar', label: t('nav.stock_radar'), icon: IconGps },
+      { to: '/radar', label: label('radar', t('nav.stock_radar')), icon: IconGps },
       { to: '/logistica', label: t('nav.deliveries'), icon: IconGps },
       { to: '/equipo', label: t('nav.driver_fleet'), icon: IconTeam },
       { to: '/facturacion', label: t('nav.billing'), icon: IconInvoice },
