@@ -19,7 +19,7 @@ export default function UserDetailModal({ user, onClose }: { user: AdminUser; on
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{t('common.role')}</p>
             <p className="font-semibold">{roleDisplayName(user.role_label)}</p>

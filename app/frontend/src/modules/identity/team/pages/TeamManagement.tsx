@@ -7,6 +7,7 @@ import { confirmAction, errorMessage, toast } from '../../../../shared/utils/fee
 import { IconClose } from '../../../../shared/ui/Icons';
 import PasswordResetModal from '../../../../shared/ui/PasswordResetModal';
 import { roleDisplayName } from '../../../../shared/lib/dbLabels';
+import { DocumentType, validateDocumentNumber } from '../../../../shared/utils/documentValidation';
 import { TeamFormState, TeamRoleOption, TeamUser } from '../types';
 import TeamFilters from '../components/TeamFilters';
 import TeamUserFormModal from '../components/TeamUserFormModal';
@@ -36,6 +37,8 @@ export default function TeamManagement() {
     name: '',
     email: '',
     phone: '',
+    document_type: 'CC',
+    document_number: '',
     role_id: defaultRoleId,
     vehicle_type: 'ninguno',
     vehicle_plate: '',
@@ -47,7 +50,7 @@ export default function TeamManagement() {
   const [successMsg, setSuccessMsg] = useState('');
   const [loading, setLoading] = useState(true);
 
-  // Filtros dinámicos
+  // Filtros dinÃ¡micos
   const [activeTab, setActiveTab] = useState<'todos' | 'activos' | 'inactivos'>('todos');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -72,6 +75,14 @@ export default function TeamManagement() {
     e.preventDefault();
     setError('');
     setSuccessMsg('');
+    const cleanDoc = form.document_number.trim();
+    if (cleanDoc) {
+      const docErrKey = validateDocumentNumber((form.document_type || 'CC') as DocumentType, cleanDoc);
+      if (docErrKey) {
+        setError(t(docErrKey));
+        return;
+      }
+    }
     try {
       if (editingUser) {
         await api(`/users/${editingUser.id}`, {
@@ -80,6 +91,8 @@ export default function TeamManagement() {
             name: form.name.trim(),
             email: form.email.trim() || null,
             phone: form.phone.trim() || null,
+            document_type: cleanDoc ? form.document_type || 'CC' : null,
+            document_number: cleanDoc || null,
             role_id: Number(form.role_id),
             vehicle_type: isSupplier && form.vehicle_type !== 'ninguno' ? form.vehicle_type : null,
             vehicle_plate: isSupplier ? form.vehicle_plate.trim().toUpperCase() || null : null,
@@ -95,6 +108,8 @@ export default function TeamManagement() {
             name: form.name.trim(),
             email: form.email.trim() || null,
             phone: form.phone.trim() || null,
+            document_type: cleanDoc ? form.document_type || 'CC' : null,
+            document_number: cleanDoc || null,
             role_id: Number(form.role_id),
             vehicle_type: isSupplier && form.vehicle_type !== 'ninguno' ? form.vehicle_type : null,
             vehicle_plate: isSupplier ? form.vehicle_plate.trim().toUpperCase() || null : null,
@@ -110,6 +125,8 @@ export default function TeamManagement() {
         name: '',
         email: '',
         phone: '',
+        document_type: 'CC',
+        document_number: '',
         role_id: defaultRoleId,
         vehicle_type: 'ninguno',
         vehicle_plate: '',
@@ -128,6 +145,8 @@ export default function TeamManagement() {
       name: u.name,
       email: u.email || '',
       phone: u.phone || '',
+      document_type: u.document_type || 'CC',
+      document_number: u.document_number || '',
       role_id: u.role_id || defaultRoleId,
       vehicle_type: u.vehicle_type || 'ninguno',
       vehicle_plate: u.vehicle_plate || '',
@@ -173,7 +192,7 @@ export default function TeamManagement() {
     }
   };
 
-  // Filtrado según pestaña y búsqueda
+  // Filtrado segÃºn pestaÃ±a y bÃºsqueda
   const filteredUsers = useMemo(() => {
     let list = users;
     if (activeTab === 'activos') list = list.filter((u) => u.is_active);
@@ -219,6 +238,8 @@ export default function TeamManagement() {
               name: '',
               email: '',
               phone: '',
+              document_type: 'CC',
+              document_number: '',
               role_id: defaultRoleId,
               vehicle_type: 'ninguno',
               vehicle_plate: '',
@@ -258,7 +279,7 @@ export default function TeamManagement() {
         </div>
       )}
 
-      {/* Pestañas de Filtrado y Buscador Dinámico */}
+      {/* PestaÃ±as de Filtrado y Buscador DinÃ¡mico */}
       <TeamFilters
         activeTab={activeTab}
         onTabChange={setActiveTab}
@@ -283,7 +304,7 @@ export default function TeamManagement() {
         />
       )}
 
-      {/* Vista Móvil: Tarjetas Responsivas (Especial para Android) */}
+      {/* Vista MÃ³vil: Tarjetas Responsivas (Especial para Android) */}
       <MobileUserCards
         users={filteredUsers}
         onEdit={handleEdit}
@@ -292,7 +313,7 @@ export default function TeamManagement() {
         onOpenLogistics={() => navigate('/logistica')}
       />
 
-      {/* Vista Desktop: Tabla Dinámica */}
+      {/* Vista Desktop: Tabla DinÃ¡mica */}
       <DesktopUserTable
         users={filteredUsers}
         onEdit={handleEdit}

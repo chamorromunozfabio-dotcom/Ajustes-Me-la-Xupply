@@ -99,8 +99,8 @@ export default function Accounting() {
                     {t(`accounting.type.${tx.type}`, { defaultValue: tx.type })}
                   </span>
                 </td>
-                <td className="px-3 py-2">{tx.description ?? '—'}</td>
-                <td className="px-3 py-2">{tx.category ?? '—'}</td>
+                <td className="px-3 py-2">{tx.description ?? 'â€”'}</td>
+                <td className="px-3 py-2">{tx.category ?? 'â€”'}</td>
                 <td className={`px-3 py-2 text-right font-medium ${tx.type === 'ingreso' ? 'text-green-600' : 'text-red-600'}`}>
                   {formatMoney(tx.amount, locale)}
                 </td>
@@ -129,7 +129,7 @@ export default function Accounting() {
               <label className="mb-1 block text-sm font-medium">{t('accounting.modal.description')}</label>
               <input value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className={input} />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="mb-1 block text-sm font-medium">{t('accounting.modal.category')}</label>
                 <input value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className={input} />

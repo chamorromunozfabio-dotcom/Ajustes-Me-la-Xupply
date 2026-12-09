@@ -98,7 +98,7 @@
       "inactive": "Inactive"
     },
     "table": {
-      "role_tenant": "Role / Tenant",
+      "role_tenant": "Role / Business",
       "empty": "No users found",
       "password": "Password"
     },
@@ -110,11 +110,15 @@
       "create_title": "Create User",
       "username_label": "Username *",
       "password_label": "Password *",
+      "password_optional_label": "New password",
+      "password_optional_hint": "Leave blank to keep current (min. 8 characters).",
       "name_label": "Name *",
       "role_label": "Role *",
       "email_label": "Email",
       "phone_label": "Phone",
-      "tenant_title": "Tenant Link",
+      "document_type_label": "Document type",
+      "document_number_label": "Document number",
+      "tenant_title": "Assigned Business",
       "platform_verifier": "The verifier is a platform role: it reviews accounts from all restaurants and suppliers and does not require a restaurant or supplier.",
       "platform_generic": "This is a platform role: it does not require a restaurant or supplier.",
       "restaurant_label": "Restaurant *",
@@ -136,7 +140,7 @@
     },
     "detail": {
       "title": "User Details",
-      "tenant": "Tenant Link",
+      "tenant": "Assigned Business",
       "restaurant_line": "Restaurant: {{name}}",
       "branch_line": "Branch: {{name}}",
       "supplier_line": "Supplier: {{name}}",
@@ -182,6 +186,9 @@
       "display_name_placeholder": "e.g.: Sales Supervisor"
     },
     "perms": {
+      "module": "Module",
+      "read": "Read",
+      "write": "Write",
       "modal_title": "Permissions: {{name}}",
       "full_access_title": "Full Access",
       "full_access_body": "The Administrator role has implicit global access to all modules through a bypass. Its detailed permissions cannot and need not be edited.",

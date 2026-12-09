@@ -3,10 +3,21 @@ import { useState, useEffect, FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Building2, KeyRound, ShieldCheck, Truck, UserRound } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import {
+  DOCUMENT_RULES,
+  DOCUMENT_TYPES,
+  DocumentType,
+  handleDigitsOnlyKeyDown,
+  handleDocumentKeyDown,
+  sanitizeDigits,
+  sanitizeDocumentInput,
+  validateDocumentNumber,
+} from '../../../../shared/utils/documentValidation';
 import { api } from '../../../../shared/api/client';
 import { useAuth } from '../../../../shared/context/AuthContext';
 import { useNotifications } from '../../../../shared/context/NotificationContext';
 import { permissionName, roleDescription, roleDisplayName } from '../../../../shared/lib/dbLabels';
+import { getCategoriesForBusiness } from '../../../../shared/lib/businessCategories';
 
 type TabKey = 'business' | 'account' | 'vehicle' | 'role' | 'security';
 
@@ -63,6 +74,8 @@ export default function MyProfile() {
     name: '',
     email: '',
     phone: '',
+    document_type: 'CC',
+    document_number: '',
   });
 
   const [vehicleForm, setVehicleForm] = useState({
@@ -79,12 +92,14 @@ export default function MyProfile() {
   useEffect(() => {
     let cancelled = false;
     const requests: Promise<unknown>[] = [
-      api<{ name?: string | null; email?: string | null; phone?: string | null; vehicle_type?: string | null; vehicle_plate?: string | null }>('/auth/me').then((data) => {
+      api<{ name?: string | null; email?: string | null; phone?: string | null; document_type?: string | null; document_number?: string | null; vehicle_type?: string | null; vehicle_plate?: string | null }>('/auth/me').then((data) => {
         if (cancelled) return;
         setAccountForm({
           name: data.name || '',
           email: data.email || '',
           phone: data.phone || '',
+          document_type: data.document_type || 'CC',
+          document_number: data.document_number || '',
         });
         setVehicleForm({
           vehicle_type: data.vehicle_type || 'ninguno',
@@ -155,11 +170,23 @@ export default function MyProfile() {
       toast(t('profile.nameRequired'), 'error');
       return;
     }
+    const cleanDoc = accountForm.document_number.trim();
+    if (cleanDoc) {
+      const docErrKey = validateDocumentNumber((accountForm.document_type || 'CC') as DocumentType, cleanDoc);
+      if (docErrKey) {
+        toast(t(docErrKey), 'error');
+        return;
+      }
+    }
     setSavingAccount(true);
     try {
       await api('/auth/me', {
         method: 'PUT',
-        body: JSON.stringify(accountForm),
+        body: JSON.stringify({
+          ...accountForm,
+          document_type: cleanDoc ? accountForm.document_type : null,
+          document_number: cleanDoc || null,
+        }),
       });
       await refreshUser();
       toast(t('profile.accountUpdated'), 'success');
@@ -435,11 +462,17 @@ export default function MyProfile() {
                   </div>
                   <div>
                     <label className={labelClass}>{t('profile.category')}</label>
-                    <input
+                    <select
                       value={businessForm.category}
                       onChange={(e) => setBusinessForm({ ...businessForm, category: e.target.value })}
                       className={inputClass}
-                    />
+                    >
+                      {getCategoriesForBusiness(user?.role === 'proveedor_admin' ? 'supplier' : 'restaurant', businessForm.category).map((cat) => (
+                        <option key={cat.value} value={cat.value}>
+                          {cat.label}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                   <div className="md:col-span-2">
                     <label className={labelClass}>{t('profile.description')}</label>
@@ -534,8 +567,52 @@ export default function MyProfile() {
                       <input
                         id="profile-phone"
                         type="tel"
+                        inputMode="numeric"
+                        maxLength={10}
                         value={accountForm.phone}
-                        onChange={(e) => setAccountForm({ ...accountForm, phone: e.target.value })}
+                        onKeyDown={handleDigitsOnlyKeyDown}
+                        onChange={(e) => setAccountForm({ ...accountForm, phone: sanitizeDigits(e.target.value, 10) })}
+                        className={inputClass}
+                      />
+                    </div>
+                    <div>
+                      <label className={labelClass} htmlFor="profile-doc-type">
+                        {t('register.form.documentType')}
+                      </label>
+                      <select
+                        id="profile-doc-type"
+                        value={accountForm.document_type}
+                        onChange={(e) => {
+                          const nextType = e.target.value as DocumentType;
+                          setAccountForm((prev) => ({
+                            ...prev,
+                            document_type: nextType,
+                            document_number: sanitizeDocumentInput(nextType, prev.document_number),
+                          }));
+                        }}
+                        className={inputClass}
+                      >
+                        {DOCUMENT_TYPES.map((dt) => (
+                          <option key={dt} value={dt}>{dt}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className={labelClass} htmlFor="profile-doc-number">
+                        {t('register.form.repDocument')}
+                      </label>
+                      <input
+                        id="profile-doc-number"
+                        value={accountForm.document_number}
+                        onKeyDown={(e) => handleDocumentKeyDown((accountForm.document_type || 'CC') as DocumentType, e)}
+                        onChange={(e) =>
+                          setAccountForm({
+                            ...accountForm,
+                            document_number: sanitizeDocumentInput((accountForm.document_type || 'CC') as DocumentType, e.target.value),
+                          })
+                        }
+                        inputMode={DOCUMENT_RULES[(accountForm.document_type || 'CC') as DocumentType].inputMode}
+                        maxLength={DOCUMENT_RULES[(accountForm.document_type || 'CC') as DocumentType].maxLength}
                         className={inputClass}
                       />
                     </div>

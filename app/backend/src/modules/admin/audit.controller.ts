@@ -5,7 +5,6 @@ import bcrypt from 'bcryptjs';
 import { logAudit } from '../../shared/lib/audit';
 import { emitToUser, emitToRole } from '../../shared/lib/realtime';
 import { getEmailStatus, sendTestEmail, checkEmailDns } from '../../shared/lib/email';
-import { normalizeTenantIdsForRole, validateTenantScope } from '../../shared/lib/userTenant';
 import { pagination } from './admin.service';
 import { usernameExists, getRoleName, restaurantExists, branchExists, supplierExists, findUserById, countActiveAdmins, listRoles as listRolesRow, findRoleById, roleNameExists, findRole, updatePassword, forceLogout, deleteUser as deleteUserRow } from './admin.repository';
 

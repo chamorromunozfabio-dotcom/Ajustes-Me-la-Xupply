@@ -24,7 +24,7 @@ export function OfferModal({ ...props }: Props) {
                 })}
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="mb-1 block text-xs font-bold text-slate-700">{t('offer_modal.quantity')}</label>
                   <input

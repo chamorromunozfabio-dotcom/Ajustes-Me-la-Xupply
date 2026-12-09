@@ -2,6 +2,15 @@ import { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from '../../../../shared/ui/Modal';
 import { TeamFormState, TeamRoleOption, TeamUser } from '../types';
+import {
+  DOCUMENT_RULES,
+  DOCUMENT_TYPES,
+  DocumentType,
+  handleDigitsOnlyKeyDown,
+  handleDocumentKeyDown,
+  sanitizeDigits,
+  sanitizeDocumentInput,
+} from '../../../../shared/utils/documentValidation';
 
 export default function TeamUserFormModal({
   form,
@@ -22,6 +31,8 @@ export default function TeamUserFormModal({
 }) {
   const { t } = useTranslation('identity');
   const roleLabel = t(isSupplier ? 'common.role.delivery' : 'common.role.employee');
+  const docType = (DOCUMENT_TYPES.includes(form.document_type as DocumentType) ? form.document_type : 'CC') as DocumentType;
+  const docRule = DOCUMENT_RULES[docType];
 
   return (
     <Modal
@@ -77,8 +88,40 @@ export default function TeamUserFormModal({
             <label className="x-label">{t('team.form.phone')}</label>
             <input
               value={form.phone}
-              onChange={(e) => onChange({ phone: e.target.value })}
+              onKeyDown={handleDigitsOnlyKeyDown}
+              onChange={(e) => onChange({ phone: sanitizeDigits(e.target.value, 10) })}
               placeholder={t('team.form.phonePlaceholder')}
+              inputMode="numeric"
+              maxLength={10}
+              className="x-input w-full"
+            />
+          </div>
+          <div>
+            <label className="x-label">{t('register.form.documentType')}</label>
+            <select
+              value={docType}
+              onChange={(e) => {
+                const nextType = e.target.value as DocumentType;
+                onChange({
+                  document_type: nextType,
+                  document_number: sanitizeDocumentInput(nextType, form.document_number),
+                });
+              }}
+              className="x-select w-full"
+            >
+              {DOCUMENT_TYPES.map((dt) => (
+                <option key={dt} value={dt}>{dt}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="x-label">{t('register.form.repDocument')}</label>
+            <input
+              value={form.document_number}
+              onKeyDown={(e) => handleDocumentKeyDown(docType, e)}
+              onChange={(e) => onChange({ document_number: sanitizeDocumentInput(docType, e.target.value) })}
+              inputMode={docRule.inputMode}
+              maxLength={docRule.maxLength}
               className="x-input w-full"
             />
           </div>

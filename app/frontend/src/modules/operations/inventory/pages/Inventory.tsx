@@ -109,7 +109,7 @@ export default function Inventory() {
           <div className="grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3">
             {alerts.map((a) => (
               <div key={a.id} className="rounded border bg-white p-2 text-sm">
-                <b>{a.name}</b> · {a.current_stock}/{a.min_stock} {a.unit}
+                <b>{a.name}</b> Â· {a.current_stock}/{a.min_stock} {a.unit}
                 <span className="ml-2 rounded bg-red-100 px-2 py-0.5 text-xs text-red-700">
                   {t(`status.${a.stock_status}`, { defaultValue: a.stock_status })}
                 </span>
@@ -127,7 +127,7 @@ export default function Inventory() {
               <div key={p.id} className="rounded border bg-white p-2 text-sm">
                 <b>{p.item_name}</b>
                 <p className="text-xs">
-                  {t('urgency')}: {t(`prediction.urgency.${p.urgency}`, { defaultValue: p.urgency })} · {t('trend')}:{' '}
+                  {t('urgency')}: {t(`prediction.urgency.${p.urgency}`, { defaultValue: p.urgency })} Â· {t('trend')}:{' '}
                   {t(`prediction.trend.${p.trend}`, { defaultValue: p.trend })}
                 </p>
                 <p className="text-xs font-medium text-indigo-700">
@@ -156,7 +156,7 @@ export default function Inventory() {
             {items.map((i) => (
               <tr key={i.id} className="border-b">
                 <td className="px-3 py-2">{i.name}</td>
-                <td className="px-3 py-2">{i.category ?? '—'}</td>
+                <td className="px-3 py-2">{i.category ?? 'â€”'}</td>
                 <td className="px-3 py-2 text-right">{i.current_stock} {i.unit}</td>
                 <td className="px-3 py-2 text-right">{i.min_stock}</td>
                 <td className="px-3 py-2">
@@ -201,7 +201,7 @@ export default function Inventory() {
               <label className="mb-1 block text-sm font-medium">{t('fields.category')}</label>
               <input value={form.category} onChange={set('category')} className={input} />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="mb-1 block text-sm font-medium">{t('fields.unit')}</label>
                 <select value={form.unit} onChange={set('unit')} className={input}>

@@ -5,7 +5,6 @@ import bcrypt from 'bcryptjs';
 import { logAudit } from '../../shared/lib/audit';
 import { emitToUser, emitToRole } from '../../shared/lib/realtime';
 import { getEmailStatus, sendTestEmail, checkEmailDns } from '../../shared/lib/email';
-import { normalizeTenantIdsForRole, validateTenantScope } from '../../shared/lib/userTenant';
 import { pagination } from './admin.service';
 import { usernameExists, getRoleName, restaurantExists, branchExists, supplierExists, findUserById, countActiveAdmins, listRoles as listRolesRow, findRoleById, roleNameExists, findRole, updatePassword, forceLogout, deleteUser as deleteUserRow } from './admin.repository';
 
@@ -48,7 +47,7 @@ export async function getStats(req: Request, res: Response, next: NextFunction) 
     
     stats.kpis = kpi.rows[0];
 
-    // Gr├íficos: Ventas por d├¡a
+    // Grâ”œÃ­ficos: Ventas por dâ”œÂ¡a
     const salesByDay = await query(`
       SELECT date(created_at) as date, SUM(total)::float8 as total
       FROM orders

@@ -5,7 +5,7 @@ import { useShellContent } from '../context/ShellContext';
 import { useLanguage } from '../context/LanguageContext';
 import { shellLabel } from '../lib/shellContent';
 import NotificationBell from './NotificationBell';
-import AccountMenu from './AccountMenu';
+import ShellMobileNav from './ShellMobileNav';
 import { IconGps, IconOrders } from './Icons';
 
 function sectionFromPath(pathname: string): string {
@@ -47,7 +47,7 @@ export default function DriverLayout({ children }: { children: React.ReactNode }
   return (
     <div className="space-y-4">
       <div
-        className="sm:hidden flex items-center justify-between gap-2 rounded-2xl px-3 py-2.5 text-white shadow-lg border border-white/10"
+        className="md:hidden sticky top-2 z-40 flex items-center justify-between gap-2 rounded-2xl px-3 py-2.5 text-white shadow-lg border border-white/10"
         style={{ background: 'linear-gradient(120deg, var(--shell-header-from, #166F80), var(--shell-header-via, #1F8FA3), var(--shell-header-to, #1A7F92))', color: 'var(--shell-header-text, #FFFFFF)' }}
       >
         <div className="flex items-center gap-2 min-w-0">
@@ -66,12 +66,12 @@ export default function DriverLayout({ children }: { children: React.ReactNode }
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <NotificationBell />
-          <AccountMenu />
+          <ShellMobileNav items={tabs} subitems={subnav} activeKey={section} />
         </div>
       </div>
 
       {showBack && (
-        <div className="hidden sm:flex">
+        <div className="hidden md:flex">
           <button type="button" onClick={handleBack} className="x-btn inline-flex items-center gap-2">
             <ArrowLeft className="h-4 w-4" />
             <span>{t('back')}</span>
@@ -79,8 +79,8 @@ export default function DriverLayout({ children }: { children: React.ReactNode }
         </div>
       )}
 
-      <nav className="x-shell-rail overflow-x-auto no-scrollbar">
-        <div className="flex gap-1.5 min-w-max md:min-w-0 md:w-full md:justify-center">
+      <nav className="hidden md:block x-shell-rail">
+        <div className="flex gap-1.5 w-full justify-center">
           {tabs.map((tab) => {
             const active = section === tab.key;
             const Icon = tab.icon;
@@ -105,9 +105,9 @@ export default function DriverLayout({ children }: { children: React.ReactNode }
 
       <div className={subnav ? 'flex flex-col md:flex-row gap-4' : ''}>
         {subnav && (
-          <aside className="w-full md:w-56 shrink-0">
-            <div className="x-shell-rail sticky top-2 md:top-32">
-              <nav className="x-shell-rail__nav flex flex-row md:flex-col gap-1.5 overflow-x-auto md:overflow-visible pb-1 md:pb-0 no-scrollbar">
+          <aside className="hidden md:block w-56 shrink-0">
+            <div className="x-shell-rail sticky top-32">
+              <nav className="x-shell-rail__nav flex flex-col gap-1.5">
                 {subnav.map((item) => (
                   <NavLink
                     key={item.to}

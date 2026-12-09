@@ -10,11 +10,11 @@
 }
 
 .dark .ce {
-  --ce-surface: #0f172a;
-  --ce-surface-2: #111c31;
-  --ce-border: #1e293b;
-  --ce-text: #e2e8f0;
-  --ce-muted: #94a3b8;
+  --ce-surface: #111e1c;
+  --ce-surface-2: #172825;
+  --ce-border: #223a36;
+  --ce-text: #eaf3f1;
+  --ce-muted: #97b1ac;
 }
 
 .ce__header {
@@ -68,7 +68,7 @@
 }
 
 .dark .ce__rolepick {
-  background: #1d2a3d;
+  background: #172825;
 }
 
 .ce__rolepick-label {
@@ -118,8 +118,8 @@
 }
 
 .dark .ce__rolepick select option {
-  background: #0f172a;
-  color: #e2e8f0;
+  background: #111e1c;
+  color: #eaf3f1;
 }
 
 .ce__rolepick--block {
@@ -144,18 +144,21 @@
 
 .ce__surface {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 4px;
   padding: 4px;
   border: 1px solid var(--ce-border);
   border-radius: 11px;
   background: var(--ce-surface-2);
   margin-bottom: 12px;
+  max-width: 100%;
 }
 
 .ce__surface button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  flex: 0 0 auto;
   border: 1px solid transparent;
   border-radius: 8px;
   padding: 7px 12px;
@@ -164,6 +167,7 @@
   font-size: 0.76rem;
   font-weight: 800;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .ce__surface--dirty::after {
@@ -291,9 +295,9 @@
   color: #fbbf24;
 }
 .dark .ce__btn--restore {
-  border-color: #334155;
-  background: #1d2a3d;
-  color: #cbd5e1;
+  border-color: #223a36;
+  background: #172825;
+  color: #c6dad6;
 }
 
 .ce__btn--danger {
@@ -1496,7 +1500,7 @@ textarea.ce-input {
   color: var(--shell-primary, #0284c7);
 }
 
-/* En pantallas estrechas la navegación del mockup pasa a una segunda fila
+/* En pantallas estrechas la navegaciÃ³n del mockup pasa a una segunda fila
    para que la marca y las acciones no se recorten. */
 @media (max-width: 480px) {
   .sp__header {

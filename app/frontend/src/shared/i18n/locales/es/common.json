@@ -92,7 +92,7 @@
   "role": {
     "gerente": "Gerente Restaurante",
     "proveedor_admin": "Proveedor Mayorista",
-    "domiciliario": "Domiciliario / Conductor",
+    "domiciliario": "Domiciliario",
     "admin": "Administrador",
     "verificador": "Verificador",
     "tecnico": "Técnico"

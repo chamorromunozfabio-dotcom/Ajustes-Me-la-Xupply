@@ -92,7 +92,7 @@
   "role": {
     "gerente": "Restaurant Manager",
     "proveedor_admin": "Wholesale Supplier",
-    "domiciliario": "Courier / Driver",
+    "domiciliario": "Courier",
     "admin": "Administrator",
     "verificador": "Verifier",
     "tecnico": "Technician"

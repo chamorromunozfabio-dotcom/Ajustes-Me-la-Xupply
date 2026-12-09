@@ -9,6 +9,8 @@ export interface User {
   branch_id: number | null;
   phone?: string | null;
   email?: string | null;
+  document_type?: string | null;
+  document_number?: string | null;
   vehicle_type?: string | null;
   vehicle_plate?: string | null;
   permissions?: string[];

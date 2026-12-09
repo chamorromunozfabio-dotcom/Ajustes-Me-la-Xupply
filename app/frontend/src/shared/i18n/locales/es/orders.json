@@ -78,7 +78,7 @@
     "cancel": "Cancelar pedido",
     "sync": "Los cambios se sincronizan en tiempo real.",
     "assign_modal": "Asignar Domiciliario y Programar Entrega",
-    "select_driver": "Seleccionar Domiciliario / Conductor:",
+    "select_driver": "Seleccionar Domiciliario:",
     "choose_user": "-- Elige un usuario del sistema --",
     "no_users": "No se encontraron usuarios registrados.",
     "vehicle_optional": "Vehículo de Entrega (opcional):",

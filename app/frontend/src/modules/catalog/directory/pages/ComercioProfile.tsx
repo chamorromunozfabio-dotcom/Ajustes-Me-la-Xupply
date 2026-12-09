@@ -119,7 +119,7 @@ export default function ComercioProfile() {
           <div className="flex-1 text-center sm:text-left z-10 pb-2 sm:pb-4">
             <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white drop-shadow-sm">{profile.name}</h1>
             <p className="text-sm font-bold text-slate-600 dark:text-slate-300 mt-1">
-              {isSupplier ? t('supplier_wholesale', { ns: 'common' }) : t('restaurant', { ns: 'common' })} • {profile.city || t('unknown_location', { ns: 'common' })}
+              {isSupplier ? t('supplier_wholesale', { ns: 'common' }) : t('restaurant', { ns: 'common' })} â€¢ {profile.city || t('unknown_location', { ns: 'common' })}
             </p>
             {isSupplier && profile.rating && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/30 text-xs font-bold text-amber-700 dark:text-amber-400 mt-3">
@@ -148,22 +148,22 @@ export default function ComercioProfile() {
               {profile.description && (
                 <p className="pb-4 border-b border-slate-100 dark:border-slate-800 leading-relaxed">{profile.description}</p>
               )}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <p className="text-xs font-bold text-slate-400 uppercase mb-1">{t('nit', { ns: 'common' })}</p>
-                  <p className="font-medium text-slate-700 dark:text-slate-200">{profile.nit || '—'}</p>
+                  <p className="font-medium text-slate-700 dark:text-slate-200">{profile.nit || 'â€”'}</p>
                 </div>
                 <div>
                   <p className="text-xs font-bold text-slate-400 uppercase mb-1">{t('phone', { ns: 'common' })}</p>
-                  <p className="font-medium text-slate-700 dark:text-slate-200">{profile.phone || '—'}</p>
+                  <p className="font-medium text-slate-700 dark:text-slate-200">{profile.phone || 'â€”'}</p>
                 </div>
                 <div className="col-span-2">
                   <p className="text-xs font-bold text-slate-400 uppercase mb-1">{t('email', { ns: 'common' })}</p>
-                  <p className="font-medium text-slate-700 dark:text-slate-200">{profile.email || '—'}</p>
+                  <p className="font-medium text-slate-700 dark:text-slate-200">{profile.email || 'â€”'}</p>
                 </div>
                 <div className="col-span-2">
                   <p className="text-xs font-bold text-slate-400 uppercase mb-1">{t('address', { ns: 'common' })}</p>
-                  <p className="font-medium text-slate-700 dark:text-slate-200">{profile.address || '—'}</p>
+                  <p className="font-medium text-slate-700 dark:text-slate-200">{profile.address || 'â€”'}</p>
                 </div>
                 {isSupplier && profile.category && (
                   <div className="col-span-2">
@@ -244,7 +244,7 @@ export default function ComercioProfile() {
             {catalog.length === 0 ? (
               <div className="py-16 flex flex-col items-center justify-center text-center bg-slate-50 dark:bg-slate-800/30 border border-dashed border-slate-200 dark:border-slate-700 rounded-2xl">
                 <div className="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mb-4">
-                  <span className="text-2xl opacity-50">📦</span>
+                  <span className="text-2xl opacity-50">ðŸ“¦</span>
                 </div>
                 <h3 className="font-bold text-slate-700 dark:text-slate-300 mb-1">{t('no_products')}</h3>
                 <p className="text-sm text-slate-500 max-w-sm">{t('no_products_text')}</p>

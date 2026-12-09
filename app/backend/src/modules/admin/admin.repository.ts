@@ -29,11 +29,23 @@ export function countActiveAdmins() {
 }
 
 export function listRoles() {
-  return query('SELECT id, name, display_name, description, created_at, updated_at FROM roles ORDER BY id');
+  return query(`
+    SELECT r.id, r.name, r.display_name, r.description, COALESCE(r.is_active, TRUE) AS is_active,
+           r.created_at, r.updated_at,
+           (SELECT COUNT(*)::int FROM role_permissions rp WHERE rp.role_id = r.id) AS permissions_count
+    FROM roles r
+    ORDER BY r.id
+  `);
 }
 
 export function findRoleById(id: number | string | null) {
-  return query('SELECT id, name, display_name, description, created_at, updated_at FROM roles WHERE id = $1', [id]);
+  return query(`
+    SELECT r.id, r.name, r.display_name, r.description, COALESCE(r.is_active, TRUE) AS is_active,
+           r.created_at, r.updated_at,
+           (SELECT COUNT(*)::int FROM role_permissions rp WHERE rp.role_id = r.id) AS permissions_count
+    FROM roles r
+    WHERE r.id = $1
+  `, [id]);
 }
 
 export function roleNameExists(name: string) {

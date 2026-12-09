@@ -196,24 +196,24 @@ export interface LandingContent {
 
 export const DEFAULT_LANDING_APPEARANCE: LandingAppearance = {
   backgroundType: 'gradient',
-  backgroundColor: '#0B1614',
+  backgroundColor: '#FFFFFF',
   backgroundImageUrl: '',
-  backgroundOverlayColor: '#0B1614',
+  backgroundOverlayColor: '#FFFFFF',
   backgroundOverlay: 72,
   brandColor: '#148F7C',
   brandDarkColor: '#0E7567',
   brandLightColor: '#6ED7C6',
   accentColor: '#2DB88F',
-  textColor: '#F4FBF9',
-  mutedTextColor: '#A8C7C1',
+  textColor: '#1E2B2A',
+  mutedTextColor: '#5F7370',
   auroraEnabled: true,
-  auroraColors: ['#148F7C', '#2DB88F', '#0E7567'],
-  auroraOpacity: 18,
-  auroraSpeed: 22,
+  auroraColors: ['#148F7C', '#2DB88F', '#9EDFD1'],
+  auroraOpacity: 10,
+  auroraSpeed: 24,
   particlesEnabled: true,
   particleColor: '#6ED7C6',
-  particleOpacity: 45,
-  particleCount: 65,
+  particleOpacity: 28,
+  particleCount: 45,
 };
 
 /**

@@ -5,7 +5,6 @@ import bcrypt from 'bcryptjs';
 import { logAudit } from '../../shared/lib/audit';
 import { emitToUser, emitToRole } from '../../shared/lib/realtime';
 import { getEmailStatus, sendTestEmail, checkEmailDns } from '../../shared/lib/email';
-import { normalizeTenantIdsForRole, validateTenantScope } from '../../shared/lib/userTenant';
 import { pagination } from './admin.service';
 import { usernameExists, getRoleName, restaurantExists, branchExists, supplierExists, findUserById, countActiveAdmins, listRoles as listRolesRow, findRoleById, roleNameExists, findRole, updatePassword, forceLogout, deleteUser as deleteUserRow } from './admin.repository';
 
@@ -37,7 +36,7 @@ export async function createRole(req: Request, res: Response, next: NextFunction
     }
     
     if (!/^[a-z_]+$/.test(name)) {
-      return res.status(400).json({ error: 'name debe estar en snake_case (solo min├║sculas y guiones bajos)' });
+      return res.status(400).json({ error: 'name debe estar en snake_case (solo minâ”œâ•‘sculas y guiones bajos)' });
     }
     
     const exists = await roleNameExists(name);
@@ -76,7 +75,7 @@ export async function updateRole(req: Request, res: Response, next: NextFunction
       }
     } else {
       if (name && !/^[a-z_]+$/.test(name)) {
-        return res.status(400).json({ error: 'name debe estar en snake_case (solo min├║sculas y guiones bajos)' });
+        return res.status(400).json({ error: 'name debe estar en snake_case (solo minâ”œâ•‘sculas y guiones bajos)' });
       }
       if (name && name !== target.rows[0].name) {
         const exists = await roleNameExists(name);
@@ -125,6 +124,46 @@ export async function deleteRole(req: Request, res: Response, next: NextFunction
   }
 }
 
+export async function activateRole(req: Request, res: Response, next: NextFunction) {
+  try {
+    const numericId = Number(req.params.id);
+    const target = await findRole(numericId);
+    if (!target.rowCount) return res.status(404).json({ error: 'Rol no encontrado' });
+
+    const result = await query(
+      'UPDATE roles SET is_active = TRUE, updated_at = CURRENT_TIMESTAMP WHERE id = $1 RETURNING *',
+      [numericId]
+    );
+    await logAudit(req, 'activate', 'role', numericId, target.rows[0], result.rows[0]);
+    await clearPermissionCache();
+    res.json(result.rows[0]);
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function deactivateRole(req: Request, res: Response, next: NextFunction) {
+  try {
+    const numericId = Number(req.params.id);
+    const target = await findRole(numericId);
+    if (!target.rowCount) return res.status(404).json({ error: 'Rol no encontrado' });
+
+    if (numericId === 1 || target.rows[0].name === 'admin') {
+      return res.status(409).json({ error: 'No se puede desactivar el rol de administrador principal.' });
+    }
+
+    const result = await query(
+      'UPDATE roles SET is_active = FALSE, updated_at = CURRENT_TIMESTAMP WHERE id = $1 RETURNING *',
+      [numericId]
+    );
+    await logAudit(req, 'deactivate', 'role', numericId, target.rows[0], result.rows[0]);
+    await clearPermissionCache();
+    res.json(result.rows[0]);
+  } catch (err) {
+    next(err);
+  }
+}
+
 export async function listPermissions(req: Request, res: Response, next: NextFunction) {
   try {
     const result = await query(
@@ -134,7 +173,7 @@ export async function listPermissions(req: Request, res: Response, next: NextFun
        ORDER BY p.name`
     );
     
-    // Agrupar por m├│dulo
+    // Agrupar por mâ”œâ”‚dulo
     const grouped: Record<string, any[]> = {};
     for (const row of result.rows) {
       let moduleName = 'General';
@@ -226,7 +265,7 @@ export async function deletePermission(req: Request, res: Response, next: NextFu
     
     const rolesUsing = await query('SELECT count(*) FROM role_permissions WHERE permission_id = $1', [numericId]);
     if (parseInt(rolesUsing.rows[0].count, 10) > 0) {
-      return res.status(409).json({ error: `Este permiso est├í asignado a ${rolesUsing.rows[0].count} rol(es). No se puede eliminar.` });
+      return res.status(409).json({ error: `Este permiso estâ”œÃ­ asignado a ${rolesUsing.rows[0].count} rol(es). No se puede eliminar.` });
     }
     
     await query('DELETE FROM permissions WHERE id = $1', [numericId]);
@@ -270,13 +309,13 @@ export async function setRolePermissions(req: Request, res: Response, next: Next
     
     if (numericId === 1) {
       // Evitamos quitarle permisos al admin para que siempre tenga acceso a todo,
-      // el bypass en requirePermission protege la ejecuci├│n, pero la UI tambi├®n debe reflejarlo.
-      return res.json({ ok: true, message: 'El rol de administrador tiene acceso global impl├¡cito.' });
+      // el bypass en requirePermission protege la ejecuciâ”œâ”‚n, pero la UI tambiâ”œÂ®n debe reflejarlo.
+      return res.json({ ok: true, message: 'El rol de administrador tiene acceso global implâ”œÂ¡cito.' });
     }
     
     const oldPerms = await query('SELECT permission_id FROM role_permissions WHERE role_id = $1', [numericId]);
     
-    // Iniciar transacci├│n expl├¡cita
+    // Iniciar transacciâ”œâ”‚n explâ”œÂ¡cita
     await query('BEGIN');
     await query('DELETE FROM role_permissions WHERE role_id = $1', [numericId]);
     

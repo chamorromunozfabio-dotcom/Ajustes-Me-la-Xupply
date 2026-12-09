@@ -6,7 +6,7 @@ import { useShellContent } from '../context/ShellContext';
 import { useLanguage } from '../context/LanguageContext';
 import { shellLabel } from '../lib/shellContent';
 import NotificationBell from './NotificationBell';
-import AccountMenu from './AccountMenu';
+import ShellMobileNav from './ShellMobileNav';
 import {
   IconDashboard, IconCatalog, IconOrders, IconInventory,
   IconGps, IconSuppliers, IconInvoice, IconAccounting, IconPlans, IconCart,
@@ -64,7 +64,7 @@ export default function RestaurantLayout({ children }: { children: React.ReactNo
   return (
     <div className="space-y-4">
       <div
-        className="sm:hidden flex items-center justify-between gap-2 rounded-2xl px-3 py-2.5 text-white shadow-lg border border-white/10"
+        className="md:hidden sticky top-2 z-40 flex items-center justify-between gap-2 rounded-2xl px-3 py-2.5 text-white shadow-lg border border-white/10"
         style={{ background: 'linear-gradient(120deg, var(--shell-header-from, #0C6A5D), var(--shell-header-via, #148F7C), var(--shell-header-to, #107A6B))', color: 'var(--shell-header-text, #FFFFFF)' }}
       >
         <div className="flex items-center gap-2 min-w-0">
@@ -82,26 +82,28 @@ export default function RestaurantLayout({ children }: { children: React.ReactNo
           <span className="text-sm font-black tracking-tight truncate">Xupply</span>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <Link
-            to="/mercado/carrito"
-            className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/15 transition hover:bg-white/20 active:scale-95"
-            title={t('nav.cart')}
-            aria-label={t('nav.cart')}
-          >
-            <IconCart className="h-4 w-4" />
-            {cartCount > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-amber-400 px-1 text-[10px] font-black text-slate-900">
-                {cartCount > 99 ? '99+' : cartCount}
-              </span>
-            )}
-          </Link>
+          {shell.visibility.showCart && (
+            <Link
+              to="/mercado/carrito"
+              className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/15 transition hover:bg-white/20 active:scale-95"
+              title={t('nav.cart')}
+              aria-label={t('nav.cart')}
+            >
+              <IconCart className="h-4 w-4" />
+              {cartCount > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-amber-400 px-1 text-[10px] font-black text-slate-900">
+                  {cartCount > 99 ? '99+' : cartCount}
+                </span>
+              )}
+            </Link>
+          )}
           <NotificationBell />
-          <AccountMenu />
+          <ShellMobileNav items={tabs} subitems={subnav} activeKey={section} />
         </div>
       </div>
 
       {showBack && (
-        <div className="hidden sm:flex">
+        <div className="hidden md:flex">
           <button type="button" onClick={handleBack} className="x-btn inline-flex items-center gap-2">
             <ArrowLeft className="h-4 w-4" />
             <span>{t('back')}</span>
@@ -109,8 +111,8 @@ export default function RestaurantLayout({ children }: { children: React.ReactNo
         </div>
       )}
 
-      <nav className="x-shell-rail overflow-x-auto no-scrollbar">
-        <div className="flex gap-1.5 min-w-max md:min-w-0 md:w-full md:justify-center">
+      <nav className="hidden md:block x-shell-rail">
+        <div className="flex gap-1.5 w-full justify-center">
           {tabs.map((tab) => {
             const active = section === tab.key;
             const Icon = tab.icon;
@@ -135,9 +137,9 @@ export default function RestaurantLayout({ children }: { children: React.ReactNo
 
       <div className={subnav ? 'flex flex-col md:flex-row gap-4' : ''}>
         {subnav && (
-          <aside className="w-full md:w-56 shrink-0">
-            <div className="x-shell-rail sticky top-2 md:top-32">
-              <nav className="x-shell-rail__nav flex flex-row md:flex-col gap-1.5 overflow-x-auto md:overflow-visible pb-1 md:pb-0 no-scrollbar">
+          <aside className="hidden md:block w-56 shrink-0">
+            <div className="x-shell-rail sticky top-32">
+              <nav className="x-shell-rail__nav flex flex-col gap-1.5">
                 {subnav.map((item) => (
                   <NavLink
                     key={item.to}

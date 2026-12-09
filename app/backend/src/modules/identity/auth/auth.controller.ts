@@ -6,9 +6,10 @@ import { emitToUser } from '../../../shared/lib/realtime';
 import { logAudit } from '../../../shared/lib/audit';
 import { ensureServerInitialized } from '../../../shared/lib/migrations';
 import { isEntityType, randomVerificationToken, validateNit } from '../utils/verification';
+import { validateDocument } from '../utils/documentValidation';
 import { notifyReviewers, sendRegistrationReceived } from '../utils/verificationEmails';
 import { buildPayload, permissionsForRole } from './auth.service';
-import { findUserByUsername, findDuplicateNit, findDuplicateEmail, updateLastLogin, getRoles, incrementTokenVersion, getPasswordHash, updatePassword, getRestaurantTenant, getSupplierTenant, updateSubscriptionPlan } from './auth.repository';
+import { findUserByUsername, findDuplicateNit, findDuplicateEmail, findDuplicateDocument, updateLastLogin, getRoles, incrementTokenVersion, getPasswordHash, updatePassword, getRestaurantTenant, getSupplierTenant, updateSubscriptionPlan } from './auth.repository';
 
 export async function register(req: Request, res: Response, next: NextFunction) {
   try {
@@ -16,7 +17,9 @@ export async function register(req: Request, res: Response, next: NextFunction) 
     const username = typeof req.body.username === 'string' ? req.body.username.trim().toLowerCase() : '';
     const nitCheck = validateNit(req.body.nit);
     const legalRepName = String(req.body.legal_rep_name ?? '').trim();
-    const legalRepDocument = String(req.body.legal_rep_document ?? '').trim();
+    const documentTypeInput = req.body.document_type ?? 'CC';
+    const documentNumberInput = req.body.document_number ?? req.body.legal_rep_document ?? '';
+    const docCheck = validateDocument(documentTypeInput, documentNumberInput);
 
     if (!username || !password || !name) {
       return res.status(400).json({ error: 'username, password y name son requeridos' });
@@ -48,15 +51,21 @@ export async function register(req: Request, res: Response, next: NextFunction) 
     if (!legalRepName) {
       return res.status(400).json({ error: 'El nombre del representante legal es obligatorio' });
     }
-    if (!/^\d{6,12}$/.test(legalRepDocument.replace(/[.\s]/g, ''))) {
-      return res.status(400).json({ error: 'La cédula del representante legal no es válida' });
+    if (!docCheck.ok || !docCheck.normalized || !docCheck.type) {
+      return res.status(400).json({ error: docCheck.reason || 'El documento de identidad no es válido' });
     }
 
+    const legalRepDocument = docCheck.normalized;
     const nit = nitCheck.formatted!;
     const table = type === 'proveedor' ? 'suppliers' : 'restaurants';
 
     const exists = await findUserByUsername(username);
     if (exists.rowCount) return res.status(409).json({ error: 'El usuario ya existe' });
+
+    const duplicateDocument = await findDuplicateDocument(legalRepDocument);
+    if (duplicateDocument.rowCount) {
+      return res.status(409).json({ error: 'Ese número de documento ya está asociado a una cuenta.' });
+    }
 
     const duplicateNit = await findDuplicateNit(table, nit);
     if (duplicateNit.rowCount) {
@@ -137,9 +146,21 @@ export async function register(req: Request, res: Response, next: NextFunction) 
       // La cuenta nace inactiva: no puede iniciar sesión hasta la aprobación.
       await client.query(
         `INSERT INTO users
-           (username, password_hash, name, email, phone, role_id, restaurant_id, supplier_id, branch_id, is_active)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,FALSE)`,
-        [username, hash, name, String(email).trim(), phone || null, roleId, restaurantId, supplierId, branchId]
+           (username, password_hash, name, email, phone, document_type, document_number, role_id, restaurant_id, supplier_id, branch_id, is_active)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,FALSE)`,
+        [
+          username,
+          hash,
+          name,
+          String(email).trim(),
+          phone || null,
+          docCheck.type,
+          docCheck.normalized,
+          roleId,
+          restaurantId,
+          supplierId,
+          branchId,
+        ]
       );
 
       await client.query('COMMIT');
@@ -195,9 +216,10 @@ export async function register(req: Request, res: Response, next: NextFunction) 
 
 export async function login(req: Request, res: Response, next: NextFunction) {
   try {
-    const { username, password } = req.body;
-    if (!username || !password) {
-      return res.status(400).json({ error: 'username y password son requeridos' });
+    const identifier = String(req.body.identifier ?? req.body.username ?? '').trim();
+    const { password } = req.body;
+    if (!identifier || !password) {
+      return res.status(400).json({ error: 'Usuario/correo/documento y contraseña son requeridos' });
     }
 
     if (process.env.VERCEL === '1' && !hasCustomDbUrl) {
@@ -216,16 +238,20 @@ export async function login(req: Request, res: Response, next: NextFunction) {
                         JOIN roles r ON r.id = u.role_id
                         LEFT JOIN restaurants rest ON rest.id = u.restaurant_id
                         LEFT JOIN suppliers sup ON sup.id = u.supplier_id
-                       WHERE u.username = $1`;
+                       WHERE LOWER(u.username) = LOWER($1)
+                          OR LOWER(u.email) = LOWER($1)
+                          OR UPPER(u.document_number) = UPPER($1)
+                       ORDER BY u.id ASC
+                       LIMIT 2`;
     try {
-      result = await query(loginSql, [username]);
+      result = await query(loginSql, [identifier]);
     } catch (queryErr: any) {
       console.error('[Auth Login] Error de base de datos', queryErr?.code || queryErr?.message);
       if (queryErr?.message?.includes('users') || queryErr?.code === '42P01') {
         console.warn('[Auth Login] Tabla users no encontrada. Inicializando BD y reintentando...');
         try {
           await ensureServerInitialized();
-          result = await query(loginSql, [username]);
+          result = await query(loginSql, [identifier]);
         } catch (initErr: any) {
           console.error('[Auth Login] Error inicializando esquema', initErr?.code || initErr?.message);
           return res.status(500).json({ error: 'Error interno del servidor' });
@@ -278,6 +304,8 @@ export async function login(req: Request, res: Response, next: NextFunction) {
         name: row.name ?? null,
         email: row.email ?? null,
         phone: row.phone ?? null,
+        document_type: row.document_type ?? null,
+        document_number: row.document_number ?? null,
         vehicle_type: row.vehicle_type ?? null,
         vehicle_plate: row.vehicle_plate ?? null,
         permissions,
@@ -294,7 +322,7 @@ export async function me(req: Request, res: Response, next: NextFunction) {
     const [permissions, profile] = await Promise.all([
       permissionsForRole(user.role, user.role_id),
       query(
-        'SELECT name, email, phone, vehicle_type, vehicle_plate FROM users WHERE id = $1',
+        'SELECT name, email, phone, document_type, document_number, vehicle_type, vehicle_plate FROM users WHERE id = $1',
         [user.id]
       ),
     ]);
@@ -346,6 +374,28 @@ export async function updateMe(req: Request, res: Response, next: NextFunction) 
         return res.status(400).json({ error: 'El teléfono no puede superar 20 caracteres' });
       }
       set('phone', phone || null);
+    }
+
+    if (has('document_type') || has('document_number')) {
+      const rawNumber = String(body.document_number ?? '').trim();
+      if (!rawNumber) {
+        set('document_type', null);
+        set('document_number', null);
+      } else {
+        const docCheck = validateDocument(body.document_type ?? 'CC', rawNumber);
+        if (!docCheck.ok || !docCheck.type || !docCheck.normalized) {
+          return res.status(400).json({ error: docCheck.reason || 'Documento inválido' });
+        }
+        const dupDoc = await query(
+          'SELECT id FROM users WHERE UPPER(document_number) = UPPER($1) AND id <> $2',
+          [docCheck.normalized, user.id]
+        );
+        if (dupDoc.rowCount) {
+          return res.status(409).json({ error: 'Ese número de documento ya está asociado a otra cuenta.' });
+        }
+        set('document_type', docCheck.type);
+        set('document_number', docCheck.normalized);
+      }
     }
 
     // El vehículo propio solo aplica a domiciliarios; el resto de roles lo

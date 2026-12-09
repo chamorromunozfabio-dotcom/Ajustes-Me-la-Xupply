@@ -5,6 +5,8 @@ export interface AdminUser {
   name: string;
   email: string | null;
   phone: string | null;
+  document_type: string | null;
+  document_number: string | null;
   role_name: string;
   role_label: string;
   role_id: number;
@@ -28,23 +30,15 @@ export interface Role {
   display_name: string;
 }
 
-export interface TenantOpt {
-  id: number;
-  name: string;
-}
-
-export type RoleScope = 'restaurant' | 'supplier' | 'platform';
-
 export interface AdminUserFormState {
   username: string;
   password: string;
   name: string;
   email: string;
   phone: string;
+  document_type: string;
+  document_number: string;
   role_id: number;
-  restaurant_id: string;
-  branch_id: string;
-  supplier_id: string;
   vehicle_type: string;
   vehicle_plate: string;
 }

@@ -1,15 +1,15 @@
 import { Request, Response, NextFunction } from 'express';
 import { query } from '../../../shared/config/db';
 import bcrypt from 'bcryptjs';
-import { normalizeTenantIdsForRole, validateTenantScope } from '../../../shared/lib/userTenant';
+import { validateDocument } from '../utils/documentValidation';
 import { checkUserScope } from './users.service';
-import { getRoleName, usernameExists, restaurantExists, branchExists, supplierExists, deactivateUserById, activateUserById, updatePassword } from './users.repository';
+import { getRoleName, usernameExists, deactivateUserById, activateUserById, updatePassword } from './users.repository';
 
 export async function list(req: Request, res: Response, next: NextFunction) {
   try {
     const user = req.user!;
     const params: unknown[] = [];
-    let sql = `SELECT u.id, u.username, u.name, u.email, u.phone, u.is_active, u.last_login,
+    let sql = `SELECT u.id, u.username, u.name, u.email, u.phone, u.document_type, u.document_number, u.is_active, u.last_login,
                       u.created_at, u.supplier_id, u.restaurant_id,
                       COALESCE(u.vehicle_type, 'moto') AS vehicle_type,
                       u.vehicle_plate,
@@ -24,7 +24,7 @@ export async function list(req: Request, res: Response, next: NextFunction) {
       // Proveedor es jefe del domiciliario: solo ve domiciliarios de su empresa
       sql += ` AND r.name = 'domiciliario' AND u.supplier_id = $${params.length}`;
     } else if (user.role === 'gerente') {
-      // Restaurante no gestiona empleados internos en esta versión.
+      // Restaurante no gestiona empleados internos en esta versiÃ³n.
       return res.json([]);
     } else if (user.role !== 'admin') {
       return res.status(403).json({ error: 'No autorizado' });
@@ -42,12 +42,12 @@ export async function list(req: Request, res: Response, next: NextFunction) {
 export async function create(req: Request, res: Response, next: NextFunction) {
   try {
     const user = req.user!;
-    const { username, password, name, email, phone, role_id, vehicle_type, vehicle_plate } = req.body;
+    const { username, password, name, email, phone, document_type, document_number, role_id, vehicle_type, vehicle_plate } = req.body;
     if (!username || !password || !name || !role_id) {
       return res.status(400).json({ error: 'username, password, name y role_id son requeridos' });
     }
     if (String(password).length < 8) {
-      return res.status(400).json({ error: 'La contraseña debe tener al menos 8 caracteres' });
+      return res.status(400).json({ error: 'La contraseÃ±a debe tener al menos 8 caracteres' });
     }
 
     const numericRoleId = Number(role_id);
@@ -76,45 +76,24 @@ export async function create(req: Request, res: Response, next: NextFunction) {
     let supplierId = user.supplier_id;
     let branchId = user.branch_id;
 
-    if (user.role === 'admin' && req.body.restaurant_id) {
-      const restCheck = await restaurantExists(req.body.restaurant_id);
-      if (!restCheck.rowCount) return res.status(400).json({ error: `El restaurant_id ${req.body.restaurant_id} no existe` });
-      restaurantId = req.body.restaurant_id;
-
-      if (req.body.branch_id) {
-        const branchCheck = await branchExists(req.body.branch_id, restaurantId);
-        if (!branchCheck.rowCount) return res.status(400).json({ error: `El branch_id ${req.body.branch_id} no pertenece al restaurant_id ${restaurantId} o no existe` });
-        branchId = req.body.branch_id;
-      } else {
-        branchId = null;
+    let docType: string | null = null;
+    let docNumber: string | null = null;
+    if (document_number && String(document_number).trim()) {
+      const docCheck = validateDocument(document_type ?? 'CC', document_number);
+      if (!docCheck.ok || !docCheck.type || !docCheck.normalized) {
+        return res.status(400).json({ error: docCheck.reason || 'Documento invÃ¡lido' });
       }
+      const dupDoc = await query('SELECT id FROM users WHERE UPPER(document_number) = UPPER($1)', [docCheck.normalized]);
+      if (dupDoc.rowCount) return res.status(409).json({ error: 'Ese nÃºmero de documento ya estÃ¡ asociado a otro usuario' });
+      docType = docCheck.type;
+      docNumber = docCheck.normalized;
     }
-    if (user.role === 'admin' && req.body.supplier_id) {
-      const supCheck = await supplierExists(req.body.supplier_id);
-      if (!supCheck.rowCount) return res.status(400).json({ error: `El supplier_id ${req.body.supplier_id} no existe` });
-      supplierId = req.body.supplier_id;
-    }
-
-    // Invariante rol/tenant: gerente requiere restaurante; proveedor_admin|domiciliario
-    // requieren proveedor; admin y verificador son de plataforma. El inquilino se
-    // deduce del rol antes de validar para no arrastrar valores de otra selección.
-    const normalized = normalizeTenantIdsForRole(roleName, {
-      restaurant_id: restaurantId,
-      branch_id: branchId,
-      supplier_id: supplierId,
-    });
-    restaurantId = normalized.restaurant_id;
-    branchId = normalized.branch_id;
-    supplierId = normalized.supplier_id;
-
-    const scopeError = validateTenantScope(roleName, { restaurant_id: restaurantId, supplier_id: supplierId });
-    if (scopeError) return res.status(400).json({ error: scopeError });
 
     const result = await query(
-      `INSERT INTO users (username, password_hash, name, email, phone, role_id, restaurant_id, supplier_id, branch_id, vehicle_type, vehicle_plate)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
-       RETURNING id, username, name, email, phone, role_id, restaurant_id, supplier_id, vehicle_type, vehicle_plate, is_active, created_at`,
-      [username.trim(), hash, name.trim(), email ? email.trim() : null, phone ? phone.trim() : null, numericRoleId, restaurantId, supplierId, branchId, vehicle_type || 'moto', vehicle_plate || null]
+      `INSERT INTO users (username, password_hash, name, email, phone, document_type, document_number, role_id, restaurant_id, supplier_id, branch_id, vehicle_type, vehicle_plate)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
+       RETURNING id, username, name, email, phone, document_type, document_number, role_id, restaurant_id, supplier_id, vehicle_type, vehicle_plate, is_active, created_at`,
+      [username.trim(), hash, name.trim(), email ? email.trim() : null, phone ? phone.trim() : null, docType, docNumber, numericRoleId, restaurantId, supplierId, branchId, vehicle_type || 'moto', vehicle_plate || null]
     );
 
     res.status(201).json(result.rows[0]);
@@ -126,7 +105,7 @@ export async function create(req: Request, res: Response, next: NextFunction) {
 export async function update(req: Request, res: Response, next: NextFunction) {
   try {
     const user = req.user!;
-    const { name, email, phone, is_active, role_id, vehicle_type, vehicle_plate } = req.body;
+    const { name, email, phone, document_type, document_number, is_active, role_id, vehicle_type, vehicle_plate } = req.body;
     
     const scope = await checkUserScope(user, req.params.id);
     if (scope.error) return res.status(scope.status).json({ error: scope.error });
@@ -143,41 +122,52 @@ export async function update(req: Request, res: Response, next: NextFunction) {
       }
     }
 
-    // El inquilino se deduce del rol resultante: los roles de plataforma
-    // (admin/verificador) no conservan restaurante ni proveedor.
-    let restaurantId = targetUser.restaurant_id;
-    let branchId = targetUser.branch_id;
-    let supplierId = targetUser.supplier_id;
-    const normalized = normalizeTenantIdsForRole(roleName, {
-      restaurant_id: restaurantId,
-      branch_id: branchId,
-      supplier_id: supplierId,
-    });
-    restaurantId = normalized.restaurant_id;
-    branchId = normalized.branch_id;
-    supplierId = normalized.supplier_id;
-
-    const scopeError = validateTenantScope(roleName, { restaurant_id: restaurantId, supplier_id: supplierId });
-    if (scopeError) return res.status(400).json({ error: scopeError });
+    const restaurantId = targetUser.restaurant_id ?? null;
+    const branchId = targetUser.branch_id ?? null;
+    const supplierId = targetUser.supplier_id ?? null;
+    let nextDocType: string | null = targetUser.document_type ?? null;
+    let nextDocNumber: string | null = targetUser.document_number ?? null;
+    if (document_number !== undefined) {
+      const rawDoc = String(document_number ?? '').trim();
+      if (!rawDoc) {
+        nextDocType = null;
+        nextDocNumber = null;
+      } else {
+        const docCheck = validateDocument(document_type ?? nextDocType ?? 'CC', rawDoc);
+        if (!docCheck.ok || !docCheck.type || !docCheck.normalized) {
+          return res.status(400).json({ error: docCheck.reason || 'Documento invÃ¡lido' });
+        }
+        const dupDoc = await query(
+          'SELECT id FROM users WHERE UPPER(document_number) = UPPER($1) AND id <> $2',
+          [docCheck.normalized, req.params.id]
+        );
+        if (dupDoc.rowCount) return res.status(409).json({ error: 'Ese nÃºmero de documento ya estÃ¡ asociado a otro usuario' });
+        nextDocType = docCheck.type;
+        nextDocNumber = docCheck.normalized;
+      }
+    }
 
     const result = await query(
       `UPDATE users
        SET name = COALESCE($2, name), email = COALESCE($3, email),
-           phone = COALESCE($4, phone), is_active = COALESCE($5, is_active),
-           role_id = COALESCE($6, role_id),
-           restaurant_id = $7,
-           branch_id = $8,
-           supplier_id = $9,
-           vehicle_type = COALESCE($10, vehicle_type),
-           vehicle_plate = COALESCE($11, vehicle_plate),
-           token_version = CASE WHEN role_id IS DISTINCT FROM COALESCE($6, role_id)
-                                 OR restaurant_id IS DISTINCT FROM $7
-                                 OR supplier_id IS DISTINCT FROM $9
+           phone = COALESCE($4, phone),
+           document_type = $5,
+           document_number = $6,
+           is_active = COALESCE($7, is_active),
+           role_id = COALESCE($8, role_id),
+           restaurant_id = $9,
+           branch_id = $10,
+           supplier_id = $11,
+           vehicle_type = COALESCE($12, vehicle_type),
+           vehicle_plate = COALESCE($13, vehicle_plate),
+           token_version = CASE WHEN role_id IS DISTINCT FROM COALESCE($8, role_id)
+                                 OR restaurant_id IS DISTINCT FROM $9
+                                 OR supplier_id IS DISTINCT FROM $11
                                THEN token_version + 1 ELSE token_version END,
            updated_at = CURRENT_TIMESTAMP
        WHERE id = $1
-       RETURNING id, username, name, email, phone, role_id, restaurant_id, supplier_id, vehicle_type, vehicle_plate, is_active, created_at`,
-      [req.params.id, name, email, phone, is_active, numericRoleId, restaurantId, branchId, supplierId, vehicle_type, vehicle_plate]
+       RETURNING id, username, name, email, phone, document_type, document_number, role_id, restaurant_id, supplier_id, vehicle_type, vehicle_plate, is_active, created_at`,
+      [req.params.id, name, email, phone, nextDocType, nextDocNumber, is_active, numericRoleId, restaurantId, branchId, supplierId, vehicle_type, vehicle_plate]
     );
     res.json(result.rows[0]);
   } catch (err) {
@@ -213,7 +203,7 @@ export async function changePassword(req: Request, res: Response, next: NextFunc
   try {
     const { password } = req.body;
     if (!password || String(password).length < 8) {
-      return res.status(400).json({ error: 'La contraseña debe tener al menos 8 caracteres' });
+      return res.status(400).json({ error: 'La contraseÃ±a debe tener al menos 8 caracteres' });
     }
     
     const scope = await checkUserScope(req.user!, req.params.id);

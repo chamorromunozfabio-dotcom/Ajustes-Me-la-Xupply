@@ -1,29 +1,27 @@
 /* Capa visual publicada desde /admin/contenido (bloque ui.shell).
-   Los colores viven en variables --shell-*; aquí solo se compone la
-   experiencia: atmósfera, profundidad, superficies y microinteracciones. */
+   Los colores viven en variables --shell-*; aquÃƒÂ­ solo se compone la
+   experiencia: atmÃƒÂ³sfera, profundidad, superficies y microinteracciones. */
 
 .x-shell-app {
   --x-surface: #ffffff;
-  --x-surface-soft: #f8fafc;
-  --x-border: rgba(15, 23, 42, 0.09);
-  --x-grid: rgba(15, 23, 42, 0.032);
+  --x-surface-soft: #f4faf8;
+  --x-border: rgba(20, 58, 52, 0.10);
+  --x-grid: rgba(20, 143, 124, 0.025);
 
   background-color: var(--shell-page-light) !important;
   background-image:
-    radial-gradient(1100px 520px at 8% -10%, rgba(var(--shell-primary-rgb), 0.13), transparent 62%),
-    radial-gradient(900px 460px at 96% 2%, rgba(var(--shell-accent-rgb), 0.1), transparent 64%),
-    linear-gradient(var(--x-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--x-grid) 1px, transparent 1px);
-  background-size: auto, auto, 38px 38px, 38px 38px;
-  background-attachment: fixed;
-  color: var(--shell-page-text) !important;
+    radial-gradient(1100px 520px at 8% -10%, rgba(var(--shell-primary-rgb), 0.08), transparent 62%),
+    radial-gradient(900px 460px at 96% 2%, rgba(var(--shell-accent-rgb), 0.06), transparent 64%),
+    linear-gradient(180deg, rgba(var(--shell-primary-rgb), 0.025), transparent 24%);
+  background-size: auto, auto, auto;
+  color: var(--shell-page-text);
 }
 
 .dark .x-shell-app {
-  --x-surface: #0f172a;
-  --x-surface-soft: #111c31;
-  --x-border: rgba(148, 163, 184, 0.16);
-  --x-grid: rgba(148, 163, 184, 0.05);
+  --x-surface: #111e1c;
+  --x-surface-soft: #172825;
+  --x-border: rgba(151, 177, 172, 0.16);
+  --x-grid: rgba(110, 215, 198, 0.04);
 
   background-color: var(--shell-page-dark) !important;
   background-image:
@@ -31,7 +29,7 @@
     radial-gradient(860px 460px at 98% 4%, rgba(var(--shell-accent-rgb), 0.14), transparent 64%),
     linear-gradient(var(--x-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--x-grid) 1px, transparent 1px);
-  color: #e2e8f0 !important;
+  color: #eaf3f1 !important;
 }
 
 /* Detalles finos de la superficie global. */
@@ -156,7 +154,7 @@
   opacity: 0.82;
 }
 
-/* Navegación rápida: pastillas con estado activo iluminado. */
+/* NavegaciÃƒÂ³n rÃƒÂ¡pida: pastillas con estado activo iluminado. */
 .x-shell-header .x-shell-nav {
   gap: 3px !important;
   padding: 5px !important;
@@ -312,7 +310,7 @@
   transform: translateY(-1px);
 }
 
-/* ---------- Menú inferior flotante ---------- */
+/* ---------- MenÃƒÂº inferior flotante ---------- */
 
 .x-shell-bottomnav {
   background: transparent !important;
@@ -410,10 +408,16 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  width: 100%;
+  width: auto;
   min-width: 0;
+  flex: 0 0 auto;
   white-space: nowrap;
   transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease !important;
+}
+
+.x-shell-rail__nav .x-shell-rail-link {
+  width: 100%;
+  flex: 0 0 auto;
 }
 
 .x-shell-rail-link > svg {
@@ -436,18 +440,8 @@
   .x-shell-rail {
     border-radius: 16px !important;
   }
-  .x-shell-rail__nav {
-    flex-direction: row !important;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overflow-y: hidden;
-    gap: 8px !important;
-    padding: 10px !important;
-    -webkit-overflow-scrolling: touch;
-  }
   .x-shell-rail-link {
-    width: auto;
-    flex: 0 0 auto;
+    width: 100%;
   }
   .x-shell-rail-link:hover:not(.bg-brand):not([aria-current='page']) {
     transform: none;
@@ -472,7 +466,7 @@
 }
 
 /* ---------- Cabecera en tablet ----------
-   Entre 640 y 1279 px la barra completa no cabe: se conserva la navegación
+   Entre 640 y 1279 px la barra completa no cabe: se conserva la navegaciÃƒÂ³n
    como iconos (accesibles para lectores de pantalla) y se compactan acciones. */
 @media (min-width: 640px) and (max-width: 1279px) {
   .x-shell-header__inner {

@@ -5,24 +5,24 @@
 @tailwind utilities;
 
 :root {
-  --app-bg: #f6f8fc;
+  --app-bg: #ffffff;
   --app-surface: #ffffff;
-  --app-surface-2: #f1f5f9;
-  --app-surface-3: #e8eef6;
-  --app-border: #e2e8f0;
-  --app-text: #0f172a;
-  --app-text-muted: #64748b;
+  --app-surface-2: #f4faf8;
+  --app-surface-3: #eaf4f1;
+  --app-border: #dcebe7;
+  --app-text: #1e2b2a;
+  --app-text-muted: #5f7370;
 }
 
 .dark {
   /* Opci?n A: dark neutro profesional (slate/azul gris, con jerarqu?a). */
-  --app-bg: #0f172a;
-  --app-surface: #172233;
-  --app-surface-2: #1d2a3d;
-  --app-surface-3: #24324a;
-  --app-border: #2b3a52;
-  --app-text: #e6edf7;
-  --app-text-muted: #9aaabc;
+  --app-bg: #0b1413;
+  --app-surface: #111e1c;
+  --app-surface-2: #172825;
+  --app-surface-3: #1d322e;
+  --app-border: #223a36;
+  --app-text: #eaf3f1;
+  --app-text-muted: #97b1ac;
 }
 
 /* Transici?n de tema solo en superficies clave (evita sensaci?n lenta/sucia). */
@@ -100,7 +100,7 @@ body {
 }
 
 .dark .bg-slate-950 {
-  background-color: #0b1220;
+  background-color: #070e0d;
 }
 
 .dark .border-slate-700,
@@ -259,12 +259,12 @@ body {
 }
 
 .dark .leaflet-control-attribution {
-  background: rgba(15, 23, 42, 0.82) !important;
-  color: #cbd5e1 !important;
+  background: rgba(11, 20, 19, 0.85) !important;
+  color: #c6dad6 !important;
 }
 
 .dark .leaflet-control-attribution a {
-  color: #7dd3fc !important;
+  color: #6ed7c6 !important;
 }
 
 /* Popups legibles en ambos temas y sin bordes duros. */
@@ -275,8 +275,8 @@ body {
 
 .dark .leaflet-popup-content-wrapper,
 .dark .leaflet-popup-tip {
-  background: #1e293b;
-  color: #f8fafc;
+  background: #172825;
+  color: #eaf3f1;
 }
 
 /* Evita que el mapa capture el scroll de la hoja inferior en movil. */
@@ -296,14 +296,14 @@ body {
 .x-shell-rail {
   border: 1px solid rgba(var(--shell-primary-rgb, 20, 143, 124), 0.14);
   border-radius: 18px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(242,247,255,0.94));
-  box-shadow: 0 14px 30px -24px rgba(15, 23, 42, 0.35);
+  background: linear-gradient(180deg, rgba(255,255,255,0.97), rgba(244,250,248,0.96));
+  box-shadow: 0 14px 30px -24px rgba(20, 58, 52, 0.28);
   backdrop-filter: blur(8px);
   overflow: hidden;
 }
 .dark .x-shell-rail {
   border-color: rgba(var(--shell-primary-rgb, 20, 143, 124), 0.22);
-  background: linear-gradient(180deg, rgba(23,34,51,0.96), rgba(20,30,46,0.96));
+  background: linear-gradient(180deg, rgba(17,30,28,0.96), rgba(14,25,23,0.96));
 }
 .x-shell-rail-link {
   border-radius: 12px;
@@ -320,7 +320,7 @@ body {
   text-transform: uppercase;
   color: #64748b;
 }
-.dark .x-shell-rail__title { color: #9aaabc; }
+.dark .x-shell-rail__title { color: #97b1ac; }
 .x-shell-rail__subtitle {
   margin-top: 2px;
   font-size: 11px;
@@ -337,7 +337,7 @@ body {
 .dark .x-page .bg-white.rounded-2xl.border,
 .dark .x-page .bg-white.rounded-xl.border,
 .dark .x-page .bg-white.rounded-lg.border {
-  border-color: #2b3a52;
+  border-color: #223a36;
   box-shadow: none;
 }
 
@@ -347,14 +347,14 @@ body {
 
 .x-shell-dock__inner {
   border: 1px solid rgba(var(--shell-primary-rgb, 20, 143, 124), 0.14);
-  background: rgba(255,255,255,0.94);
-  box-shadow: 0 18px 36px -24px rgba(15, 23, 42, 0.45);
+  background: rgba(255,255,255,0.96);
+  box-shadow: 0 18px 36px -24px rgba(20, 58, 52, 0.35);
   backdrop-filter: blur(10px);
   border-radius: 18px;
 }
 .dark .x-shell-dock__inner {
   border-color: rgba(var(--shell-primary-rgb, 20, 143, 124), 0.22);
-  background: rgba(23,34,51,0.94);
+  background: rgba(17,30,28,0.94);
 }
 
 /* Softer page section separators */

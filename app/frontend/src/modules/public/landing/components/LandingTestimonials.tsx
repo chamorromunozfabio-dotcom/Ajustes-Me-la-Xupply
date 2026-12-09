@@ -25,7 +25,7 @@ export function LandingTestimonials({ content, handleCardMouseMove, handleCardMo
               </p>
               <div>
                 <b style={{ display: 'block', color: 'var(--text)', fontSize: '0.95rem', overflowWrap: 'anywhere' }}>{item.author}</b>
-                <span style={{ fontSize: '0.82rem', color: 'var(--brand-light)', overflowWrap: 'anywhere' }}>{item.role}</span>
+                <span style={{ fontSize: '0.82rem', color: 'var(--brand)', overflowWrap: 'anywhere' }}>{item.role}</span>
               </div>
             </div>
           ))}

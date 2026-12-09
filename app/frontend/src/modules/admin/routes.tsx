@@ -6,7 +6,6 @@ import { canManageContent, canVerifyAccounts } from '../../shared/utils/permissi
 import AdminLayout from './components/AdminLayout';
 const UsuariosAdmin = lazy(() => import('./pages/UsuariosAdmin'));
 const RolesAdmin = lazy(() => import('./pages/RolesAdmin'));
-const PermisosAdmin = lazy(() => import('./pages/PermisosAdmin'));
 const ComerciosAdmin = lazy(() => import('./pages/ComerciosAdmin'));
 const AuditoriaAdmin = lazy(() => import('./pages/AuditoriaAdmin'));
 const VerificacionesAdmin = lazy(() => import('./pages/VerificacionesAdmin'));
@@ -62,7 +61,7 @@ export const adminRoutes: React.ReactElement[] = [
     <Route index element={<AdminIndex />} />
     <Route path="usuarios" element={<ConfigAllowed><UsuariosAdmin /></ConfigAllowed>} />
     <Route path="roles" element={<ConfigAllowed><RolesAdmin /></ConfigAllowed>} />
-    <Route path="permisos" element={<ConfigAllowed><PermisosAdmin /></ConfigAllowed>} />
+    <Route path="permisos" element={<Navigate to="/admin/roles" replace />} />
     <Route path="comercios" element={<ConfigAllowed><ComerciosAdmin /></ConfigAllowed>} />
     <Route path="verificaciones" element={<VerificationAllowed><VerificacionesAdmin /></VerificationAllowed>} />
     <Route path="contenido" element={<ContentAllowed><ContenidoIndex /></ContentAllowed>} />

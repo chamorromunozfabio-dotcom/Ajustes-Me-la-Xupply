@@ -19,7 +19,7 @@ export default function DesktopUserTable({
   const { t } = useTranslation('identity');
 
   return (
-    <div className="hidden md:block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <div className="hidden md:block overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-[#223A36] dark:bg-[#111E1C]">
       <table className="w-full text-left text-sm">
         <thead className="bg-slate-50 text-xs uppercase font-extrabold text-slate-500 border-b">
           <tr>

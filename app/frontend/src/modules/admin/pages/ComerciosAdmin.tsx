@@ -1,8 +1,9 @@
 import { toast } from '../../../shared/utils/feedback';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Eye, Pencil, Power } from 'lucide-react';
 import Modal from '../../../shared/ui/Modal';
+import { getCategoriesForBusiness } from '../../../shared/lib/businessCategories';
 import { api } from '../../../shared/api/client';
 import { IconSuppliers, IconTeam, IconDocument, IconDashboard } from '../../../shared/ui/Icons';
 import { roleDisplayName } from '../../../shared/lib/dbLabels';
@@ -149,7 +150,7 @@ export default function ComerciosAdmin() {
           </div>
         </div>
 
-        {/* Métricas Globales */}
+        {/* MÃ©tricas Globales */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
             <p className="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">{t('stores.detail.total_orders')}</p>
@@ -187,7 +188,7 @@ export default function ComerciosAdmin() {
         {/* Contenido Tabs */}
         {detailTab === 'info' && (
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6">
-             <div className="grid grid-cols-2 gap-4">
+             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                <div><p className="text-sm text-slate-500">{t('common.email')}</p><p className="font-semibold text-slate-800 dark:text-white">{profile.email || '-'}</p></div>
                <div><p className="text-sm text-slate-500">{t('common.phone')}</p><p className="font-semibold text-slate-800 dark:text-white">{profile.phone || '-'}</p></div>
                <div><p className="text-sm text-slate-500">{t('common.address')}</p><p className="font-semibold text-slate-800 dark:text-white">{profile.address || '-'} {profile.city ? `, ${profile.city}` : ''}</p></div>
@@ -197,12 +198,13 @@ export default function ComerciosAdmin() {
         )}
 
         {detailTab === 'branches' && (
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6">
-            <div className="flex justify-between items-center mb-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6">
+            <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
               <h3 className="font-bold">{t('common.branches')}</h3>
-              <button onClick={() => { setBranchRestaurantId(profile.id); setEditItem(null); setShowModal('branches'); }} className="bg-brand text-white px-3 py-1.5 rounded-lg text-sm font-bold">{t('stores.branches.new')}</button>
+              <button onClick={() => { setBranchRestaurantId(profile.id); setEditItem(null); setShowModal('branches'); }} className="bg-brand text-white px-3 py-2 rounded-lg text-sm font-bold w-full sm:w-auto">{t('stores.branches.new')}</button>
             </div>
-            <table className="w-full text-left text-sm">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm whitespace-nowrap">
               <thead className="border-b border-slate-100 dark:border-slate-800">
                 <tr><th>{t('common.name')}</th><th>{t('common.address')}</th><th>{t('common.phone')}</th><th>{t('stores.branches.main')}</th><th>{t('common.status')}</th><th>{t('common.actions')}</th></tr>
               </thead>
@@ -215,19 +217,43 @@ export default function ComerciosAdmin() {
                     <td>{b.is_main ? t('common.yes') : t('common.no')}</td>
                     <td>{b.is_active ? t('stores.branches.active') : t('stores.branches.inactive')}</td>
                     <td>
-                      <button onClick={() => { setEditItem(b); setShowModal('branches'); }} className="text-blue-500 hover:underline text-xs mr-2">{t('common.edit')}</button>
-                      <button onClick={() => toggleStatus('branches', b.id, b.is_active)} className="text-orange-500 hover:underline text-xs">{t('stores.branches.toggle')}</button>
+                      <div className="inline-flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => toggleStatus('branches', b.id, b.is_active)}
+                          title={b.is_active ? t('common.deactivate') : t('common.activate')}
+                          aria-label={b.is_active ? t('common.deactivate') : t('common.activate')}
+                          className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition ${
+                            b.is_active
+                              ? 'border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300'
+                              : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300'
+                          }`}
+                        >
+                          <Power className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => { setEditItem(b); setShowModal('branches'); }}
+                          title={t('common.edit')}
+                          aria-label={t('common.edit')}
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 transition hover:bg-slate-100 dark:border-[#223A36] dark:bg-[#172825] dark:text-[#EAF3F1]"
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
         )}
         
         {detailTab === 'catalog' && (
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 overflow-x-auto">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6">
             <h3 className="font-bold mb-4">{isRest ? t('stores.detail.menu') : t('stores.detail.products')}</h3>
+            <div className="overflow-x-auto">
             <table className="w-full text-left text-sm whitespace-nowrap">
               <thead className="border-b border-slate-100 dark:border-slate-800">
                 <tr><th>{t('common.name')}</th><th>{t('common.category')}</th><th>{t('stores.catalog.price')}</th>{isRest ? null : <th>{t('stores.catalog.stock')}</th>}<th>{t('stores.catalog.unit')}</th><th>{t('common.status')}</th></tr>
@@ -245,12 +271,14 @@ export default function ComerciosAdmin() {
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
         )}
 
         {detailTab === 'users' && (
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 overflow-x-auto">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6">
             <h3 className="font-bold mb-4">{t('common.users')}</h3>
+            <div className="overflow-x-auto">
             <table className="w-full text-left text-sm whitespace-nowrap">
               <thead className="border-b border-slate-100 dark:border-slate-800">
                 <tr><th>{t('common.name')}</th><th>{t('common.email')}</th><th>{t('common.role')}</th><th>{t('common.status')}</th><th>{t('stores.users.last_login')}</th></tr>
@@ -267,10 +295,11 @@ export default function ComerciosAdmin() {
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
         )}
 
-        {/* Modal genérico para sucursal */}
+        {/* Modal genÃ©rico para sucursal */}
         {showModal === 'branches' && (
           <Modal title={editItem?.id ? t('stores.branches.edit_title') : t('stores.branches.new_title')} onClose={() => { setShowModal(null); setEditItem(null); }} maxWidth="max-w-md">
             <form onSubmit={(e) => handleSave(e, 'branches')} className="space-y-4">
@@ -361,13 +390,31 @@ export default function ComerciosAdmin() {
                       {c.is_active ? t('stores.list.active_upper') : t('stores.list.inactive_upper')}
                     </span>
                   </td>
-                  <td className="py-3 px-4 text-right space-x-3">
-                    <button onClick={() => setSelectedCommerce({ type: activeTab === 'restaurantes' ? 'restaurant' : 'supplier', id: c.id })} className="text-brand hover:underline font-semibold">{t('common.view')}</button>
-                    <Link to={`/comercio/${activeTab === 'restaurantes' ? 'restaurant' : 'supplier'}/${c.id}`} className="text-purple-600 hover:underline font-semibold">{t('common.profile')}</Link>
-                    <button onClick={() => { setEditItem(c); setShowModal(currentEntityStr); }} className="text-blue-500 hover:underline">{t('common.edit')}</button>
-                    <button onClick={() => toggleStatus(currentEntityStr, c.id, c.is_active)} className="text-orange-500 hover:underline">
-                       {c.is_active ? t('common.deactivate') : t('common.activate')}
-                    </button>
+                  <td className="py-3 px-4 text-right">
+                    <div className="inline-flex items-center justify-end gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => toggleStatus(currentEntityStr, c.id, c.is_active)}
+                        title={c.is_active ? t('common.deactivate') : t('common.activate')}
+                        aria-label={c.is_active ? t('common.deactivate') : t('common.activate')}
+                        className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition ${
+                          c.is_active
+                            ? 'border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300 dark:hover:bg-amber-500/20'
+                            : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300 dark:hover:bg-emerald-500/20'
+                        }`}
+                      >
+                        <Power className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { setEditItem(c); setShowModal(currentEntityStr); }}
+                        title={t('common.edit')}
+                        aria-label={t('common.edit')}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 transition hover:bg-slate-100 dark:border-[#223A36] dark:bg-[#172825] dark:text-[#EAF3F1] dark:hover:bg-[#1D322E]"
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -387,6 +434,24 @@ export default function ComerciosAdmin() {
           maxWidth="max-w-lg"
         >
           <form onSubmit={(e) => handleSave(e, showModal)} className="space-y-4">
+            {editItem && (
+              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2.5 dark:border-[#223A36] dark:bg-[#172825]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const entityType = showModal === 'restaurants' ? 'restaurant' : 'supplier';
+                    const id = editItem.id;
+                    setShowModal(null);
+                    setEditItem(null);
+                    setSelectedCommerce({ type: entityType, id });
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-[#223A36] dark:bg-[#111E1C] dark:text-[#EAF3F1] dark:hover:bg-[#1D322E]"
+                >
+                  <Eye className="h-3.5 w-3.5" />
+                  <span>{t('common.view')}</span>
+                </button>
+              </div>
+            )}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="sm:col-span-2">
                 <label className="block text-sm mb-1 text-slate-700 dark:text-slate-300">{t('stores.form.name_label')}</label>
@@ -398,7 +463,17 @@ export default function ComerciosAdmin() {
               </div>
               <div>
                 <label className="block text-sm mb-1 text-slate-700 dark:text-slate-300">{t('stores.form.category_label')}</label>
-                <input name="category" defaultValue={editItem?.category} className="x-input w-full" />
+                <select
+                  name="category"
+                  defaultValue={editItem?.category || (showModal === 'restaurants' ? 'latino' : 'Abarrotes y General')}
+                  className="x-select w-full"
+                >
+                  {getCategoriesForBusiness(showModal === 'restaurants' ? 'restaurant' : 'supplier', editItem?.category).map((cat) => (
+                    <option key={cat.value} value={cat.value}>
+                      {cat.label}
+                    </option>
+                  ))}
+                </select>
               </div>
               <div>
                 <label className="block text-sm mb-1 text-slate-700 dark:text-slate-300">{t('stores.form.city_label')}</label>

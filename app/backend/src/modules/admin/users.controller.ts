@@ -3,17 +3,17 @@ import { query } from '../../shared/config/db';
 import { clearPermissionCache } from '../../shared/middleware/auth';
 import bcrypt from 'bcryptjs';
 import { logAudit } from '../../shared/lib/audit';
+import { validateDocument } from '../identity/utils/documentValidation';
 import { emitToUser, emitToRole } from '../../shared/lib/realtime';
 import { getEmailStatus, sendTestEmail, checkEmailDns } from '../../shared/lib/email';
-import { normalizeTenantIdsForRole, validateTenantScope } from '../../shared/lib/userTenant';
 import { pagination } from './admin.service';
-import { usernameExists, getRoleName, restaurantExists, branchExists, supplierExists, findUserById, countActiveAdmins, listRoles as listRolesRow, findRoleById, roleNameExists, findRole, updatePassword, forceLogout, deleteUser as deleteUserRow } from './admin.repository';
+import { usernameExists, getRoleName, findUserById, countActiveAdmins, listRoles as listRolesRow, findRoleById, roleNameExists, findRole, updatePassword, forceLogout, deleteUser as deleteUserRow } from './admin.repository';
 
 export async function getUsers(req: Request, res: Response, next: NextFunction) {
   try {
     const { q, role_id, restaurant_id, supplier_id, is_active, page = '1', limit = '20' } = req.query;
     
-    let sql = `SELECT u.id, u.username, u.name, u.email, u.phone, u.role_id, 
+    let sql = `SELECT u.id, u.username, u.name, u.email, u.phone, u.document_type, u.document_number, u.role_id, 
                       u.restaurant_id, u.branch_id, u.supplier_id, u.is_active, 
                       u.last_login, u.created_at, u.vehicle_type, u.vehicle_plate,
                       r.name AS role_name, r.display_name AS role_label
@@ -71,7 +71,7 @@ export async function getUserById(req: Request, res: Response, next: NextFunctio
   try {
     const { id } = req.params;
     const result = await query(
-      `SELECT u.id, u.username, u.name, u.email, u.phone, u.role_id, 
+      `SELECT u.id, u.username, u.name, u.email, u.phone, u.document_type, u.document_number, u.role_id, 
               u.restaurant_id, u.branch_id, u.supplier_id, u.is_active, 
               u.last_login, u.created_at, u.updated_at, u.vehicle_type, u.vehicle_plate,
               r.name AS role_name, r.display_name AS role_label,
@@ -95,58 +95,48 @@ export async function getUserById(req: Request, res: Response, next: NextFunctio
 
 export async function createUser(req: Request, res: Response, next: NextFunction) {
   try {
-    const { username, password, name, email, phone, role_id, restaurant_id, branch_id, supplier_id, vehicle_type, vehicle_plate } = req.body;
+    const { username, password, name, email, phone, document_type, document_number, role_id, restaurant_id, branch_id, supplier_id, vehicle_type, vehicle_plate } = req.body;
     
     if (!username || !password || !name || !role_id) {
       return res.status(400).json({ error: 'username, password, name y role_id son obligatorios' });
     }
     if (String(password).length < 8) {
-      return res.status(400).json({ error: 'La contrase├▒a debe tener al menos 8 caracteres' });
+      return res.status(400).json({ error: 'La contraseâ”œâ–’a debe tener al menos 8 caracteres' });
     }
     
     const exists = await usernameExists(username.trim());
     if (exists.rowCount) return res.status(409).json({ error: 'El nombre de usuario ya existe' });
 
-    // Validar que el rol exista y que el inquilino sea coherente con el rol.
     const roleRow = await getRoleName(Number(role_id));
     const roleName = roleRow.rows[0]?.name;
     if (!roleName) return res.status(400).json({ error: 'El role_id proporcionado no existe' });
-
-    const { restaurant_id: restId, branch_id: branchId, supplier_id: supId } = normalizeTenantIdsForRole(
-      roleName,
-      {
-        restaurant_id: restaurant_id ? Number(restaurant_id) : null,
-        branch_id: branch_id ? Number(branch_id) : null,
-        supplier_id: supplier_id ? Number(supplier_id) : null,
-      }
-    );
-
-    // El inquilino se deduce del rol ANTES de validar: los roles de plataforma
-    // (admin, verificador) no llevan restaurante ni proveedor, as├¡ que cualquier
-    // valor heredado del formulario se descarta en vez de rechazar el alta.
-    const scopeError = validateTenantScope(roleName, { restaurant_id: restId, supplier_id: supId });
-    if (scopeError) return res.status(400).json({ error: scopeError });
-
-    if (restId) {
-      const restCheck = await restaurantExists(restId);
-      if (!restCheck.rowCount) return res.status(400).json({ error: `El restaurant_id ${restId} no existe` });
+    if (!['admin', 'verificador', 'tecnico'].includes(roleName)) {
+      return res.status(400).json({ error: 'Desde administracion solo se crean roles de plataforma (admin, verificador, tecnico).' });
     }
-    if (branchId) {
-      const branchCheck = await branchExists(branchId, restId);
-      if (!branchCheck.rowCount) return res.status(400).json({ error: `El branch_id ${branchId} no pertenece al restaurant_id ${restId} o no existe` });
-    }
-    if (supId) {
-      const supCheck = await supplierExists(supId);
-      if (!supCheck.rowCount) return res.status(400).json({ error: `El supplier_id ${supId} no existe` });
-    }
+    const restId = null;
+    const branchId = null;
+    const supId = null;
     
+    let docType: string | null = null;
+    let docNumber: string | null = null;
+    if (document_number && String(document_number).trim()) {
+      const docCheck = validateDocument(document_type ?? 'CC', document_number);
+      if (!docCheck.ok || !docCheck.type || !docCheck.normalized) {
+        return res.status(400).json({ error: docCheck.reason || 'Documento invÃ¡lido' });
+      }
+      const dupDoc = await query('SELECT id FROM users WHERE UPPER(document_number) = UPPER($1)', [docCheck.normalized]);
+      if (dupDoc.rowCount) return res.status(409).json({ error: 'Ese nÃºmero de documento ya estÃ¡ asociado a otro usuario' });
+      docType = docCheck.type;
+      docNumber = docCheck.normalized;
+    }
+
     const hash = await bcrypt.hash(String(password), 10);
     
     const result = await query(
-      `INSERT INTO users (username, password_hash, name, email, phone, role_id, restaurant_id, branch_id, supplier_id, vehicle_type, vehicle_plate)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
-       RETURNING id, username, name, email, phone, role_id, restaurant_id, branch_id, supplier_id, vehicle_type, vehicle_plate, is_active, created_at`,
-      [username.trim(), hash, name.trim(), email?.trim() || null, phone?.trim() || null, Number(role_id), restId, branchId, supId, vehicle_type || null, vehicle_plate || null]
+      `INSERT INTO users (username, password_hash, name, email, phone, document_type, document_number, role_id, restaurant_id, branch_id, supplier_id, vehicle_type, vehicle_plate)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
+       RETURNING id, username, name, email, phone, document_type, document_number, role_id, restaurant_id, branch_id, supplier_id, vehicle_type, vehicle_plate, is_active, created_at`,
+      [username.trim(), hash, name.trim(), email?.trim() || null, phone?.trim() || null, docType, docNumber, Number(role_id), restId, branchId, supId, vehicle_type || null, vehicle_plate || null]
     );
     
     await logAudit(req, 'create', 'user', result.rows[0].id, null, result.rows[0]);
@@ -159,7 +149,7 @@ export async function createUser(req: Request, res: Response, next: NextFunction
 export async function updateUser(req: Request, res: Response, next: NextFunction) {
   try {
     const { id } = req.params;
-    const { name, email, phone, role_id, restaurant_id, branch_id, supplier_id, vehicle_type, vehicle_plate } = req.body;
+    const { name, email, phone, document_type, document_number, role_id, restaurant_id, branch_id, supplier_id, vehicle_type, vehicle_plate } = req.body;
     
     const target = await findUserById(id);
     if (!target.rowCount) return res.status(404).json({ error: 'Usuario no encontrado' });
@@ -170,39 +160,37 @@ export async function updateUser(req: Request, res: Response, next: NextFunction
       return res.status(403).json({ error: 'No puedes quitarte el rol de administrador a ti mismo' });
     }
     
-    // Estado resultante del rol y su inquilino.
     const effectiveRoleId = role_id ? Number(role_id) : oldUser.role_id;
     const effectiveRoleRow = await getRoleName(effectiveRoleId);
     const effectiveRoleName = effectiveRoleRow.rows[0]?.name;
     if (!effectiveRoleName) return res.status(400).json({ error: 'El role_id proporcionado no existe' });
+    if (effectiveRoleId !== oldUser.role_id && (!['admin', 'verificador', 'tecnico'].includes(effectiveRoleName) || oldUser.restaurant_id || oldUser.supplier_id)) {
+      return res.status(400).json({ error: 'No se puede cambiar el rol de usuarios vinculados a un restaurante o proveedor' });
+    }
+    const restId = oldUser.restaurant_id ?? null;
+    const branchId = oldUser.branch_id ?? null;
+    const supId = oldUser.supplier_id ?? null;
 
-    const { restaurant_id: restId, branch_id: branchId, supplier_id: supId } = normalizeTenantIdsForRole(
-      effectiveRoleName,
-      {
-        restaurant_id: restaurant_id ? Number(restaurant_id) : oldUser.restaurant_id,
-        branch_id: branch_id ? Number(branch_id) : oldUser.branch_id,
-        supplier_id: supplier_id ? Number(supplier_id) : oldUser.supplier_id,
+    let nextDocType: string | null = oldUser.document_type ?? null;
+    let nextDocNumber: string | null = oldUser.document_number ?? null;
+    if (document_number !== undefined) {
+      const rawDoc = String(document_number ?? '').trim();
+      if (!rawDoc) {
+        nextDocType = null;
+        nextDocNumber = null;
+      } else {
+        const docCheck = validateDocument(document_type ?? nextDocType ?? 'CC', rawDoc);
+        if (!docCheck.ok || !docCheck.type || !docCheck.normalized) {
+          return res.status(400).json({ error: docCheck.reason || 'Documento invÃ¡lido' });
+        }
+        const dupDoc = await query(
+          'SELECT id FROM users WHERE UPPER(document_number) = UPPER($1) AND id <> $2',
+          [docCheck.normalized, id]
+        );
+        if (dupDoc.rowCount) return res.status(409).json({ error: 'Ese nÃºmero de documento ya estÃ¡ asociado a otro usuario' });
+        nextDocType = docCheck.type;
+        nextDocNumber = docCheck.normalized;
       }
-    );
-
-    // Al cambiar a un rol de plataforma se limpia el inquilino; al cambiar de
-    // restaurante a proveedor (o viceversa) se descarta el que no aplica.
-    const scopeError = validateTenantScope(effectiveRoleName, { restaurant_id: restId, supplier_id: supId });
-    if (scopeError) return res.status(400).json({ error: scopeError });
-
-    if (restId) {
-      const restCheck = await restaurantExists(restId);
-      if (!restCheck.rowCount) return res.status(400).json({ error: `El restaurant_id ${restId} no existe` });
-    }
-
-    if (branchId) {
-      const branchCheck = await branchExists(branchId, restId);
-      if (!branchCheck.rowCount) return res.status(400).json({ error: `El branch_id ${branchId} no pertenece al restaurant_id ${restId} o no existe` });
-    }
-
-    if (supId) {
-      const supCheck = await supplierExists(supId);
-      if (!supCheck.rowCount) return res.status(400).json({ error: `El supplier_id ${supId} no existe` });
     }
 
     const result = await query(
@@ -210,20 +198,22 @@ export async function updateUser(req: Request, res: Response, next: NextFunction
        SET name = COALESCE($2, name), 
            email = COALESCE($3, email),
            phone = COALESCE($4, phone),
-           role_id = $5,
-           restaurant_id = $6,
-           branch_id = $7,
-           supplier_id = $8,
-           vehicle_type = COALESCE($9, vehicle_type),
-           vehicle_plate = COALESCE($10, vehicle_plate),
-           token_version = CASE WHEN role_id IS DISTINCT FROM $5
-                                  OR restaurant_id IS DISTINCT FROM $6
-                                  OR supplier_id IS DISTINCT FROM $8
+           document_type = $5,
+           document_number = $6,
+           role_id = $7,
+           restaurant_id = $8,
+           branch_id = $9,
+           supplier_id = $10,
+           vehicle_type = COALESCE($11, vehicle_type),
+           vehicle_plate = COALESCE($12, vehicle_plate),
+           token_version = CASE WHEN role_id IS DISTINCT FROM $7
+                                  OR restaurant_id IS DISTINCT FROM $8
+                                  OR supplier_id IS DISTINCT FROM $10
                                 THEN token_version + 1 ELSE token_version END,
            updated_at = CURRENT_TIMESTAMP
        WHERE id = $1
-       RETURNING id, username, name, email, phone, role_id, restaurant_id, branch_id, supplier_id, vehicle_type, vehicle_plate, is_active, updated_at`,
-      [id, name, email, phone, effectiveRoleId, restId, branchId, supId, vehicle_type, vehicle_plate]
+       RETURNING id, username, name, email, phone, document_type, document_number, role_id, restaurant_id, branch_id, supplier_id, vehicle_type, vehicle_plate, is_active, updated_at`,
+      [id, name, email, phone, nextDocType, nextDocNumber, effectiveRoleId, restId, branchId, supId, vehicle_type, vehicle_plate]
     );
     
     await logAudit(req, 'update', 'user', Number(id), oldUser, result.rows[0]);
@@ -265,7 +255,7 @@ export async function deactivateUser(req: Request, res: Response, next: NextFunc
     if (userToDeactivate.role_id === 1) {
       const activeAdmins = await countActiveAdmins();
       if (parseInt(activeAdmins.rows[0].count, 10) <= 1) {
-        return res.status(403).json({ error: 'No puedes desactivar al ├║ltimo administrador activo' });
+        return res.status(403).json({ error: 'No puedes desactivar al â”œâ•‘ltimo administrador activo' });
       }
     }
     
@@ -287,7 +277,7 @@ export async function changeUserPassword(req: Request, res: Response, next: Next
     const { id } = req.params;
     const { password } = req.body;
     if (!password || String(password).length < 8) {
-      return res.status(400).json({ error: 'La contrase├▒a debe tener al menos 8 caracteres' });
+      return res.status(400).json({ error: 'La contraseâ”œâ–’a debe tener al menos 8 caracteres' });
     }
     
     const target = await findUserById(id);
@@ -297,7 +287,7 @@ export async function changeUserPassword(req: Request, res: Response, next: Next
     await updatePassword(hash, id);
     
     await logAudit(req, 'change_password', 'user', Number(id), null, { message: 'Password updated' });
-    emitToUser('auth:session_invalidated', Number(id), { message: 'Tu contrase├▒a fue actualizada por el administrador. Inicia sesi├│n nuevamente.' });
+    emitToUser('auth:session_invalidated', Number(id), { message: 'Tu contraseâ”œâ–’a fue actualizada por el administrador. Inicia sesiâ”œâ”‚n nuevamente.' });
     res.json({ ok: true });
   } catch (err) {
     next(err);
@@ -309,10 +299,10 @@ export async function forceLogoutUser(req: Request, res: Response, next: NextFun
     // Invalidamos el token directamente iterando su version
     await forceLogout(Number(req.params.id));
     await logAudit(req, 'force_logout', 'user', Number(req.params.id), null, { note: 'JWT successfully invalidated via token_version' });
-    emitToUser('auth:session_invalidated', Number(req.params.id), { message: 'Tu sesi├│n ha sido revocada por el administrador.' });
+    emitToUser('auth:session_invalidated', Number(req.params.id), { message: 'Tu sesiâ”œâ”‚n ha sido revocada por el administrador.' });
     res.json({ 
       ok: true, 
-      message: 'Sesi├│n cerrada con ├®xito. Los tokens actuales del usuario han sido invalidados en tiempo real.' 
+      message: 'Sesiâ”œâ”‚n cerrada con â”œÂ®xito. Los tokens actuales del usuario han sido invalidados en tiempo real.' 
     });
   } catch (err) {
     next(err);
@@ -334,9 +324,9 @@ export async function deleteUser(req: Request, res: Response, next: NextFunction
       await logAudit(req, 'delete', 'user', Number(id), target.rows[0], null);
       res.json({ ok: true });
     } catch (dbErr: any) {
-      // 23503 es el c├│digo de PostgreSQL para foreign_key_violation
+      // 23503 es el câ”œâ”‚digo de PostgreSQL para foreign_key_violation
       if (dbErr.code === '23503') {
-        return res.status(409).json({ error: 'No se puede eliminar el usuario porque tiene registros dependientes (pedidos, facturas, auditor├¡a, etc). Por favor, desact├¡valo en su lugar.' });
+        return res.status(409).json({ error: 'No se puede eliminar el usuario porque tiene registros dependientes (pedidos, facturas, auditorâ”œÂ¡a, etc). Por favor, desactâ”œÂ¡valo en su lugar.' });
       }
       throw dbErr;
     }

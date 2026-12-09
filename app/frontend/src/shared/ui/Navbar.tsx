@@ -5,7 +5,8 @@ import { shellLabel } from '../lib/shellContent';
 import { useLanguage } from '../context/LanguageContext';
 import NotificationBell from './NotificationBell';
 import AccountMenu from './AccountMenu';
-import { IconCart } from './Icons';
+import { IconCatalog, IconDashboard, IconDocument, IconInventory, IconKey, IconSuppliers, IconTeam, IconTruck, IconCart } from './Icons';
+import ShellMobileNav, { type ShellNavItem } from './ShellMobileNav';
 import { useCart } from '../context/CartContext';
 import Logo from './Logo';
 
@@ -25,13 +26,51 @@ export default function Navbar() {
   const isGerente = user?.role === 'gerente';
   const isSettingsPage =
     location.pathname === '/ajustes' || location.pathname === '/admin/ajustes';
-  // Gerente, proveedor y domiciliario traen su propia cabecera móvil con el menú de cuenta.
-  // En Ajustes usan la barra global para que la página quede limpia y centrada.
-  const hasMobileShellHeader = (isGerente || isSupplier || isDomiciliario) && !isSettingsPage;
+  // Gerente, proveedor y domiciliario traen su propia cabecera mÃƒÂ³vil con el menÃƒÂº de cuenta.
+  // En Ajustes usan la barra global para que la pÃƒÂ¡gina quede limpia y centrada.
+  const hasMobileShellHeader = (isGerente || isSupplier || isDomiciliario || isAdmin || isVerifier) && !isSettingsPage;
   const { count: cartCount } = useCart();
 
+  const mobileNavItems: ShellNavItem[] = isGerente
+    ? [
+        { key: 'inicio', label: label('home', t('nav.home')), to: '/', icon: IconDashboard, end: true },
+        { key: 'mercado', label: label('market', t('nav.market')), to: '/mercado/catalogo', icon: IconCatalog },
+        { key: 'gestion', label: label('management', t('nav.management')), to: '/gestion/inventario', icon: IconInventory },
+      ]
+    : isSupplier
+    ? [
+        { key: 'inicio', label: label('home', t('nav.home')), to: '/', icon: IconDashboard, end: true },
+        { key: 'ventas', label: label('sales', t('nav.sales')), to: '/catalogo', icon: IconCatalog },
+        { key: 'gestion', label: label('management', t('nav.management')), to: '/radar', icon: IconInventory },
+      ]
+    : isDomiciliario
+    ? [{ key: 'ruta', label: label('myRoute', t('nav.my_route')), to: '/repartidor', icon: IconTruck }]
+    : isTecnico
+    ? [
+        { to: '/admin/contenido/resumen', label: t('nav.admin_content_overview'), icon: IconDashboard, end: true },
+        { to: '/admin/contenido/landing', label: t('nav.admin_content_landing'), icon: IconDocument },
+        { to: '/admin/contenido/app', label: t('nav.admin_content_app'), icon: IconCatalog },
+        { to: '/admin/contenido/guia', label: t('nav.admin_content_guide'), icon: IconDocument },
+      ]
+    : isAdmin
+    ? [
+        { to: '/admin', label: t('nav.panel'), icon: IconDashboard, end: true },
+        { to: '/admin/verificaciones', label: t('nav.verifications'), icon: IconDocument },
+        { to: '/admin/comercios', label: t('nav.businesses'), icon: IconSuppliers },
+        { to: '/admin/usuarios', label: t('nav.users'), icon: IconTeam },
+        { to: '/admin/roles', label: t('nav.roles'), icon: IconKey },
+        { to: '/admin/auditoria', label: t('nav.audit'), icon: IconDocument },
+        { to: '/admin/contenido', label: t('nav.content'), icon: IconCatalog },
+      ]
+    : isVerifier
+    ? [
+        { to: '/admin/verificaciones', label: t('nav.verifications'), icon: IconDocument },
+        { to: '/admin/comercios', label: t('nav.businesses'), icon: IconSuppliers },
+      ]
+    : [{ to: '/', label: label('home', t('nav.home')), icon: IconDashboard, end: true }];
+
   const brandName = tenant && tenant.name && tenant.type !== 'platform'
-    ? `${tenant.name} · ${shell.brand.productName}`
+    ? `${tenant.name} Ã‚Â· ${shell.brand.productName}`
     : shell.brand.productName;
 
   const isActive = (path: string) => {
@@ -50,7 +89,7 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`x-shell-header ${hasMobileShellHeader ? 'hidden sm:block' : 'block'} sticky top-0 z-30 shadow-sm transition-colors duration-200 border-b border-white/10 dark:border-[color:color-mix(in_srgb,var(--shell-primary)_35%,#334155)]`}
+        className={`x-shell-header ${hasMobileShellHeader ? 'hidden md:block' : 'block'} sticky top-0 z-30 shadow-sm transition-colors duration-200 border-b border-white/10 dark:border-[color:color-mix(in_srgb,var(--shell-primary)_35%,#334155)]`}
         style={{ background: 'linear-gradient(120deg, var(--shell-header-from, #0C6A5D), var(--shell-header-via, #148F7C), var(--shell-header-to, #107A6B))', color: 'var(--shell-header-text, #FFFFFF)' }}
       >
         <div className="x-shell-header__inner mx-auto max-w-7xl px-4 py-2.5 flex items-center justify-between gap-3">
@@ -82,9 +121,9 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Accesos Rápidos Principales (Desktop) */}
+          {/* Accesos RÃƒÂ¡pidos Principales (Desktop) */}
           {/* El back office (admin/verificador/tecnico) se maneja solo desde
-              el rail lateral de AdminLayout; no duplicamos sus enlaces aquí. */}
+              el rail lateral de AdminLayout; no duplicamos sus enlaces aquÃƒÂ­. */}
           {shell.visibility.showTopNav && !isAdmin && !isVerifier && !isGerente && !isTecnico && !isSupplier && !isDomiciliario ? (
             <nav className="x-shell-nav hidden sm:flex items-center gap-1.5 bg-black/15 dark:bg-white/[0.04] p-1 rounded-2xl border border-white/10 dark:border-white/10 backdrop-blur-md">
             <Link to="/" className={linkClass('/')}>

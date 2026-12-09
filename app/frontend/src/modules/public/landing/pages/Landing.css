@@ -2,33 +2,33 @@
    el render con un @import dentro del CSS. */
 
 .landing-page {
-  /* Color Palette */
-  --bg: #0b1614;
-  --bg-card: #10211e;
-  --bg-card-hover: #16302b;
-  --panel: rgba(13, 28, 26, 0.86);
-  --panel-solid: #10211e;
+  /* Color Palette (fondo claro, componentes con color teal) */
+  --bg: #FFFFFF;
+  --bg-card: #F2F9F7;
+  --bg-card-hover: #E8F4F1;
+  --panel: rgba(242, 249, 247, 0.94);
+  --panel-solid: #F2F9F7;
 
-  --line: #1f3a36;
-  --line-strong: #2a4f49;
+  --line: #D7EAE6;
+  --line-strong: #B9D8D1;
   --line-focus: #148F7C;
 
   /* Brand Colors: Teal operativo */
   --brand: #148F7C;
   --brand-dark: #0E7567;
-  --brand-light: #6ED7C6;
+  --brand-light: #1AA58F;
   --brand-50: #f0fbf8;
   --brand-100: #dcf5ef;
 
-  --emerald: #2DB88F;
-  --emerald-dark: #1E9A74;
-  --emerald-light: #7BE3BE;
+  --emerald: #1FA97F;
+  --emerald-dark: #168A67;
+  --emerald-light: #2DB88F;
   --on-brand: #ffffff;
   --on-accent: #ffffff;
 
-  --text: #f4fbf9;
-  --text-muted: #a8c7c1;
-  --text-dim: #8fb5ad;
+  --text: #1E2B2A;
+  --text-muted: #5F7370;
+  --text-dim: #6A7F7C;
 
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
@@ -91,7 +91,7 @@
   height: 48vw;
   border-radius: 50%;
   filter: blur(140px);
-  opacity: var(--aurora-opacity, 0.18);
+  opacity: var(--aurora-opacity, 0.10);
   animation: landing-drift var(--aurora-speed, 22s) ease-in-out infinite alternate;
 }
 
@@ -105,14 +105,14 @@
   right: -5%;
   top: 30%;
   animation-delay: -8s;
-  opacity: var(--aurora-opacity-2, 0.14);
+  opacity: var(--aurora-opacity-2, 0.08);
 }
 .landing-page .aur i:nth-child(3) {
   background: var(--aurora-3, var(--brand-dark));
   bottom: -15%;
   left: 25%;
   animation-delay: -16s;
-  opacity: var(--aurora-opacity-3, 0.12);
+  opacity: var(--aurora-opacity-3, 0.07);
 }
 
 @keyframes landing-drift {
@@ -203,7 +203,7 @@
 }
 
 .landing-page .logo b {
-  color: var(--brand-light);
+  color: var(--brand);
 }
 
 .landing-page .nav-links {
@@ -306,7 +306,7 @@
 
 .landing-page .btn.ghost:hover {
   background: var(--bg-card-hover);
-  border-color: var(--brand-light);
+  border-color: rgba(20,143,124,0.35);
   color: var(--text);
 }
 
@@ -405,7 +405,7 @@
   padding: 24px;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 12px 30px -18px rgba(20, 58, 52, 0.22);
   position: relative;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -417,7 +417,19 @@
 
 .landing-page .map-card {
   padding: 20px;
+  background: linear-gradient(165deg, #12423B 0%, #0E7567 100%);
+  border-color: #1A5E52;
+  color: #ECF8F5;
+  --line: rgba(255,255,255,0.16);
+  --text-dim: #A8D4C9;
+  --brand-light: #8EE8D3;
+  --text-muted: #C7E3DC;
+  --text: #F3FBF9;
 }
+.landing-page .map-card .map-title { color: #F3FBF9; }
+.landing-page .map-card .telemetry-row { color: #BFE0D8; }
+.landing-page .map-card .telemetry-row span b { color: #9EF0DB; }
+.landing-page .map-card .bar { background: rgba(255,255,255,0.18); }
 
 .landing-page .map-header {
   display: flex;
@@ -444,15 +456,15 @@
 }
 
 .landing-page .telemetry-row span b {
-  color: var(--brand-light);
+  color: var(--brand);
 }
 
 .landing-page .map-wrap {
   position: relative;
   border-radius: 14px;
   overflow: hidden;
-  background: #0b1a18;
-  border: 1px solid var(--line);
+  background: #0B1F1C;
+  border: 1px solid rgba(255,255,255,0.12);
 }
 
 .landing-page .map-svg {
@@ -476,16 +488,17 @@
   font-weight: 500;
   padding: 5px 12px;
   border-radius: 6px;
-  border: 1px solid var(--line);
-  color: var(--text-muted);
-  background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.16);
+  color: #D3EAE5;
+  background: rgba(255,255,255,0.06);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .landing-page .st:hover {
-  border-color: var(--brand-light);
-  color: var(--text);
+  border-color: rgba(255,255,255,0.35);
+  color: #FFFFFF;
+  background: rgba(255,255,255,0.10);
 }
 
 .landing-page .st.on {
@@ -498,13 +511,12 @@
 
 .landing-page .bar {
   height: 4px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.18);
   border-radius: 4px;
   margin-top: 12px;
   overflow: hidden;
   position: relative;
   min-width: 0;
-  overflow: hidden;
 }
 
 .landing-page .bar i {
@@ -545,7 +557,7 @@
 }
 
 .landing-page .mq span b {
-  color: var(--brand-light);
+  color: var(--brand);
 }
 
 .landing-page .mq span:hover {
@@ -606,6 +618,7 @@
   font-weight: 800;
   margin-bottom: 6px;
   overflow-wrap: anywhere;
+  color: var(--brand);
 }
 
 .landing-page .stat-card span {
@@ -639,7 +652,7 @@
 }
 
 .landing-page .tilt:hover {
-  border-color: var(--brand-light);
+  border-color: rgba(20, 143, 124, 0.45);
 }
 
 /* Features Grid */
@@ -697,7 +710,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--brand-light);
+  color: var(--brand);
   flex-shrink: 0;
 }
 
@@ -724,7 +737,7 @@
   border: 1px solid var(--line-strong);
   border-radius: 24px;
   padding: 30px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 18px 40px -22px rgba(20, 58, 52, 0.28);
 }
 
 .landing-page .sim-controls h3 {
@@ -754,8 +767,8 @@
 }
 
 .landing-page .type-btn.active, .landing-page .type-btn:hover {
-  background: rgba(20, 143, 124, 0.18);
-  color: var(--text);
+  background: rgba(20, 143, 124, 0.12);
+  color: var(--brand-dark);
   border-color: var(--brand);
 }
 
@@ -804,7 +817,7 @@
 }
 
 .landing-page .sim-item-fefo {
-  color: var(--emerald-light);
+  color: var(--emerald-dark);
   font-weight: 600;
 }
 
@@ -844,8 +857,8 @@
 
 /* Receipt Preview */
 .landing-page .sim-receipt {
-  background: #0b1a18;
-  border: 1px solid var(--line-strong);
+  background: linear-gradient(165deg, #12423B 0%, #0F6F61 100%);
+  border: 1px solid #1A5E52;
   border-radius: 18px;
   padding: 22px;
   display: flex;
@@ -853,7 +866,15 @@
   justify-content: space-between;
   min-width: 0;
   overflow: hidden;
+  color: #ECF8F5;
 }
+.landing-page .sim-receipt .receipt-title,
+.landing-page .sim-receipt .receipt-total span { color: #F3FBF9; }
+.landing-page .sim-receipt .receipt-meta,
+.landing-page .sim-receipt .receipt-row { color: #C7E3DC; }
+.landing-page .sim-receipt .receipt-row.discount { color: #8EE8C8; }
+.landing-page .sim-receipt .receipt-total b { color: #A6F0DD; }
+.landing-page .sim-receipt .cufe-box { background: rgba(0,0,0,0.18); color: #B9D8D1; border: 1px solid rgba(255,255,255,0.10); }
 
 .landing-page .receipt-header {
   border-bottom: 1px dashed var(--line-strong);
@@ -885,6 +906,10 @@
   gap: 8px;
   font-size: 0.88rem;
   margin-bottom: 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 10px 12px;
 }
 
 .landing-page .receipt-row {
@@ -896,7 +921,7 @@
 .landing-page .receipt-row span:last-child { text-align: right; overflow-wrap: anywhere; }
 
 .landing-page .receipt-row.discount {
-  color: var(--emerald-light);
+  color: var(--emerald-dark);
   font-weight: 600;
 }
 
@@ -918,7 +943,7 @@
 .landing-page .receipt-total b {
   font-size: 1.45rem;
   font-weight: 800;
-  color: var(--brand-light);
+  color: var(--brand);
   font-family: var(--font-mono);
   overflow-wrap: anywhere;
   text-align: right;
@@ -1066,16 +1091,23 @@
 }
 
 .landing-page .role-highlights li svg {
-  color: var(--emerald-light);
+  color: var(--emerald-dark);
   flex-shrink: 0;
 }
 
 .landing-page .mockup-preview {
-  background: #0b1a18;
-  border: 1px solid var(--line-strong);
+  background: linear-gradient(165deg, #12423B 0%, #0F6F61 100%);
+  border: 1px solid #1A5E52;
   border-radius: 16px;
   padding: 20px;
+  color: #ECF8F5;
 }
+.landing-page .mockup-preview .mockup-title { color: #C7E3DC; }
+.landing-page .mockup-preview .m-metric { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.14); }
+.landing-page .mockup-preview .m-metric span { color: #BFE0D8; }
+.landing-page .mockup-preview .m-metric b { color: #F3FBF9; }
+.landing-page .mockup-preview .mockup-action-box { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.14); }
+.landing-page .mockup-preview .btn { background: #F3FBF9; color: #0E7567; border-color: #F3FBF9; }
 
 .landing-page .mockup-header {
   display: flex;
@@ -1154,7 +1186,7 @@
   font-size: 2.4rem;
   font-weight: 800;
   line-height: 1;
-  color: var(--brand-light);
+  color: var(--brand);
   margin-bottom: 12px;
   font-family: var(--font-mono);
 }
@@ -1225,7 +1257,7 @@
 }
 
 .landing-page .compare-good {
-  color: var(--emerald-light) !important;
+  color: #168A67 !important;
   font-weight: 600;
 }
 
@@ -1235,7 +1267,7 @@
   justify-content: center;
   gap: 6px;
   font-size: 0.8rem;
-  color: var(--brand-light);
+  color: var(--brand);
   margin-top: 10px;
   font-weight: 500;
 }
@@ -1315,7 +1347,7 @@
 }
 
 .landing-page .footer-right a:hover {
-  color: var(--brand-light);
+  color: var(--brand-dark);
   border-color: var(--brand);
   background: var(--panel);
 }
@@ -1355,7 +1387,7 @@
 }
 
 .landing-page .footer-credits svg {
-  color: var(--brand-light);
+  color: var(--brand);
   flex: 0 0 auto;
 }
 
@@ -1385,7 +1417,7 @@
 }
 
 .landing-page .footer-icon-link:hover {
-  color: var(--brand-light);
+  color: var(--brand);
   border-color: var(--brand);
   background: var(--panel);
   transform: translateY(-2px);

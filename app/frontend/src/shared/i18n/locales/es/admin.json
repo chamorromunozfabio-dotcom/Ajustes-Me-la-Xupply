@@ -98,7 +98,7 @@
       "inactive": "Inactivos"
     },
     "table": {
-      "role_tenant": "Rol / Tenant",
+      "role_tenant": "Rol / Comercio",
       "empty": "No se encontraron usuarios",
       "password": "Clave"
     },
@@ -110,11 +110,15 @@
       "create_title": "Crear Usuario",
       "username_label": "Username *",
       "password_label": "Contraseña *",
+      "password_optional_label": "Nueva contraseña",
+      "password_optional_hint": "Déjalo vacío si no deseas cambiarla (mín. 8 caracteres).",
       "name_label": "Nombre *",
       "role_label": "Rol *",
       "email_label": "Correo",
       "phone_label": "Teléfono",
-      "tenant_title": "Vinculación a Tenant",
+      "document_type_label": "Tipo de documento",
+      "document_number_label": "Número de documento",
+      "tenant_title": "Empresa / Negocio asignado",
       "platform_verifier": "El verificador es un rol de plataforma: revisa cuentas de todos los restaurantes y proveedores, no requiere restaurante ni proveedor.",
       "platform_generic": "Este rol es de plataforma: no requiere restaurante ni proveedor.",
       "restaurant_label": "Restaurante *",
@@ -136,7 +140,7 @@
     },
     "detail": {
       "title": "Detalles del Usuario",
-      "tenant": "Vinculación (Tenant)",
+      "tenant": "Comercio asignado",
       "restaurant_line": "Restaurante: {{name}}",
       "branch_line": "Sucursal: {{name}}",
       "supplier_line": "Proveedor: {{name}}",
@@ -182,6 +186,9 @@
       "display_name_placeholder": "ej: Supervisor de Ventas"
     },
     "perms": {
+      "module": "Módulo",
+      "read": "Lectura",
+      "write": "Escritura",
       "modal_title": "Permisos: {{name}}",
       "full_access_title": "Acceso Total",
       "full_access_body": "El rol de Administrador tiene acceso global implícito a todos los módulos mediante bypass. No es necesario ni posible editar sus permisos detallados.",

@@ -18,12 +18,23 @@ export async function ensureRadarAndGpsSchema(): Promise<void> {
       -- Validacion JWT en tiempo real
       ALTER TABLE users ADD COLUMN IF NOT EXISTS token_version INT DEFAULT 1;
 
+      -- Estado activo/inactivo en roles
+      ALTER TABLE roles ADD COLUMN IF NOT EXISTS is_active BOOLEAN NOT NULL DEFAULT TRUE;
+
       -- El domiciliario confirma la recepción del pedido antes de iniciar el viaje
       ALTER TYPE delivery_status ADD VALUE IF NOT EXISTS 'recibido' AFTER 'asignado';
 
       -- Perfil propio del domiciliario (vehículo asignado)
       ALTER TABLE users ADD COLUMN IF NOT EXISTS vehicle_type VARCHAR(50);
       ALTER TABLE users ADD COLUMN IF NOT EXISTS vehicle_plate VARCHAR(50);
+
+      -- Documento de identidad del usuario (login por documento, correo o usuario)
+      ALTER TABLE users ADD COLUMN IF NOT EXISTS document_type VARCHAR(20);
+      ALTER TABLE users ADD COLUMN IF NOT EXISTS document_number VARCHAR(40);
+      CREATE UNIQUE INDEX IF NOT EXISTS uq_users_document_number
+        ON users (UPPER(document_number))
+        WHERE document_number IS NOT NULL AND document_number <> '';
+      CREATE INDEX IF NOT EXISTS idx_users_email_lower ON users (LOWER(email));
 
       -- Perfiles de Comercios tipo Facebook y campos nuevos de restaurantes
       ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS description TEXT;

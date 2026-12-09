@@ -9,6 +9,22 @@ import {
   VerificationDocType,
   uploadVerificationDocument,
 } from '../../../../shared/utils/verification';
+import { SUPPLIER_CATEGORIES } from '../../../../shared/lib/businessCategories';
+import {
+  DOCUMENT_RULES,
+  DOCUMENT_TYPES,
+  DocumentType,
+  handleDigitsOnlyKeyDown,
+  handleDocumentKeyDown,
+  handleNitKeyDown,
+  handleNoSpacesKeyDown,
+  handleUsernameKeyDown,
+  sanitizeDigits,
+  sanitizeDocumentInput,
+  sanitizeNit,
+  sanitizeUsername,
+  validateDocumentNumber,
+} from '../../../../shared/utils/documentValidation';
 
 const RESTAURANT_CATEGORIES = [
   { value: 'postres', key: 'register.categories.postres' },
@@ -21,7 +37,10 @@ const RESTAURANT_CATEGORIES = [
   { value: 'saludable', key: 'register.categories.saludable' },
 ];
 
-type FormState = RegisterData;
+type FormState = RegisterData & {
+  document_type: DocumentType;
+  document_number: string;
+};
 
 const empty: FormState = {
   username: '',
@@ -37,6 +56,8 @@ const empty: FormState = {
   department: 'Santander',
   legal_rep_name: '',
   legal_rep_document: '',
+  document_type: 'CC',
+  document_number: '',
 };
 
 const STEPS = ['register.steps.company', 'register.steps.representative', 'register.steps.documents'];
@@ -53,6 +74,7 @@ export default function Register() {
   const [docs, setDocs] = useState<Partial<Record<VerificationDocType, File>>>({});
   const [step, setStep] = useState(0);
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [uploadWarning, setUploadWarning] = useState('');
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState('');
@@ -60,8 +82,21 @@ export default function Register() {
   const [copied, setCopied] = useState(false);
   const firstFieldRef = useRef<HTMLInputElement | null>(null);
 
+  const docRule = DOCUMENT_RULES[form.document_type];
+
+  const updateField = (key: keyof FormState, value: string) => {
+    setForm((prev) => ({ ...prev, [key]: value }));
+    if (fieldErrors[key]) {
+      setFieldErrors((prev) => {
+        const nextErrors = { ...prev };
+        delete nextErrors[key];
+        return nextErrors;
+      });
+    }
+  };
+
   const set = (key: keyof FormState) => (e: { target: { value: string } }) =>
-    setForm((prev) => ({ ...prev, [key]: e.target.value }));
+    updateField(key, e.target.value);
 
   const docLabel = (doc: VerificationDocType) => t(`register.documents.${doc}`);
 
@@ -71,30 +106,36 @@ export default function Register() {
   );
 
   const validateStep = (current: number): string => {
+    const errs: Record<string, string> = {};
     if (current === 0) {
-      if (!form.name.trim()) return t('register.validation.businessName');
+      if (!form.name.trim()) errs.name = t('register.validation.businessName');
       if (!/^\d{9,15}$/.test(form.nit.replace(/[.\s-]/g, ''))) {
-        return t('register.validation.nit');
+        errs.nit = t('register.validation.nit');
       }
-      if (!form.address.trim()) return t('register.validation.address');
-      if (!form.city.trim()) return t('register.validation.city');
+      if (!form.address.trim()) errs.address = t('register.validation.address');
+      if (!form.city.trim()) errs.city = t('register.validation.city');
       if (!/^\d{7,10}$/.test(form.phone.replace(/\D/g, ''))) {
-        return t('register.validation.phone');
+        errs.phone = t('register.validation.phone');
       }
     }
     if (current === 1) {
+      if (!form.legal_rep_name.trim()) errs.legal_rep_name = t('register.validation.legalRepName');
+      const docErrKey = validateDocumentNumber(form.document_type, form.document_number);
+      if (docErrKey) {
+        errs.document_number = t(docErrKey);
+      }
       if (!/^[a-z0-9._-]{3,40}$/.test(form.username.trim().toLowerCase())) {
-        return t('register.validation.username');
+        errs.username = t('register.validation.username');
       }
-      if (form.password.length < 8) return t('register.validation.password');
+      if (form.password.length < 8) errs.password = t('register.validation.password');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) {
-        return t('register.validation.email');
-      }
-      if (!form.legal_rep_name.trim()) return t('register.validation.legalRepName');
-      if (!/^\d{6,12}$/.test(form.legal_rep_document.replace(/[.\s]/g, ''))) {
-        return t('register.validation.legalRepDocument');
+        errs.email = t('register.validation.email');
       }
     }
+    setFieldErrors(errs);
+    const firstMsg = Object.values(errs)[0];
+    if (firstMsg) return firstMsg;
+
     if (current === 2) {
       const missing = VERIFICATION_DOCS.filter((doc) => !docs[doc]);
       if (missing.length) {
@@ -148,15 +189,21 @@ export default function Register() {
     setLoading(true);
     let created: RegisterResult | null = null;
     try {
+      const cleanDoc = sanitizeDocumentInput(form.document_type, form.document_number).trim();
       created = await register({
         ...form,
         name: form.name.trim(),
         username: form.username.trim().toLowerCase(),
         email: form.email.trim(),
+        phone: form.phone.trim(),
         nit: form.nit.trim(),
         address: form.address.trim(),
         city: form.city.trim(),
-        category: form.type === 'restaurante' ? form.category || 'latino' : undefined,
+        legal_rep_name: form.legal_rep_name.trim(),
+        legal_rep_document: cleanDoc,
+        document_type: form.document_type,
+        document_number: cleanDoc,
+        category: form.type === 'restaurante' ? form.category || 'latino' : form.category || 'Abarrotes y General',
       });
 
       // Los documentos se envían uno por uno para no superar el límite del API.
@@ -322,7 +369,7 @@ export default function Register() {
               <div className="grid grid-cols-2 gap-2 rounded-2xl bg-slate-100 p-1.5 dark:bg-slate-800/50">
                 <button
                   type="button"
-                  onClick={() => setForm({ ...form, type: 'restaurante' })}
+                  onClick={() => setForm({ ...form, type: 'restaurante', category: 'latino' })}
                   className={`flex items-center justify-center gap-2 rounded-xl py-2 text-xs font-bold transition ${
                     form.type === 'restaurante'
                       ? 'bg-white text-brand shadow-sm dark:bg-slate-700'
@@ -334,7 +381,7 @@ export default function Register() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setForm({ ...form, type: 'proveedor' })}
+                  onClick={() => setForm({ ...form, type: 'proveedor', category: 'Abarrotes y General' })}
                   className={`flex items-center justify-center gap-2 rounded-xl py-2 text-xs font-bold transition ${
                     form.type === 'proveedor'
                       ? 'bg-white text-emerald-600 shadow-sm dark:bg-slate-700'
@@ -365,24 +412,35 @@ export default function Register() {
                   <label className={labelClass}>{t('register.form.nit')}</label>
                   <input
                     value={form.nit}
-                    onChange={set('nit')}
-                    placeholder="900.123.456-7"
+                    onKeyDown={handleNitKeyDown}
+                    onChange={(e) => updateField('nit', sanitizeNit(e.target.value))}
+                    placeholder="900123456-7"
                     inputMode="numeric"
+                    maxLength={15}
                     className={inputClass}
                     required
                   />
-                  <p className="mt-1 text-[10px] text-slate-400">{t('register.form.nitHint')}</p>
+                  {fieldErrors.nit ? (
+                    <p className="mt-1 text-[11px] font-medium text-rose-600 dark:text-rose-400">{fieldErrors.nit}</p>
+                  ) : (
+                    <p className="mt-1 text-[10px] text-slate-400">{t('register.form.nitHint')}</p>
+                  )}
                 </div>
                 <div>
                   <label className={labelClass}>{t('register.form.companyPhone')}</label>
                   <input
                     value={form.phone}
-                    onChange={set('phone')}
-                    placeholder="315 123 4567"
-                    inputMode="tel"
+                    onKeyDown={handleDigitsOnlyKeyDown}
+                    onChange={(e) => updateField('phone', sanitizeDigits(e.target.value, 10))}
+                    placeholder="3151234567"
+                    inputMode="numeric"
+                    maxLength={10}
                     className={inputClass}
                     required
                   />
+                  {fieldErrors.phone && (
+                    <p className="mt-1 text-[11px] font-medium text-rose-600 dark:text-rose-400">{fieldErrors.phone}</p>
+                  )}
                 </div>
               </div>
 
@@ -408,7 +466,7 @@ export default function Register() {
                 </div>
               </div>
 
-              {form.type === 'restaurante' && (
+              {form.type === 'restaurante' ? (
                 <div className="space-y-2 rounded-2xl border border-brand/20 bg-brand/5 p-4 dark:border-brand/30 dark:bg-brand/10">
                   <label className="flex items-center gap-1.5 text-xs font-bold text-brand-dark dark:text-brand-light">
                     {t('register.form.gastronomy')}
@@ -428,33 +486,93 @@ export default function Register() {
                     ))}
                   </select>
                 </div>
+              ) : (
+                <div className="space-y-2 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-4 dark:border-emerald-500/30 dark:bg-emerald-500/10">
+                  <label className="flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                    {t('register.form.gastronomy')}
+                  </label>
+                  <select
+                    value={form.category || 'Abarrotes y General'}
+                    onChange={set('category')}
+                    className="w-full rounded-xl border border-emerald-500/30 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 dark:border-slate-700 dark:bg-slate-800/50 dark:text-white"
+                  >
+                    {SUPPLIER_CATEGORIES.map((category) => (
+                      <option key={category.value} value={category.value}>
+                        {category.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               )}
             </>
           )}
 
           {step === 1 && (
             <>
+              <div>
+                <label className={labelClass}>{t('register.form.repName')}</label>
+                <input
+                  value={form.legal_rep_name}
+                  onChange={set('legal_rep_name')}
+                  placeholder={t('register.form.repNamePlaceholder')}
+                  className={inputClass}
+                  required
+                />
+                {fieldErrors.legal_rep_name && (
+                  <p className="mt-1 text-[11px] font-medium text-rose-600 dark:text-rose-400">{fieldErrors.legal_rep_name}</p>
+                )}
+              </div>
+
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className={labelClass}>{t('register.form.repName')}</label>
-                  <input
-                    value={form.legal_rep_name}
-                    onChange={set('legal_rep_name')}
-                    placeholder={t('register.form.repNamePlaceholder')}
+                  <label className={labelClass}>{t('register.form.documentType')}</label>
+                  <select
+                    value={form.document_type}
+                    onChange={(e) => {
+                      const nextType = e.target.value as DocumentType;
+                      setForm((prev) => ({
+                        ...prev,
+                        document_type: nextType,
+                        document_number: sanitizeDocumentInput(nextType, prev.document_number),
+                      }));
+                      if (fieldErrors.document_number) {
+                        setFieldErrors((prev) => {
+                          const nextErrors = { ...prev };
+                          delete nextErrors.document_number;
+                          return nextErrors;
+                        });
+                      }
+                    }}
                     className={inputClass}
-                    required
-                  />
+                  >
+                    {DOCUMENT_TYPES.map((dt) => (
+                      <option key={dt} value={dt}>
+                        {t(`register.form.docTypes.${dt}`)}
+                      </option>
+                    ))}
+                  </select>
                 </div>
                 <div>
                   <label className={labelClass}>{t('register.form.repDocument')}</label>
                   <input
-                    value={form.legal_rep_document}
-                    onChange={set('legal_rep_document')}
-                    placeholder="1.098.765.432"
-                    inputMode="numeric"
+                    value={form.document_number}
+                    onKeyDown={(e) => handleDocumentKeyDown(form.document_type, e)}
+                    onChange={(e) =>
+                      updateField('document_number', sanitizeDocumentInput(form.document_type, e.target.value))
+                    }
+                    placeholder={form.document_type === 'CC' ? '1098765432' : 'AB123456'}
+                    inputMode={docRule.inputMode}
+                    maxLength={docRule.maxLength}
                     className={inputClass}
                     required
                   />
+                  {fieldErrors.document_number ? (
+                    <p className="mt-1 text-[11px] font-medium text-rose-600 dark:text-rose-400">
+                      {fieldErrors.document_number}
+                    </p>
+                  ) : (
+                    <p className="mt-1 text-[10px] text-slate-400">{t(docRule.hintKey)}</p>
+                  )}
                 </div>
               </div>
 
@@ -467,12 +585,17 @@ export default function Register() {
                   <label className={labelClass}>{t('register.form.username')}</label>
                   <input
                     value={form.username}
-                    onChange={set('username')}
+                    onKeyDown={handleUsernameKeyDown}
+                    onChange={(e) => updateField('username', sanitizeUsername(e.target.value))}
                     placeholder={t('register.form.usernamePlaceholder')}
                     autoComplete="username"
+                    maxLength={40}
                     className={inputClass}
                     required
                   />
+                  {fieldErrors.username && (
+                    <p className="mt-1 text-[11px] font-medium text-rose-600 dark:text-rose-400">{fieldErrors.username}</p>
+                  )}
                 </div>
                 <div>
                   <label className={labelClass}>{t('register.form.password')}</label>
@@ -486,6 +609,9 @@ export default function Register() {
                     required
                     minLength={8}
                   />
+                  {fieldErrors.password && (
+                    <p className="mt-1 text-[11px] font-medium text-rose-600 dark:text-rose-400">{fieldErrors.password}</p>
+                  )}
                 </div>
               </div>
 
@@ -494,15 +620,18 @@ export default function Register() {
                 <input
                   type="email"
                   value={form.email}
-                  onChange={set('email')}
+                  onKeyDown={handleNoSpacesKeyDown}
+                  onChange={(e) => updateField('email', e.target.value.trimStart())}
                   placeholder={t('register.form.emailPlaceholder')}
                   autoComplete="email"
                   className={inputClass}
                   required
                 />
-                <p className="mt-1 text-[10px] text-slate-400">
-                  {t('register.form.emailHint')}
-                </p>
+                {fieldErrors.email ? (
+                  <p className="mt-1 text-[11px] font-medium text-rose-600 dark:text-rose-400">{fieldErrors.email}</p>
+                ) : (
+                  <p className="mt-1 text-[10px] text-slate-400">{t('register.form.emailHint')}</p>
+                )}
               </div>
             </>
           )}

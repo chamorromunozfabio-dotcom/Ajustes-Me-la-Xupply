@@ -138,8 +138,8 @@ const DEFAULT_APPEARANCE: ShellAppearance = {
   headerVia: '#148F7C',
   headerTo: '#107A6B',
   headerTextColor: '#FFFFFF',
-  pageBackgroundLight: '#F6FAF9',
-  pageBackgroundDark: '#0F172A',
+  pageBackgroundLight: '#FFFFFF',
+  pageBackgroundDark: '#0B1413',
   pageTextColor: '#1E2B2A',
 };
 

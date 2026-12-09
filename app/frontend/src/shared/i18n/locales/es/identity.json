@@ -28,8 +28,8 @@
     "subtitle": "Plataforma B2B de pedidos, inventario, facturación y logística",
     "authError": "Error de autenticación",
     "statusLink": "Ver el estado de mi registro y cargar documentos →",
-    "username": "Usuario",
-    "usernamePlaceholder": "Ej. domiciliario",
+    "username": "Usuario, correo o documento",
+    "usernamePlaceholder": "Ej. correo@empresa.com o 1098765432",
     "password": "Contraseña",
     "showPassword": "Mostrar contraseña",
     "hidePassword": "Ocultar contraseña",
@@ -68,7 +68,23 @@
       "password": "La contraseña debe tener al menos 8 caracteres.",
       "email": "El correo corporativo es obligatorio y debe ser válido.",
       "legalRepName": "Escribe el nombre del representante legal.",
-      "legalRepDocument": "La cédula del representante legal no es válida.",
+      "legalRepDocument": "El número de documento no es válido para el tipo seleccionado.",
+      "doc": {
+        "cc": "La cédula de ciudadanía debe tener entre 6 y 10 dígitos.",
+        "ti": "La tarjeta de identidad debe tener entre 10 y 11 dígitos.",
+        "ce": "La cédula de extranjería debe tener entre 6 y 12 caracteres alfanuméricos.",
+        "ppt": "El PPT debe tener entre 6 y 15 caracteres alfanuméricos.",
+        "pasaporte": "El pasaporte debe tener entre 6 y 15 caracteres alfanuméricos.",
+        "nit": "El NIT debe tener entre 8 y 10 dígitos (opcional guion y dígito)."
+      },
+      "doc_hint": {
+        "cc": "Solo números (6 a 10 dígitos).",
+        "ti": "Solo números (10 a 11 dígitos).",
+        "ce": "Letras y números sin espacios (6 a 12 caracteres).",
+        "ppt": "Letras y números sin espacios (6 a 15 caracteres).",
+        "pasaporte": "Letras y números sin espacios (6 a 15 caracteres).",
+        "nit": "8 a 10 dígitos (opcional -DV)."
+      },
       "missingDocuments": "Adjunta: {{docs}}.",
       "fileTooBig": "{{doc}}: el archivo supera 3 MB.",
       "registerFailed": "No se pudo completar el registro.",
@@ -110,7 +126,16 @@
       "gastronomyHint": "Según tus platos principales te recomendaremos proveedores mayoristas.",
       "repName": "Nombre del representante legal *",
       "repNamePlaceholder": "Nombre completo",
-      "repDocument": "Cédula del representante *",
+      "documentType": "Tipo de documento *",
+      "repDocument": "Número de documento *",
+      "docTypes": {
+        "CC": "Cédula de Ciudadanía (CC)",
+        "CE": "Cédula de Extranjería (CE)",
+        "PPT": "Permiso por Protección Temporal (PPT)",
+        "PASAPORTE": "Pasaporte",
+        "TI": "Tarjeta de Identidad (TI)",
+        "NIT": "NIT"
+      },
       "repDocumentHint": "La cédula debe corresponder al representante legal que figura en el certificado de Cámara de Comercio.",
       "username": "Usuario de acceso *",
       "usernamePlaceholder": "ej. gerencia_local",
@@ -144,7 +169,7 @@
       "restaurant": "Administra el personal operativo y de cocina de tu restaurante."
     },
     "role": {
-      "deliveryLabel": "Domiciliario / Conductor de Entregas"
+      "deliveryLabel": "Domiciliario"
     },
     "create": {
       "driver": "Crear Domiciliario",

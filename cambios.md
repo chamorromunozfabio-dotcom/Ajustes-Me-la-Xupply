@@ -4,15 +4,15 @@
 
 Contraseña para **todos** los usuarios: `demo1234` (restablecida el 2026-11-27; se incrementó `token_version` para invalidar sesiones anteriores).
 
-| Usuario | Contraseña | Rol | Estado del login |
-| --- | --- | --- | --- |
-| `admin` | `demo1234` | admin | HTTP 200 |
-| `gerente` | `demo1234` | gerente (rol único restaurante) | HTTP 200 |
-| `proveedor` | `demo1234` | proveedor_admin | HTTP 200 |
-| `domiciliario` | `demo1234` | domiciliario | HTTP 200 |
-| `verificador` | `demo1234` | verificador | HTTP 200 |
-| `pendiente` | `demo1234` | gerente (restaurante 6) | HTTP 403 `VERIFICATION_PENDING`: cuenta en revisión, requiere aprobación de un verificador |
-| `tecnico` | `demo1234` | tecnico | HTTP 200 |
+| Usuario | Correo | Documento | Contraseña | Rol | Estado del login |
+| --- | --- | --- | --- | --- | --- |
+| `admin` | `admin@xupply.com` | `CC 1000000001` | `demo1234` | admin | HTTP 200 |
+| `gerente` | `gerente@ranchogrande.com` | `CC 1098654321` | `demo1234` | gerente (rol único restaurante) | HTTP 200 |
+| `proveedor` | `pedro@carneelpaisa.com` | `CC 1098765432` | `demo1234` | proveedor_admin | HTTP 200 |
+| `domiciliario` | `jhon@carneelpaisa.com` | `CC 1098111222` | `demo1234` | domiciliario (`moto · XUP45G`) | HTTP 200 |
+| `verificador` | `verificacion@xupply.com` | `CC 1098333444` | `demo1234` | verificador | HTTP 200 |
+| `pendiente` | `pendiente@demo.com` | `CE CE987654` | `demo1234` | gerente (restaurante 6) | HTTP 403 `VERIFICATION_PENDING`: cuenta en revisión, requiere aprobación de un verificador |
+| `tecnico` | `tecnico@xupply.com` | `PPT PPT1234567` | `demo1234` | tecnico | HTTP 200 |
 
 > Nota: el usuario demo `empleado` fue eliminado de la BD (`xupply-db-pruebas`) como parte de la simplificación a un único rol restaurante (`gerente`).
 
@@ -23,6 +23,32 @@ Contraseña para **todos** los usuarios: `demo1234` (restablecida el 2026-11-27;
 > Registro acumulado de la sesión. Fecha: 2026-11-27.
 > Estado: cambios listos para subir a GitHub. Build del frontend verificado: `✓ built in 11.76s`.
 > API funcionando en `http://localhost:4000` (`/api/health` → `HTTP 200`, `db: connected`, `tables_ready: true`).
+
+> Sesi?n 2026-12-09: paleta Teal operativo por rol, landing alineada y rail admin ordenado.
+- **Paleta por rol (Teal operativo)**: `shared/lib/shellContent.ts` define defaults de apariencia por rol (gerente teal base `#148F7C`, proveedor_admin esmeralda `#2E9B6F`, domiciliario cian petr?leo `#1F8FA3`, admin steel-teal `#3F7F8C`, verificador salvia `#5B8C72`) aplicados con `getDefaultShellContent(role)`. `shared/context/ShellContext.tsx` expone variables CSS del shell (`--shell-primary*`, header/fondo/texto/canales RGB) para que la configuraci?n CMS/rol impacte el tema. Se alinearon tokens/fallbacks y componentes: `shared/styles/index.css`, `shared/styles/design-system.css`, `tailwind.config.js`, `App.tsx`, `Navbar.tsx`, `RestaurantLayout.tsx`, `SupplierLayout.tsx`, `DriverLayout.tsx`, `AccountMenu.tsx`, `BottomNav.tsx`, `Logo.tsx`.
+- **Landing y vistas de usuario con la misma capa (fondo blanco)**: `modules/public/landing/pages/Landing.css` pas? a fondo blanco (`--bg #FFFFFF`, texto oscuro) manteniendo cards/superficies y controles en teal; bloques destacados (mapa de telemetr?a, recibo del simulador, mockup de rol) en teal oscuro para contraste. Defaults alineados en `shared/lib/landingContent.ts` (`DEFAULT_LANDING_APPEARANCE`), `shared/lib/landingAppearance.ts` y fallbacks de `LandingHero.tsx`. La misma l?gica se llev? al shell de la app: `shared/lib/shellContent.ts` (fondo claro por defecto blanco), `shared/context/ShellContext.tsx` (variables de apariencia), `shared/styles/shell.css` / `shared/styles/index.css` / `shared/styles/design-system.css` (fondo de p?gina blanco, superficies claras con borde teal suave, gradiente sutil por rol) para que las vistas autenticadas se vean como la landing (fondo blanco + componentes con color).
+- **Contraste de iconos/fuentes en landing**: se reemplazaron acentos `brand-light` poco legibles sobre fondo claro por `brand/brand-dark` (logo, n?mero de paso, iconos de features, m?tricas, marquee, botones ghost/tipo, checks de roles, hover/links del footer, nota comparativa, rol en testimonios) y se ajustaron colores base de recibo/estado. El mapa oscuro scopea variables (`--line/--text-dim/--text-muted/--text/--brand-light`) para que SVG/textos/telemetr?a se lean; icono del hero en `brand`.
+- **Correcci?n de overflow en landing**: textos/cards con `overflow-wrap:anywhere`, `min-width:0`/overflow donde aplica (features, roles/mockup, m?tricas, simulador/recibo, stats, CTA, comparativa, noticias/banners); grids responsive `minmax(min(...,100%),1fr)`; tabla comparativa con scroll horizontal; ajustes en `LandingTestimonials.tsx` y `LandingUpdates.tsx`.
+- **Rail lateral admin**: se elimin? conflicto de layout base en `shared/styles/index.css` y se defini? layout expl?cito en `shared/styles/shell.css` (desktop en columna/ancho completo; m?vil horizontal con scroll, sin salto hover).
+- **Fix men?s estirados**: `shared/styles/shell.css` hac?a que `.x-shell-rail-link` tuviera `width:100%` global, estirando los botones/p?ldoras de los men?s superiores de rol (gerente/proveedor/domiciliario). Se dej? `width:auto; flex:0 0 auto` por defecto y `width:100%` solo dentro de `.x-shell-rail__nav` (rails laterales/verticales), manteniendo el ajuste m?vil. `modules/admin/components/ContentEditor.css`: botones de superficie (`.ce__surface button`) con `flex:0 0 auto`, `white-space:nowrap` y contenedor con `flex-wrap` para evitar estiramiento.
+- **Verificaci?n**: `npm run build --prefix app/frontend` OK. Commit `82c965b` pusheado a `main` (`style: paleta teal por rol y ajustes de landing/admin`). Los ajustes posteriores de landing (fondo blanco + contraste) y shell quedan en el ?rbol actual; pendiente verificaci?n visual manual (desktop/390px, ES/EN, dark mode, landing y /admin) y confirmar que no haya apariencia de landing publicada en CMS con colores oscuros previos.
+- **Modo oscuro — Opción 1 aplicada (Teal profundo / Bosque operativo)**: se reemplazó la paleta slate azulada (`#0F172A`) en `shared/styles/index.css`, `shared/styles/design-system.css`, `shared/styles/shell.css`, `shared/lib/shellContent.ts` y `modules/admin/components/ContentEditor.css` por tonos alineados al teal de marca: fondo `#0B1413`, superficie `#111E1C`, superficie-2/controles `#172825`, superficie-3 `#1D322E`, borde `#223A36`, texto `#EAF3F1` y texto secundario `#97B1AC`. Build verificado: `npm run build --prefix app/frontend` (`✓ built in 12.58s`).
+- **Alternativas de modo oscuro guardadas (referencia para futuras pruebas)**:
+  - *Opción 2 — Grafito / Carbón neutro (sin tinte azulado)*: fondo `#111315`, tarjetas `#181B1E`, controles `#202428`, bordes `#2C3137`, texto `#F1F3F5`, muted `#9CA3AF`.
+  - *Opción 3 — Obsidiana / Alto contraste (OLED)*: fondo `#090B0C`, tarjetas `#121518`, controles `#1A1E22`, bordes `#262B31`, texto `#F5F7F9`, muted `#9BA3AB`.
+  - *Opción 4 — Gris pizarra suave (bajo contraste / descanso visual)*: fondo `#181C1F`, tarjetas `#20262A`, controles `#283035`, bordes `#353F46`, texto `#E8ECEF`, muted `#A3ADB5`.
+- **Menú hamburguesa móvil fijo en todas las vistas**: creado `shared/ui/ShellMobileNav.tsx` con drawer lateral superpuesto (avatar/nombre/rol/comercio, **Mi cuenta**, **Cerrar sesión** y navegación contextual). Integrado en la cabecera superior fija (`sticky top-2 z-40` en `< 768px`) de `RestaurantLayout`, `SupplierLayout`, `DriverLayout`, `AdminLayout` y `Navbar.tsx` (cubriendo `/ajustes`, `/admin/ajustes`, `/mi-perfil` y vistas de técnico).
+- **Responsive y adaptabilidad (`GUIA_DISENO_UI.md`)**: `shared/styles/design-system.css` unifica `min-height: 40px` en controles, añade `.x-toolbar`, `.x-form-grid-2` (1 columna en `<= 600px`) y botones de `.x-page__actions` a ancho completo en `<= 480px`; tablas de `ComerciosAdmin.tsx` y `DesktopUserTable.tsx` con `overflow-x-auto`; grillas de formularios/detalle en `Invoices.tsx`, `Accounting.tsx`, `Inventory.tsx`, `OfferModal.tsx`, `UserDetailModal.tsx`, `ComerciosAdmin.tsx` y `ComercioProfile.tsx` adaptadas a 1 columna en móvil (`grid-cols-1 sm:grid-cols-2`).
+- **Login y Registro con correo/documento + validación en 3 capas**:
+  - Backend (`migrations.ts`, `auth.controller.ts`, `auth.repository.ts`, `admin/users.controller.ts`, `identity/users/users.controller.ts`, nuevo `modules/identity/utils/documentValidation.ts`): columnas `document_type` y `document_number` en `users` con índice único; `login` acepta usuario, correo o documento; `register`, `PUT /auth/me`, `/admin/users` y `/users` validan documento por tipo (`CC`, `TI`, `CE`, `PPT`, `PASAPORTE`, `NIT`).
+  - Frontend (`shared/utils/documentValidation.ts`, `Login.tsx`, `Register.tsx`, `UserFormModal.tsx`, `MyProfile.tsx`, `TeamUserFormModal.tsx`, `TeamManagement.tsx`, `es/en/identity.json`, `es/en/admin.json`): selector de tipo de documento y validación en 3 capas (bloqueo al teclear, sanitización al pegar/escribir y error inline). Usuarios demo en `xupply-db-pruebas` actualizados con teléfono, correo, documento y vehículo.
+- **Eliminación de lógica de `tenant`**: eliminado `app/backend/src/shared/lib/userTenant.ts` y sus imports en controllers de admin; en `UsuariosAdmin.tsx` y `UserFormModal.tsx` se retiraron selectores/catálogos de empresa (Admin solo crea roles de plataforma y edita datos sin reasignar comercio).
+- **Tablas y modales de gestión simplificados (`Usuarios`, `Roles`, `Comercios`)**:
+  - `UsersTable.tsx`, `UserCards.tsx`, `RolesAdmin.tsx` y `ComerciosAdmin.tsx` dejan solo 2 botones con icono por fila (**Activar/Desactivar** y **Editar**), moviendo acciones secundarias y eliminación dentro de cada modal.
+  - `UserFormModal.tsx` integra contraseña opcional al editar y muestra sección de vehículo solo para `domiciliario`.
+  - `RolesAdmin.tsx` convertido a tabla con activar/desactivar (`roles.is_active` en BD y `PATCH /admin/roles/:id/activate|deactivate`), sin etiqueta `Base`, e integrando una matriz de permisos por módulo (**Lectura / Escritura** en Operación Restaurante, Operación Proveedor, Finanzas y Plataforma); retirada la pestaña separada de Permisos de `AdminLayout.tsx`, `Navbar.tsx` y `admin/routes.tsx`.
+  - `ComerciosAdmin.tsx`: retirado enlace `Perfil` del modal; categorías de restaurantes y proveedores parametrizadas en `shared/lib/businessCategories.ts` y aplicadas en `ComerciosAdmin.tsx`, `MyProfile.tsx` y `Register.tsx`; etiqueta unificada a **Domiciliario** en `common.json`, `identity.json` y `orders.json`.
+- **Verificación**: `npm run build --prefix app/backend` y `npm run build --prefix app/frontend` (`✓ built in 10.43s`) sin errores.
 
 > Sesi?n 2026-12-07: contenido por rol con vista previa real y secciones m?s claras.
 - **Shell por rol (v2)**: `shared/lib/shellContent.ts` modela estado por rol (`admin/gerente/proveedor_admin/domiciliario/verificador`) con defaults, merge y resolve por rol; `shared/context/ShellContext.tsx` resuelve el contenido publicado seg?n el rol autenticado.

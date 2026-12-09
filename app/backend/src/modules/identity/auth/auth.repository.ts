@@ -1,7 +1,14 @@
 import { query } from '../../../shared/config/db';
 
 export function findUserByUsername(username: string) {
-  return query('SELECT id FROM users WHERE username = $1', [username]);
+  return query('SELECT id FROM users WHERE LOWER(username) = LOWER($1)', [username]);
+}
+
+export function findDuplicateDocument(documentNumber: string) {
+  return query(
+    'SELECT id FROM users WHERE UPPER(document_number) = UPPER($1)',
+    [documentNumber]
+  );
 }
 
 export function findDuplicateNit(table: string, nit: string) {

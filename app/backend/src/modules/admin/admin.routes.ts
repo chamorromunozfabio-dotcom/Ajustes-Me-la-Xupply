@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { authRequired, requirePermission } from '../../shared/middleware/auth';
-import { getUsers, getUserById, createUser, updateUser, activateUser, deactivateUser, changeUserPassword, forceLogoutUser, deleteUser, listRoles, getRoleById, createRole, updateRole, deleteRole, listPermissions, getPermissionById, createPermission, updatePermission, deletePermission, getRolePermissions, setRolePermissions, getPermissionRoles, getAuditLog, listRestaurants, createRestaurant, updateRestaurant, activateRestaurant, deactivateRestaurant, getComercio, listBranches, createBranch, updateBranch, activateBranch, deactivateBranch, listSuppliers, createSupplier, updateSupplier, activateSupplier, deactivateSupplier, getStats, getEmailStatusRoute, checkEmailDnsRoute, sendEmailTest } from './admin.controller';
+import { getUsers, getUserById, createUser, updateUser, activateUser, deactivateUser, changeUserPassword, forceLogoutUser, deleteUser, listRoles, getRoleById, createRole, updateRole, deleteRole, activateRole, deactivateRole, listPermissions, getPermissionById, createPermission, updatePermission, deletePermission, getRolePermissions, setRolePermissions, getPermissionRoles, getAuditLog, listRestaurants, createRestaurant, updateRestaurant, activateRestaurant, deactivateRestaurant, getComercio, listBranches, createBranch, updateBranch, activateBranch, deactivateBranch, listSuppliers, createSupplier, updateSupplier, activateSupplier, deactivateSupplier, getStats, getEmailStatusRoute, checkEmailDnsRoute, sendEmailTest } from './admin.controller';
 
 const router = Router();
 router.use(authRequired);
@@ -19,6 +19,8 @@ router.get('/roles/:id', requirePermission('config'), getRoleById);
 router.post('/roles', requirePermission('config'), createRole);
 router.put('/roles/:id', requirePermission('config'), updateRole);
 router.delete('/roles/:id', requirePermission('config'), deleteRole);
+router.patch('/roles/:id/activate', requirePermission('config'), activateRole);
+router.patch('/roles/:id/deactivate', requirePermission('config'), deactivateRole);
 router.get('/permissions', requirePermission('config'), listPermissions);
 router.get('/permissions/:id', requirePermission('config'), getPermissionById);
 router.post('/permissions', requirePermission('config'), createPermission);

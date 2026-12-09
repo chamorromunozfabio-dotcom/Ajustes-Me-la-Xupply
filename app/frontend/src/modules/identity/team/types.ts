@@ -5,6 +5,8 @@ export interface TeamUser {
   name: string;
   email: string;
   phone: string;
+  document_type?: string | null;
+  document_number?: string | null;
   role_name: string;
   role_label?: string;
   role_id: number;
@@ -27,6 +29,8 @@ export interface TeamFormState {
   name: string;
   email: string;
   phone: string;
+  document_type: string;
+  document_number: string;
   role_id: number;
   vehicle_type: string;
   vehicle_plate: string;

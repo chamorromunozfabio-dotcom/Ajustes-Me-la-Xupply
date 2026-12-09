@@ -2,6 +2,7 @@ import { useState, FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../../shared/context/AuthContext';
+import { handleNoSpacesKeyDown } from '../../../../shared/utils/documentValidation';
 import { Eye, EyeOff } from 'lucide-react';
 import './Login.css';
 
@@ -61,7 +62,8 @@ export default function Login() {
             <label className="mb-1.5 block text-sm font-bold text-slate-700">{t('login.username')}</label>
             <input 
               value={username} 
-              onChange={(e) => setUsername(e.target.value)} 
+              onKeyDown={handleNoSpacesKeyDown}
+              onChange={(e) => setUsername(e.target.value.trimStart())} 
               className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 transition-all shadow-sm" 
               required 
               autoFocus

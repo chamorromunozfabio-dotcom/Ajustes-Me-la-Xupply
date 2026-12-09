@@ -108,7 +108,7 @@ export default function Invoices() {
               {invoices.map((inv) => (
                 <tr key={inv.id} className="border-b">
                   <td className="px-3 py-2">{inv.invoice_code}</td>
-                  <td className="px-3 py-2">{inv.client_name ?? '—'}</td>
+                  <td className="px-3 py-2">{inv.client_name ?? 'Ã¢â‚¬â€'}</td>
                   <td className="px-3 py-2 text-right">{formatMoney(inv.total, locale)}</td>
                   <td className="px-3 py-2">
                     <span className={`rounded-full px-2 py-0.5 text-xs ${INVOICE_STATUS[inv.status]?.color ?? ''}`}>
@@ -150,7 +150,7 @@ export default function Invoices() {
             {invoices.map((inv) => (
               <tr key={inv.id} className="border-b">
                 <td className="px-3 py-2">{inv.invoice_code}</td>
-                <td className="px-3 py-2">{inv.client_name ?? '—'}</td>
+                <td className="px-3 py-2">{inv.client_name ?? 'Ã¢â‚¬â€'}</td>
                 <td className="px-3 py-2 text-right">{formatMoney(inv.subtotal, locale)}</td>
                 <td className="px-3 py-2 text-right">{formatMoney(inv.iva_amount, locale)}</td>
                 <td className="px-3 py-2 text-right font-semibold">{formatMoney(inv.total, locale)}</td>
@@ -196,11 +196,11 @@ export default function Invoices() {
               <select value={form.order_id} onChange={(e) => setForm({ ...form, order_id: e.target.value })} className={input}>
                 <option value="">{t('invoices.modal.no_order')}</option>
                 {orders.map((o) => (
-                  <option key={o.id} value={o.id}>{o.order_code} · {formatMoney(o.total, locale)}</option>
+                  <option key={o.id} value={o.id}>{o.order_code} Ã‚Â· {formatMoney(o.total, locale)}</option>
                 ))}
               </select>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="mb-1 block text-sm font-medium">{t('invoices.modal.client')}</label>
                 <input value={form.client_name} onChange={(e) => setForm({ ...form, client_name: e.target.value })} className={input} />
@@ -220,7 +220,7 @@ export default function Invoices() {
             </div>
             <div className="space-y-2">
               {rows.map((r, idx) => (
-                <div key={idx} className="grid grid-cols-3 gap-2">
+                <div key={idx} className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <input value={r.description} onChange={(e) => setRows(rows.map((x, i) => i === idx ? { ...x, description: e.target.value } : x))} placeholder={t('invoices.modal.description')} className={input} />
                   <input type="number" value={r.quantity} onChange={(e) => setRows(rows.map((x, i) => i === idx ? { ...x, quantity: e.target.value } : x))} className={input} />
                   <input type="number" value={r.unit_price} onChange={(e) => setRows(rows.map((x, i) => i === idx ? { ...x, unit_price: e.target.value } : x))} className={input} />

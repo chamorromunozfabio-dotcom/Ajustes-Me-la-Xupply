@@ -5,7 +5,6 @@ import bcrypt from 'bcryptjs';
 import { logAudit } from '../../shared/lib/audit';
 import { emitToUser, emitToRole } from '../../shared/lib/realtime';
 import { getEmailStatus, sendTestEmail, checkEmailDns } from '../../shared/lib/email';
-import { normalizeTenantIdsForRole, validateTenantScope } from '../../shared/lib/userTenant';
 import { pagination } from './admin.service';
 import { usernameExists, getRoleName, restaurantExists, branchExists, supplierExists, findUserById, countActiveAdmins, listRoles as listRolesRow, findRoleById, roleNameExists, findRole, updatePassword, forceLogout, deleteUser as deleteUserRow } from './admin.repository';
 
@@ -28,7 +27,7 @@ export async function checkEmailDnsRoute(req: Request, res: Response, next: Next
     const refresh = String(req.query.refresh ?? '') === '1';
     const report = await checkEmailDns(refresh);
     if (!report) {
-      return res.status(400).json({ error: 'MAIL_FROM no est├í configurado; no hay dominio que verificar.' });
+      return res.status(400).json({ error: 'MAIL_FROM no estâ”œÃ­ configurado; no hay dominio que verificar.' });
     }
     res.json(report);
   } catch (err) {

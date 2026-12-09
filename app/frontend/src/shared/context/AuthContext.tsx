@@ -18,6 +18,8 @@ export interface RegisterData {
   department?: string;
   legal_rep_name: string;
   legal_rep_document: string;
+  document_type?: string;
+  document_number?: string;
 }
 
 export interface RegisterResult {
@@ -98,10 +100,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, [user]);
 
-  const login = async (username: string, password: string) => {
+  const login = async (identifier: string, password: string) => {
+    const clean = identifier.trim();
     const res = await api<{ token: string; user: User }>('/auth/login', {
       method: 'POST',
-      body: JSON.stringify({ username, password }),
+      body: JSON.stringify({ identifier: clean, username: clean, password }),
     });
     setToken(res.token);
     setUser(res.user);
