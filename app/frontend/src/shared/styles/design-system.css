@@ -8,11 +8,11 @@
   --x-radius: 16px;
   --x-radius-lg: 22px;
   --x-space: 16px;
-  --x-shadow: 0 14px 34px -24px rgba(15, 23, 42, 0.35);
-  --x-surface: #ffffff;
-  --x-surface-soft: #f8fafc;
-  --x-border: #e2e8f0;
-  --x-fg: #0f172a;
+  --x-shadow: 0 16px 38px -26px rgba(15, 23, 42, 0.28);
+  --x-surface: rgba(255, 255, 255, 0.92);
+  --x-surface-soft: #f6f9fd;
+  --x-border: #dcebe7;
+  --x-fg: #172033;
 
   /* Escala ?nica de capas fijas. Los m?dulos nuevos deben usar estas variables. */
   --x-z-dock: 40;
@@ -121,8 +121,8 @@
 
 .x-card--hover:hover {
   transform: translateY(-2px);
-  border-color: rgba(var(--shell-primary-rgb, 2, 132, 199), 0.35);
-  box-shadow: 0 22px 48px -26px rgba(var(--shell-primary-rgb, 2, 132, 199), 0.55);
+  border-color: rgba(var(--shell-primary-rgb, 20, 143, 124), 0.35);
+  box-shadow: 0 22px 48px -26px rgba(var(--shell-primary-rgb, 20, 143, 124), 0.55);
 }
 
 .x-card__head {
@@ -179,7 +179,7 @@
   border-color: transparent;
   background: linear-gradient(120deg, var(--shell-primary), var(--shell-primary-dark));
   color: #ffffff;
-  box-shadow: 0 10px 22px -12px rgba(var(--shell-primary-rgb, 2, 132, 199), 0.9);
+  box-shadow: 0 10px 22px -12px rgba(var(--shell-primary-rgb, 20, 143, 124), 0.9);
 }
 
 .x-btn--ghost {
@@ -242,7 +242,7 @@
 .x-select:focus,
 .x-textarea:focus {
   border-color: var(--shell-primary);
-  box-shadow: 0 0 0 3px rgba(var(--shell-primary-rgb, 2, 132, 199), 0.13);
+  box-shadow: 0 0 0 3px rgba(var(--shell-primary-rgb, 20, 143, 124), 0.13);
 }
 
 .x-input::placeholder,
@@ -319,8 +319,8 @@
 }
 
 .x-badge--primary {
-  border-color: rgba(var(--shell-primary-rgb, 2, 132, 199), 0.3);
-  background: rgba(var(--shell-primary-rgb, 2, 132, 199), 0.1);
+  border-color: rgba(var(--shell-primary-rgb, 20, 143, 124), 0.3);
+  background: rgba(var(--shell-primary-rgb, 20, 143, 124), 0.1);
   color: var(--shell-primary-dark);
 }
 
@@ -364,7 +364,7 @@
   width: 42px;
   height: 42px;
   border-radius: 13px;
-  background: rgba(var(--shell-primary-rgb, 2, 132, 199), 0.1);
+  background: rgba(var(--shell-primary-rgb, 20, 143, 124), 0.1);
   color: var(--shell-primary);
 }
 
@@ -437,7 +437,7 @@
 }
 
 .x-table tbody tr:hover {
-  background: rgba(var(--shell-primary-rgb, 2, 132, 199), 0.04);
+  background: rgba(var(--shell-primary-rgb, 20, 143, 124), 0.04);
 }
 
 .x-table__hint {

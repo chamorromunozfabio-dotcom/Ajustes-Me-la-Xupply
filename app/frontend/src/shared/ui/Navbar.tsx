@@ -43,18 +43,15 @@ export default function Navbar() {
   const linkClass = (path: string) =>
     `flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl transition duration-150 x-shell-action ${
       isActive(path)
-        ? `x-shell-active ${isSupplier ? 'text-emerald-800' : 'text-brand'} shadow-sm font-bold`
+        ? 'bg-white/95 text-[color:var(--shell-primary-dark,#0E7567)] shadow-sm font-bold'
         : 'text-white/90 hover:bg-white/15 hover:text-white'
     }`;
 
   return (
     <>
       <header
-        className={`x-shell-header ${hasMobileShellHeader ? 'hidden sm:block' : 'block'} sticky top-0 z-30 text-white shadow-sm transition-colors duration-200 ${
-          isSupplier
-            ? 'bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 dark:bg-none dark:bg-[#172233] border-b border-emerald-500/30 dark:border-emerald-700/40'
-            : 'bg-gradient-to-r from-sky-700 via-sky-600 to-sky-700 dark:bg-none dark:bg-[#172233] border-b border-sky-500/20 dark:border-slate-700/70'
-        }`}
+        className={`x-shell-header ${hasMobileShellHeader ? 'hidden sm:block' : 'block'} sticky top-0 z-30 shadow-sm transition-colors duration-200 border-b border-white/10 dark:border-[color:color-mix(in_srgb,var(--shell-primary)_35%,#334155)]`}
+        style={{ background: 'linear-gradient(120deg, var(--shell-header-from, #0C6A5D), var(--shell-header-via, #148F7C), var(--shell-header-to, #107A6B))', color: 'var(--shell-header-text, #FFFFFF)' }}
       >
         <div className="x-shell-header__inner mx-auto max-w-7xl px-4 py-2.5 flex items-center justify-between gap-3">
           {/* Logo & Marca */}

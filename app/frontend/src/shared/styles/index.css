@@ -5,7 +5,7 @@
 @tailwind utilities;
 
 :root {
-  --app-bg: #f8fafc;
+  --app-bg: #f6f8fc;
   --app-surface: #ffffff;
   --app-surface-2: #f1f5f9;
   --app-surface-3: #e8eef6;
@@ -192,7 +192,7 @@ body {
   height: 26px;
   border-radius: 9999px;
   color: #ffffff;
-  background: #0284c7;
+  background: var(--shell-primary, #148F7C);
   border: 2.5px solid #ffffff;
   box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.55);
   transition: transform 180ms ease;
@@ -205,7 +205,7 @@ body {
 
 .xupply-vehicle.is-active .xupply-vehicle__dot {
   transform: scale(1.18);
-  background: #0369a1;
+  background: var(--shell-primary-dark, #0E7567);
 }
 
 .xupply-destination {
@@ -290,3 +290,72 @@ body {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
+
+
+/* Shell rails / navs (base; layout refinado en shell.css) */
+.x-shell-rail {
+  border: 1px solid rgba(var(--shell-primary-rgb, 20, 143, 124), 0.14);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(242,247,255,0.94));
+  box-shadow: 0 14px 30px -24px rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+.dark .x-shell-rail {
+  border-color: rgba(var(--shell-primary-rgb, 20, 143, 124), 0.22);
+  background: linear-gradient(180deg, rgba(23,34,51,0.96), rgba(20,30,46,0.96));
+}
+.x-shell-rail-link {
+  border-radius: 12px;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+}
+.x-shell-rail__head {
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid rgba(var(--shell-primary-rgb, 20, 143, 124), 0.10);
+}
+.x-shell-rail__title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+.dark .x-shell-rail__title { color: #9aaabc; }
+.x-shell-rail__subtitle {
+  margin-top: 2px;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* Polished surfaces */
+.x-page .bg-white.rounded-2xl.border,
+.x-page .bg-white.rounded-xl.border,
+.x-page .bg-white.rounded-lg.border {
+  border-color: #dcebe7;
+  box-shadow: 0 10px 28px -24px rgba(15, 23, 42, 0.28);
+}
+.dark .x-page .bg-white.rounded-2xl.border,
+.dark .x-page .bg-white.rounded-xl.border,
+.dark .x-page .bg-white.rounded-lg.border {
+  border-color: #2b3a52;
+  box-shadow: none;
+}
+
+.x-shell-header {
+  box-shadow: 0 10px 28px -18px rgba(15, 23, 42, 0.55);
+}
+
+.x-shell-dock__inner {
+  border: 1px solid rgba(var(--shell-primary-rgb, 20, 143, 124), 0.14);
+  background: rgba(255,255,255,0.94);
+  box-shadow: 0 18px 36px -24px rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+}
+.dark .x-shell-dock__inner {
+  border-color: rgba(var(--shell-primary-rgb, 20, 143, 124), 0.22);
+  background: rgba(23,34,51,0.94);
+}
+
+/* Softer page section separators */
+.x-page h1, .x-page h2, .x-page h3 { letter-spacing: -0.01em; }

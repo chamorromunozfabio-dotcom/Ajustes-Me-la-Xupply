@@ -129,6 +129,64 @@ export function isShellPreviewRole(value: unknown): value is ShellPreviewRole {
   return typeof value === 'string' && (SHELL_PREVIEW_ROLES as readonly string[]).includes(value);
 }
 
+const DEFAULT_APPEARANCE: ShellAppearance = {
+  primaryColor: '#148F7C',
+  primaryDarkColor: '#0E7567',
+  primaryLightColor: '#6ED7C6',
+  accentColor: '#2DB88F',
+  headerFrom: '#0C6A5D',
+  headerVia: '#148F7C',
+  headerTo: '#107A6B',
+  headerTextColor: '#FFFFFF',
+  pageBackgroundLight: '#F6FAF9',
+  pageBackgroundDark: '#0F172A',
+  pageTextColor: '#1E2B2A',
+};
+
+export const ROLE_DEFAULT_APPEARANCE: Record<ShellPreviewRole, ShellAppearance> = {
+  gerente: { ...DEFAULT_APPEARANCE },
+  proveedor_admin: {
+    ...DEFAULT_APPEARANCE,
+    primaryColor: '#2E9B6F',
+    primaryDarkColor: '#237D59',
+    primaryLightColor: '#86D9B4',
+    accentColor: '#4FCB8F',
+    headerFrom: '#1F7A5A',
+    headerVia: '#2E9B6F',
+    headerTo: '#26865F',
+  },
+  domiciliario: {
+    ...DEFAULT_APPEARANCE,
+    primaryColor: '#1F8FA3',
+    primaryDarkColor: '#187487',
+    primaryLightColor: '#7DD3E2',
+    accentColor: '#4CC9B8',
+    headerFrom: '#166F80',
+    headerVia: '#1F8FA3',
+    headerTo: '#1A7F92',
+  },
+  admin: {
+    ...DEFAULT_APPEARANCE,
+    primaryColor: '#3F7F8C',
+    primaryDarkColor: '#336A75',
+    primaryLightColor: '#8FC3CC',
+    accentColor: '#6FB7A8',
+    headerFrom: '#2D616C',
+    headerVia: '#3F7F8C',
+    headerTo: '#356E79',
+  },
+  verificador: {
+    ...DEFAULT_APPEARANCE,
+    primaryColor: '#5B8C72',
+    primaryDarkColor: '#48745D',
+    primaryLightColor: '#A8D0B8',
+    accentColor: '#7DBA97',
+    headerFrom: '#446E58',
+    headerVia: '#5B8C72',
+    headerTo: '#4F7F66',
+  },
+};
+
 export const DEFAULT_SHELL_CONTENT: ShellContent = {
   brand: {
     productName: 'Xupply',
@@ -137,19 +195,7 @@ export const DEFAULT_SHELL_CONTENT: ShellContent = {
     showMark: true,
     showWordmark: true,
   },
-  appearance: {
-    primaryColor: '#0284c7',
-    primaryDarkColor: '#0369a1',
-    primaryLightColor: '#38bdf8',
-    accentColor: '#10b981',
-    headerFrom: '#0369a1',
-    headerVia: '#0284c7',
-    headerTo: '#0369a1',
-    headerTextColor: '#ffffff',
-    pageBackgroundLight: '#f8fafc',
-    pageBackgroundDark: '#0f172a',
-    pageTextColor: '#1e293b',
-  },
+  appearance: { ...DEFAULT_APPEARANCE },
   labels: {
     home: '',
     market: '',
@@ -213,7 +259,7 @@ let cachedShellDefaults: ShellContent | undefined;
  * Defaults del shell con `notice.linkLabel` traducido al idioma activo.
  * El resto de DEFAULT_SHELL_CONTENT no depende del idioma.
  */
-export function getDefaultShellContent(): ShellContent {
+export function getDefaultShellContent(role?: ShellPreviewRole | string | null): ShellContent {
   const language = i18n.resolvedLanguage ?? i18n.language;
   if (!cachedShellDefaults || cachedShellLanguage !== language) {
     cachedShellLanguage = language;
@@ -225,7 +271,11 @@ export function getDefaultShellContent(): ShellContent {
       },
     };
   }
-  return cachedShellDefaults;
+  const base = cachedShellDefaults;
+  if (isShellPreviewRole(role)) {
+    return { ...base, appearance: { ...ROLE_DEFAULT_APPEARANCE[role] } };
+  }
+  return base;
 }
 
 /** Etiqueta publicada, o el texto actual de i18n si el técnico la dejó vacía. */
@@ -336,7 +386,11 @@ export function mergeShellRoleStates(input: unknown, legacyIsActive = true): She
 }
 
 export function getDefaultShellRoleStates(): ShellRoleStates {
-  return mergeShellRoleStates(getDefaultShellContent(), true);
+  const result = {} as ShellRoleStates;
+  for (const role of SHELL_PREVIEW_ROLES) {
+    result[role] = { is_active: true, content: getDefaultShellContent(role), updated_at: null };
+  }
+  return result;
 }
 
 export function buildShellByRoleBody(states: ShellRoleStates): ShellByRoleContent {
@@ -362,14 +416,14 @@ export function resolveShellContentForRole(
   const isByRole = raw.version === 2 && Object.keys(roles).length > 0;
 
   if (isByRole) {
-    // Cada rol es independiente: si el suyo no está publicado, se ven los defaults.
+    // Cada rol es independiente: si el suyo no est? publicado, se ven los defaults de su rol.
     const states = mergeShellRoleStates(input, legacyIsActive);
     if (isShellPreviewRole(role) && states[role].is_active) return states[role].content;
-    return getDefaultShellContent();
+    return getDefaultShellContent(role);
   }
 
-  // Formato anterior: un único bloque global para cualquier rol.
-  return legacyIsActive && input ? mergeShellContent(input) : getDefaultShellContent();
+  // Formato anterior: un ?nico bloque global para cualquier rol.
+  return legacyIsActive && input ? mergeShellContent(input) : getDefaultShellContent(role);
 }
 
 export function shellRoleLabel(role: ShellPreviewRole): string {

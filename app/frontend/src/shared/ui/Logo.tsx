@@ -36,9 +36,9 @@ export default function Logo({ size = 32, showWordmark = true, className = '', i
     >
       <defs>
         <linearGradient id="skyGradComp" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="var(--shell-primary, #0284c7)" />
-          <stop offset="50%" stopColor="var(--shell-primary-light, #38bdf8)" />
-          <stop offset="100%" stopColor="var(--shell-primary, #0ea5e9)" />
+          <stop offset="0%" stopColor="var(--shell-primary, #148F7C)" />
+          <stop offset="50%" stopColor="var(--shell-primary-light, #6ED7C6)" />
+          <stop offset="100%" stopColor="var(--shell-primary, #148F7C)" />
         </linearGradient>
         <linearGradient id="emeraldGradComp" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#059669" />
@@ -60,10 +60,10 @@ export default function Logo({ size = 32, showWordmark = true, className = '', i
         <line x1="312" y1="180" x2="200" y2="332" />
       </g>
 
-      <circle cx="200" cy="180" r="14" fill="var(--shell-primary-light, #38bdf8)" stroke="#ffffff" strokeWidth="4" filter="url(#glowComp)" />
+      <circle cx="200" cy="180" r="14" fill="var(--shell-primary-light, #6ED7C6)" stroke="#ffffff" strokeWidth="4" filter="url(#glowComp)" />
       <circle cx="312" cy="180" r="14" fill="var(--shell-accent, #34d399)" stroke="#ffffff" strokeWidth="4" filter="url(#glowComp)" />
-      <circle cx="256" cy="256" r="16" fill="#ffffff" stroke="var(--shell-primary, #0284c7)" strokeWidth="5" />
-      <circle cx="200" cy="332" r="14" fill="var(--shell-primary-light, #38bdf8)" stroke="#ffffff" strokeWidth="4" filter="url(#glowComp)" />
+      <circle cx="256" cy="256" r="16" fill="#ffffff" stroke="var(--shell-primary, #148F7C)" strokeWidth="5" />
+      <circle cx="200" cy="332" r="14" fill="var(--shell-primary-light, #6ED7C6)" stroke="#ffffff" strokeWidth="4" filter="url(#glowComp)" />
       <circle cx="312" cy="332" r="14" fill="var(--shell-accent, #34d399)" stroke="#ffffff" strokeWidth="4" filter="url(#glowComp)" />
     </svg>
   ) : null;
@@ -76,10 +76,10 @@ export default function Logo({ size = 32, showWordmark = true, className = '', i
           {name.toLowerCase() === 'xupply' ? (
             <>
               <span className="text-white">Xup</span>
-              <span style={{ color: 'var(--shell-primary-light, #38bdf8)' }}>ply</span>
+              <span style={{ color: 'var(--shell-primary-light, #6ED7C6)' }}>ply</span>
             </>
           ) : (
-            <span style={{ color: 'var(--shell-primary-light, #38bdf8)' }}>{name}</span>
+            <span style={{ color: 'var(--shell-primary-light, #6ED7C6)' }}>{name}</span>
           )}
         </span>
       ) : null}

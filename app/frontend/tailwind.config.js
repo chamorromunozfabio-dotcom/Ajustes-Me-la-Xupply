@@ -12,13 +12,13 @@ export default {
     extend: {
       colors: {
         brand: {
-          DEFAULT: channelColor('--shell-primary-channels', '2 132 199'),
-          dark: channelColor('--shell-primary-dark-channels', '3 105 161'),
-          light: channelColor('--shell-primary-light-channels', '56 189 248'),
+          DEFAULT: channelColor('--shell-primary-channels', '20 143 124'),
+          dark: channelColor('--shell-primary-dark-channels', '14 117 103'),
+          light: channelColor('--shell-primary-light-channels', '110 215 198'),
           50: '#f0f9ff',
           100: '#e0f2fe',
-          500: channelColor('--shell-primary-channels', '2 132 199'),
-          600: channelColor('--shell-primary-dark-channels', '3 105 161'),
+          500: channelColor('--shell-primary-channels', '20 143 124'),
+          600: channelColor('--shell-primary-dark-channels', '14 117 103'),
           700: '#075985',
         },
       },

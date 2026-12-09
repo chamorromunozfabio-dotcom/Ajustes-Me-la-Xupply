@@ -72,7 +72,10 @@ export default function SupplierLayout({ children }: { children: React.ReactNode
 
   return (
     <div className="space-y-4">
-      <div className="sm:hidden flex items-center justify-between gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 px-3 py-2 text-white shadow-md">
+      <div
+        className="sm:hidden flex items-center justify-between gap-2 rounded-2xl px-3 py-2.5 text-white shadow-lg border border-white/10"
+        style={{ background: 'linear-gradient(120deg, var(--shell-header-from, #1F7A5A), var(--shell-header-via, #2E9B6F), var(--shell-header-to, #26865F))', color: 'var(--shell-header-text, #FFFFFF)' }}
+      >
         <div className="flex items-center gap-2 min-w-0">
           {showBack && (
             <button

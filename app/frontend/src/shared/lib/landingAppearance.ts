@@ -29,13 +29,13 @@ function contrastText(value: string, fallback: string): string {
   const g = parseInt(hex.slice(3, 5), 16);
   const b = parseInt(hex.slice(5, 7), 16);
   const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  return luminance > 0.62 ? '#0b1120' : '#ffffff';
+  return luminance > 0.62 ? '#0B1614' : '#ffffff';
 }
 
 function hexToRgba(value: string, alpha: number, fallback: string): string {
   const hex = typeof value === 'string' ? value.trim() : '';
   const match = /^#([\da-f]{3}|[\da-f]{6})$/i.exec(hex);
-  if (!match) return hexToRgba(fallback, alpha, '#0284c7');
+  if (!match) return hexToRgba(fallback, alpha, '#148F7C');
   const digits = match[1].length === 3
     ? match[1].split('').map((c) => c + c).join('')
     : match[1];

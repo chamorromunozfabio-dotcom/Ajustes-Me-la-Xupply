@@ -46,7 +46,10 @@ export default function DriverLayout({ children }: { children: React.ReactNode }
 
   return (
     <div className="space-y-4">
-      <div className="sm:hidden flex items-center justify-between gap-2 rounded-2xl bg-gradient-to-r from-sky-700 via-sky-600 to-sky-700 px-3 py-2 text-white shadow-md">
+      <div
+        className="sm:hidden flex items-center justify-between gap-2 rounded-2xl px-3 py-2.5 text-white shadow-lg border border-white/10"
+        style={{ background: 'linear-gradient(120deg, var(--shell-header-from, #166F80), var(--shell-header-via, #1F8FA3), var(--shell-header-to, #1A7F92))', color: 'var(--shell-header-text, #FFFFFF)' }}
+      >
         <div className="flex items-center gap-2 min-w-0">
           {showBack && (
             <button

@@ -85,9 +85,9 @@ export function LandingHero({ content, typewriterText, currentStep, autoStep, si
               <svg className="map-svg" viewBox="0 0 420 260" role="img" aria-label={hero.mapAriaLabel}>
                 <defs>
                   <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor={appearance?.brandDarkColor ?? '#0369a1'} />
-                    <stop offset="60%" stopColor={appearance?.brandLightColor ?? '#38bdf8'} />
-                    <stop offset="100%" stopColor={appearance?.accentColor ?? '#10b981'} />
+                    <stop offset="0%" stopColor={appearance?.brandDarkColor ?? '#0E7567'} />
+                    <stop offset="60%" stopColor={appearance?.brandLightColor ?? '#6ED7C6'} />
+                    <stop offset="100%" stopColor={appearance?.accentColor ?? '#2DB88F'} />
                   </linearGradient>
                   <filter id="routeGlow" x="-20%" y="-20%" width="140%" height="140%">
                     <feGaussianBlur stdDeviation="4" result="glow" />

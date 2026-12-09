@@ -34,7 +34,7 @@ export default function BottomNav() {
     x-shell-dock__item flex flex-col items-center justify-center py-1.5 gap-0.5 text-[10px] font-semibold transition-colors
     ${isActive(path) ? 'x-shell-active' : ''}
     ${isActive(path)
-      ? isSupplier ? 'text-emerald-600 dark:text-emerald-400' : 'text-sky-600 dark:text-sky-400'
+      ? 'text-[color:var(--shell-primary,#148F7C)] dark:text-[color:var(--shell-primary-light,#6ED7C6)]'
       : 'text-slate-500 dark:text-slate-400'
     }
   `;

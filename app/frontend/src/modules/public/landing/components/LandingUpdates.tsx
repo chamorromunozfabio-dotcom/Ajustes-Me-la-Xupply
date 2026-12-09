@@ -65,7 +65,7 @@ export function LandingUpdates({ content }: { content: LandingContent }) {
       {banners.length ? (
         <section id="novedades">
           {sectionHeading}
-          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))' }}>
             {banners.map((item, index) => <BannerCard key={index} item={item} />)}
           </div>
         </section>
@@ -74,7 +74,7 @@ export function LandingUpdates({ content }: { content: LandingContent }) {
       {news.length ? (
         <section id="noticias" aria-label={content.news?.title || 'Noticias'}>
           {banners.length ? null : sectionHeading}
-          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))' }}>
             {news.map((item, index) => <NewsCard key={index} item={item} />)}
           </div>
         </section>

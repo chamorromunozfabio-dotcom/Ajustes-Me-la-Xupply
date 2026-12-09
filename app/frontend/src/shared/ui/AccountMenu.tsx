@@ -62,13 +62,13 @@ export default function AccountMenu({ showName = false }: { showName?: boolean }
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="flex h-9 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-1 text-white transition hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 active:scale-95"
+        className="flex h-9 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-1 text-white shadow-sm backdrop-blur-sm transition hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 active:scale-95"
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={t('settings.profile_platform')}
         title={t('settings.profile_platform')}
       >
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-[10px] font-black text-sky-800 dark:text-sky-900">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-[10px] font-black text-[color:var(--shell-primary-dark,#0E7567)]">
           {avatar}
         </span>
         {showName ? (
@@ -100,7 +100,10 @@ export default function AccountMenu({ showName = false }: { showName?: boolean }
         >
           <div className="border-b border-slate-100 p-4 dark:border-slate-800">
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-black text-white">
+              <span
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-black text-white shadow-sm"
+              style={{ background: 'linear-gradient(135deg, var(--shell-primary, #148F7C), var(--shell-primary-dark, #0E7567))' }}
+            >
                 {avatar}
               </span>
               <div className="min-w-0">

@@ -34,17 +34,38 @@ function hexToChannels(hex: string): string | null {
   return `${r} ${g} ${b}`;
 }
 
+function hexToRgb(hex: string): string | null {
+  const c = hexToChannels(hex);
+  return c ? c.replace(/ /g, ', ') : null;
+}
+
 function applyShellAppearance(content: ShellContent) {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
   const a = content.appearance;
   const set = (name: string, value: string) => root.style.setProperty(name, value);
   set('--shell-primary', a.primaryColor);
+  set('--shell-primary-dark', a.primaryDarkColor);
+  set('--shell-primary-light', a.primaryLightColor);
+  set('--shell-accent', a.accentColor);
+  set('--shell-header-from', a.headerFrom);
+  set('--shell-header-via', a.headerVia);
+  set('--shell-header-to', a.headerTo);
+  set('--shell-header-text', a.headerTextColor);
   set('--shell-page-bg-light', a.pageBackgroundLight);
   set('--shell-page-bg-dark', a.pageBackgroundDark);
   set('--shell-page-text', a.pageTextColor);
+
   const channels = hexToChannels(a.primaryColor);
   if (channels) set('--shell-primary-channels', channels);
+  const dark = hexToChannels(a.primaryDarkColor);
+  if (dark) set('--shell-primary-dark-channels', dark);
+  const light = hexToChannels(a.primaryLightColor);
+  if (light) set('--shell-primary-light-channels', light);
+  const accent = hexToChannels(a.accentColor);
+  if (accent) set('--shell-accent-channels', accent);
+  const rgb = hexToRgb(a.primaryColor);
+  if (rgb) set('--shell-primary-rgb', rgb);
 }
 
 /** Carga una sola vez el bloque `ui.shell` y resuelve la vista del rol activo. */

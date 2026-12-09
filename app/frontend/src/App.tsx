@@ -65,7 +65,7 @@ export default function App() {
     <ShellProvider>
       <Suspense fallback={loading}>
         {!isLandingPreview && <ShellLayer />}
-        <div className="x-shell-app min-h-screen bg-slate-50 text-slate-800 dark:bg-[#0f172a] dark:text-slate-100 antialiased">
+        <div className="x-shell-app min-h-screen antialiased">
           {showAppChrome && <Navbar />}
           <main
             key={previewPath}

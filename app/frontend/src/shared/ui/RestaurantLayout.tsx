@@ -63,7 +63,10 @@ export default function RestaurantLayout({ children }: { children: React.ReactNo
 
   return (
     <div className="space-y-4">
-      <div className="sm:hidden flex items-center justify-between gap-2 rounded-2xl bg-gradient-to-r from-sky-700 via-sky-600 to-sky-700 px-3 py-2 text-white shadow-md">
+      <div
+        className="sm:hidden flex items-center justify-between gap-2 rounded-2xl px-3 py-2.5 text-white shadow-lg border border-white/10"
+        style={{ background: 'linear-gradient(120deg, var(--shell-header-from, #0C6A5D), var(--shell-header-via, #148F7C), var(--shell-header-to, #107A6B))', color: 'var(--shell-header-text, #FFFFFF)' }}
+      >
         <div className="flex items-center gap-2 min-w-0">
           {showBack && (
             <button
@@ -81,7 +84,7 @@ export default function RestaurantLayout({ children }: { children: React.ReactNo
         <div className="flex items-center gap-2 shrink-0">
           <Link
             to="/mercado/carrito"
-            className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 transition active:scale-95"
+            className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/15 transition hover:bg-white/20 active:scale-95"
             title={t('nav.cart')}
             aria-label={t('nav.cart')}
           >
