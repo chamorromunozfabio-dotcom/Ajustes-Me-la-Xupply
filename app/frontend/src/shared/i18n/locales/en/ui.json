@@ -33,7 +33,7 @@
   },
   "cookies": {
     "banner": {
-      "title": "We use cookies 🍪",
+      "title": "We use cookies",
       "description": "We use first- and third-party cookies to improve our services, personalize your experience, analyze traffic, and show relevant ads. You can accept all cookies, reject them, or configure your preferences.",
       "configure": "Configure",
       "rejectNonEssential": "Reject non-essential"
@@ -147,8 +147,8 @@
     },
     "close": "Close",
     "mode": {
-      "purchase": "🛒 Smart Purchase",
-      "general": "💬 General"
+      "purchase": "Smart Purchase",
+      "general": "General"
     },
     "agentDisabled": "Agent disabled: configure XUPAI_API_KEY on the server.",
     "draftCreated": " (Purchase Order draft created",
@@ -661,8 +661,8 @@
     "w5": "in Bucaramanga"
   },
   "landingControls": {
-    "pause": "⏸ Pause",
-    "resume": "▶ Resume",
+    "pause": "Pause",
+    "resume": "Resume",
     "pauseAria": "Pause automatic animation",
     "resumeAria": "Resume automatic animation",
     "autoTitle": "Control the automatic delivery status progression",

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { X } from 'lucide-react';
 import { api } from '../../../shared/api/client';
 import {
   permissionDescription,
@@ -208,8 +209,8 @@ export default function PermisosAdmin() {
       {success && (
         <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-sm text-emerald-700 dark:bg-emerald-950/30 dark:border-emerald-900 dark:text-emerald-300 flex items-center justify-between">
           <span>{success}</span>
-          <button onClick={() => setSuccess('')} className="font-bold text-emerald-800 hover:opacity-75">
-            ✕
+          <button onClick={() => setSuccess('')} className="font-bold text-emerald-800 hover:opacity-75" aria-label="Cerrar">
+            <X className="h-4 w-4" />
           </button>
         </div>
       )}

@@ -1,7 +1,7 @@
 import { toast } from '../../../../shared/utils/feedback';
 import { useState, useEffect, FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Building2, KeyRound, ShieldCheck, Truck, UserRound } from 'lucide-react';
+import { Building2, KeyRound, ShieldCheck, Sparkles, Truck, UserRound } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import {
   DOCUMENT_RULES,
@@ -339,8 +339,8 @@ export default function MyProfile() {
     <div className="mx-auto max-w-4xl space-y-6">
       {isNewUser && isBusiness && (
         <div className="flex items-start gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-800 shadow-sm animate-in fade-in slide-in-from-top-4">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100">
-            <span className="text-xl">🎉</span>
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+            <Sparkles className="h-5 w-5" />
           </div>
           <div>
             <h2 className="text-lg font-black">{t('profile.welcomeTitle')}</h2>

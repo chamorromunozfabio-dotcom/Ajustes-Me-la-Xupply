@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { Pause, Play } from 'lucide-react';
 import type { LandingInteractions } from '../hooks';
 
 type Props = Pick<LandingInteractions, 'content' | 'typewriterText' | 'currentStep' | 'autoStep' | 'simulatedDeliverySuccess' | 'handleManualStep' | 'handleToggleAuto' | 'handleSimulateFastForward' | 'handleCardMouseMove' | 'handleCardMouseLeave'>;
@@ -199,7 +200,10 @@ export function LandingHero({ content, typewriterText, currentStep, autoStep, si
                     aria-label={autoStep ? t('landingControls.pauseAria') : t('landingControls.resumeAria')}
                     title={t('landingControls.autoTitle')}
                   >
-                    {autoStep ? t('landingControls.pause') : t('landingControls.resume')}
+                    <span className="inline-flex items-center gap-1.5">
+                      {autoStep ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                      {autoStep ? t('landingControls.pause') : t('landingControls.resume')}
+                    </span>
                   </button>
                   <button
                     type="button"

@@ -92,7 +92,7 @@ export default function AiFloatingWidget() {
           method: 'POST',
           body: JSON.stringify({ message: queryText, history }),
         });
-        const badge = res.draft_created ? t('ai.draftCreated') + ' ✅' : '';
+        const badge = res.draft_created ? ` (${t('ai.draftCreated')})` : '';
         setMessages((prev) => [...prev, { role: 'assistant', content: res.reply + badge }]);
       } else if (isPurchaseIntent(queryText)) {
         const res = await api<{ reply: string; model: string }>('/ai/chat', {

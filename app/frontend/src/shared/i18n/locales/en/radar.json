@@ -1,7 +1,7 @@
 {
   "title": "Stock Radar",
   "subtitle": "When your inventory runs low, your suppliers get the signal and send you offers instantly.",
-  "privacy_tag": "🔒 Only the status traffic light is shared (never exact figures)",
+  "privacy_tag": "Only the status traffic light is shared (never exact figures)",
   "view_inventory": "View my inventory →",
   "loading": "Loading radar...",
   "unit": "unit",
@@ -26,11 +26,11 @@
     "minutes": "{{count}} min left"
   },
   "incoming": {
-    "title": "💰 Incoming offers",
+    "title": "Incoming offers",
     "pending": "{{count}} pending",
     "empty": "No offers yet. Turn on the Radar below and your suppliers' proposals will appear here in real time.",
     "from": "from",
-    "eta": "⏱ {{hours}}h",
+    "eta": "{{hours}}h",
     "quantity": "Quantity",
     "unit_price": "Unit price",
     "total": "Total",
@@ -40,7 +40,7 @@
     "only_managers": "Only managers/admins can accept offers."
   },
   "shares": {
-    "title": "📡 Suppliers with access to your status",
+    "title": "Suppliers with access to your status",
     "subtitle": "Only the suppliers you enable here receive alerts when your stock runs low.",
     "activate": "+ Turn on Radar",
     "empty": "The Radar is off. Turn it on so suppliers can send offers when you need restocking.",
@@ -58,7 +58,7 @@
     "view_order": "View order"
   },
   "alerts": {
-    "title": "🚨 Signals sent to your suppliers",
+    "title": "Signals sent to your suppliers",
     "open": "{{count}} open",
     "close": "Close"
   },
@@ -102,7 +102,7 @@
   "supplier": {
     "title": "Needs Radar",
     "subtitle": "Your customers need supplies right now. Offer before the competition.",
-    "privacy": "🔒 For privacy, you only see the criticality traffic light and the suggested quantity — never the restaurant's exact stock or sales.",
+    "privacy": "For privacy, you only see the criticality traffic light and the suggested quantity — never the restaurant's exact stock or sales.",
     "needs": "Incoming needs",
     "no_offer": "{{count}} without an offer",
     "empty": "No restaurants with critical stock are on your radar. We will notify you live when someone runs low.",

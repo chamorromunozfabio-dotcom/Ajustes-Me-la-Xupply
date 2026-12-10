@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import {
   ArrowLeft,
   CalendarClock,
+  Check,
   CheckCircle2,
   CreditCard,
   KeyRound,
@@ -167,7 +168,7 @@ export default function OrderDetail() {
               <div>
                 <h2 className="ord-detail__code">{order.order_code}</h2>
                 <p className="ord-detail__meta-line">
-                  {isSupplier ? order.restaurant_name : order.supplier_name} · {formatDate(order.created_at)}
+                  {isSupplier ? order.restaurant_name : order.supplier_name} Â· {formatDate(order.created_at)}
                 </p>
               </div>
               <div className="ord-detail__badges">
@@ -320,13 +321,13 @@ export default function OrderDetail() {
                   </div>
                   {(latestDelivery.status === 'en_camino' || latestDelivery.status === 'llegando') && (
                     <p className="ord-detail__key-text" style={{ marginTop: 12 }}>
-                      {t('detail.awaiting_confirmation', { defaultValue: 'El restaurante confirmará la entrega con este código.' })}
+                      {t('detail.awaiting_confirmation', { defaultValue: 'El restaurante confirmarÃ¡ la entrega con este cÃ³digo.' })}
                     </p>
                   )}
                 </div>
               )}
 
-              {/* Gerente de Restaurante: Sección para validar con la llave recibida del domiciliario */}
+              {/* Gerente de Restaurante: SecciÃ³n para validar con la llave recibida del domiciliario */}
               {(isGerente || (user?.restaurant_id && !isSupplier && !isDriver)) && (
                 latestDelivery.status === 'entregado' ? (
                   <div className="ord-detail__success">
@@ -424,7 +425,7 @@ export default function OrderDetail() {
               {t('detail.management')}
             </h3>
 
-            {/* Botón directo para asignar domiciliario si aún no tiene */}
+            {/* BotÃ³n directo para asignar domiciliario si aÃºn no tiene */}
             {canManageDelivery && (!latestDelivery || !latestDelivery.driver_id) && !done && (
               <button
                 type="button"
@@ -446,7 +447,7 @@ export default function OrderDetail() {
                     const isCurrent = order.status === s;
                     return (
                       <div key={s} className={`ord-detail__step ${stepDone ? 'is-done' : ''} ${isCurrent ? 'is-current' : ''}`}>
-                        <span className="ord-detail__step-dot" aria-hidden="true">{stepDone ? '✓' : idx + 1}</span>
+                        <span className="ord-detail__step-dot" aria-hidden="true">{stepDone ? 'âœ“' : idx + 1}</span>
                         <span className="ord-detail__step-label">{orderStatusLabel(s, t)}</span>
                       </div>
                     );
@@ -500,7 +501,7 @@ export default function OrderDetail() {
                 <option value="">{t('detail.choose_user')}</option>
                 {drivers.map((d) => (
                   <option key={d.id} value={d.id}>
-                    {d.name} ({d.username}) · {roleDisplayName(d.role_label || d.role_name) || t('detail.user_fallback')} {d.phone ? `· Tel: ${d.phone}` : ''}
+                    {d.name} ({d.username}) Â· {roleDisplayName(d.role_label || d.role_name) || t('detail.user_fallback')} {d.phone ? `Â· Tel: ${d.phone}` : ''}
                   </option>
                 ))}
               </select>
@@ -519,7 +520,7 @@ export default function OrderDetail() {
                 <option value="">{t('detail.no_vehicle')}</option>
                 {vehicles.map((v) => (
                   <option key={v.id} value={v.id}>
-                    {v.name} ({v.plate}) · {v.type}
+                    {v.name} ({v.plate}) Â· {v.type}
                   </option>
                 ))}
               </select>

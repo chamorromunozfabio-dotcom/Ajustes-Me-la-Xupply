@@ -1,6 +1,6 @@
 {
   "title": "Inventory",
-  "radar_link": "📡 Stock Radar",
+  "radar_link": "Stock Radar",
   "new_item": "+ New item",
   "alerts": "Stock alerts ({{count}})",
   "ai_title": "Inventory AI forecast",

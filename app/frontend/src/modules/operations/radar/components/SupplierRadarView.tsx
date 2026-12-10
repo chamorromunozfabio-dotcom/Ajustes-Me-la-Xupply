@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { Clock } from 'lucide-react';
 import { RadarIcon } from './RadarIcon';
 import { LEVEL_BADGE, OFFER_BADGE, money, timeLeft } from '../radarHelpers';
 import { OfferModal } from './OfferModal';
@@ -79,7 +80,7 @@ export function SupplierRadarView({ ...props }: Props) {
                         </div>
 
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[10px] text-slate-400">⏱ {timeLeft(a.expires_at, t)}</span>
+                          <span className="inline-flex items-center gap-1 text-[10px] text-slate-400"><Clock className="h-3 w-3" /> {timeLeft(a.expires_at, t)}</span>
                           <button
                             onClick={() => {
                               setOfferAlert(a);

@@ -1,7 +1,7 @@
 {
   "title": "Radar de Stock",
   "subtitle": "Cuando tu inventario baja de nivel, tus proveedores reciben la señal y te ofertan al instante.",
-  "privacy_tag": "🔒 Solo comparte el semáforo (nunca cifras exactas)",
+  "privacy_tag": "Solo comparte el semáforo (nunca cifras exactas)",
   "view_inventory": "Ver mi inventario →",
   "loading": "Cargando radar...",
   "unit": "und",
@@ -26,11 +26,11 @@
     "minutes": "{{count}} min restantes"
   },
   "incoming": {
-    "title": "💰 Ofertas entrantes",
+    "title": "Ofertas entrantes",
     "pending": "{{count}} pendientes",
     "empty": "Sin ofertas por ahora. Activa el Radar abajo y verás aquí las propuestas de tus proveedores en vivo.",
     "from": "de",
-    "eta": "⏱ {{hours}}h",
+    "eta": "{{hours}}h",
     "quantity": "Cantidad",
     "unit_price": "Precio unitario",
     "total": "Total",
@@ -40,7 +40,7 @@
     "only_managers": "Solo gerentes/admin pueden aceptar ofertas."
   },
   "shares": {
-    "title": "📡 Proveedores con acceso a tu semáforo",
+    "title": "Proveedores con acceso a tu semáforo",
     "subtitle": "Solo los proveedores que actives aquí reciben alertas cuando tu stock baja.",
     "activate": "+ Activar Radar",
     "empty": "El Radar está apagado. Actívalo para que tus proveedores te oferten cuando necesites reposición.",
@@ -58,7 +58,7 @@
     "view_order": "Ver pedido"
   },
   "alerts": {
-    "title": "🚨 Señales emitidas a tus proveedores",
+    "title": "Señales emitidas a tus proveedores",
     "open": "{{count}} abiertas",
     "close": "Cerrar"
   },
@@ -102,7 +102,7 @@
   "supplier": {
     "title": "Radar de Necesidades",
     "subtitle": "Tus clientes necesitan insumos ahora mismo. Oferta antes que la competencia.",
-    "privacy": "🔒 Por privacidad solo ves el semáforo de criticidad y la cantidad sugerida — nunca el stock exacto ni las ventas del restaurante.",
+    "privacy": "Por privacidad solo ves el semáforo de criticidad y la cantidad sugerida — nunca el stock exacto ni las ventas del restaurante.",
     "needs": "Necesidades entrantes",
     "no_offer": "{{count}} sin oferta",
     "empty": "No hay restaurantes con stock crítico en tu radar. Te avisaremos en vivo cuando alguien baje de nivel.",

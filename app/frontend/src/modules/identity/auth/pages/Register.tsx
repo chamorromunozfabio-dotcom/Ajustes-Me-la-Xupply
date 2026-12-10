@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth, RegisterData, RegisterResult } from '../../../../shared/context/AuthContext';
 import { IconFood, IconTruck } from '../../../../shared/ui/Icons';
+import { Check } from 'lucide-react';
 import {
   MAX_DOC_BYTES,
   VERIFICATION_DOCS,
@@ -341,7 +342,7 @@ export default function Register() {
                     : 'bg-slate-200 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
                 }`}
               >
-                {index < step ? '✓' : index + 1}
+                {index < step ? <Check className="h-3.5 w-3.5" /> : index + 1}
               </span>
               <span
                 className={`truncate text-[11px] font-bold ${

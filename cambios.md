@@ -24,6 +24,11 @@ Contraseña para **todos** los usuarios: `demo1234` (restablecida el 2026-11-27;
 > Estado: cambios listos para subir a GitHub. Build del frontend verificado: `✓ built in 11.76s`.
 > API funcionando en `http://localhost:4000` (`/api/health` → `HTTP 200`, `db: connected`, `tables_ready: true`).
 
+> Sesión 2026-12-10: puerto BD Docker (`15432`) y reemplazo de emojis por iconos `lucide-react`.
+- **Puerto BD local (`15432`)**: `app/backend/.env` (gitignored) actualizado de `55432` a `15432` para evitar bloqueo de puertos reservados por WinNAT/Hyper-V en Windows; referencia actualizada en este registro.
+- **Sin emojis en código y locales**: reemplazados los emojis/símbolos sueltos por iconos de `lucide-react` (`X`, `Check`, `Sparkles`, `Clock`, `Pause`, `Play`) en `AuditoriaAdmin.tsx`, `PermisosAdmin.tsx`, `Register.tsx`, `OrderDetail.tsx`, `MyProfile.tsx`, `SupplierRadarView.tsx`, `LandingHero.tsx` y `AiFloatingWidget.tsx`; limpiados los emojis de `inventory.json`, `radar.json` y `ui.json` (ES/EN).
+- **Verificación**: `npm run build --prefix app/frontend` (`✓ built in 17.07s`) sin errores y 0 emojis restantes en `app/frontend/src`.
+
 > Sesi?n 2026-12-09: paleta Teal operativo por rol, landing alineada y rail admin ordenado.
 - **Paleta por rol (Teal operativo)**: `shared/lib/shellContent.ts` define defaults de apariencia por rol (gerente teal base `#148F7C`, proveedor_admin esmeralda `#2E9B6F`, domiciliario cian petr?leo `#1F8FA3`, admin steel-teal `#3F7F8C`, verificador salvia `#5B8C72`) aplicados con `getDefaultShellContent(role)`. `shared/context/ShellContext.tsx` expone variables CSS del shell (`--shell-primary*`, header/fondo/texto/canales RGB) para que la configuraci?n CMS/rol impacte el tema. Se alinearon tokens/fallbacks y componentes: `shared/styles/index.css`, `shared/styles/design-system.css`, `tailwind.config.js`, `App.tsx`, `Navbar.tsx`, `RestaurantLayout.tsx`, `SupplierLayout.tsx`, `DriverLayout.tsx`, `AccountMenu.tsx`, `BottomNav.tsx`, `Logo.tsx`.
 - **Landing y vistas de usuario con la misma capa (fondo blanco)**: `modules/public/landing/pages/Landing.css` pas? a fondo blanco (`--bg #FFFFFF`, texto oscuro) manteniendo cards/superficies y controles en teal; bloques destacados (mapa de telemetr?a, recibo del simulador, mockup de rol) en teal oscuro para contraste. Defaults alineados en `shared/lib/landingContent.ts` (`DEFAULT_LANDING_APPEARANCE`), `shared/lib/landingAppearance.ts` y fallbacks de `LandingHero.tsx`. La misma l?gica se llev? al shell de la app: `shared/lib/shellContent.ts` (fondo claro por defecto blanco), `shared/context/ShellContext.tsx` (variables de apariencia), `shared/styles/shell.css` / `shared/styles/index.css` / `shared/styles/design-system.css` (fondo de p?gina blanco, superficies claras con borde teal suave, gradiente sutil por rol) para que las vistas autenticadas se vean como la landing (fondo blanco + componentes con color).
@@ -140,7 +145,7 @@ Contraseña para **todos** los usuarios: `demo1234` (restablecida el 2026-11-27;
 
 ## Entorno / backend (no versionado)
 
-- `app/backend/.env` configurado para usar la BD existente `xupply-db-pruebas` en `127.0.0.1:55432` (usuario/contraseña y `JWT_SECRET` solo en el archivo gitignored).
+- `app/backend/.env` configurado para usar la BD existente `xupply-db-pruebas` en `127.0.0.1:15432` (usuario/contraseña y `JWT_SECRET` solo en el archivo gitignored).
 - Servidor de API lanzado como proceso independiente en `http://localhost:4000`; seed de usuarios demo ya aplicado y contraseñas restablecidas a `demo1234` (ver tabla al inicio).
 - Aviso no bloqueante al arrancar: no se pudo crear `uq_review_supplier_user` por reseñas duplicadas existentes.
 

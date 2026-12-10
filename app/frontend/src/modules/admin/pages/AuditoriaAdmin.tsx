@@ -4,6 +4,7 @@ import { api } from '../../../shared/api/client';
 import { getSocket } from '../../../shared/api/socket';
 import { useSocketSubscription } from '../../../shared/hooks/useSocketSubscription';
 import Modal from '../../../shared/ui/Modal';
+import { X } from 'lucide-react';
 
 interface AuditLog {
   id: number;
@@ -147,8 +148,8 @@ export default function AuditoriaAdmin() {
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
             <span>{liveAlert}</span>
           </div>
-          <button onClick={() => setLiveAlert(null)} className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-900 font-bold ml-4">
-            ✕
+          <button onClick={() => setLiveAlert(null)} className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-900 font-bold ml-4" aria-label="Cerrar">
+            <X className="h-4 w-4" />
           </button>
         </div>
       )}

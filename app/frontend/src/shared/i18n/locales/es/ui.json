@@ -33,7 +33,7 @@
   },
   "cookies": {
     "banner": {
-      "title": "Usamos cookies 🍪",
+      "title": "Usamos cookies",
       "description": "Utilizamos cookies propias y de terceros para mejorar nuestros servicios, personalizar tu experiencia, analizar el tráfico y mostrar publicidad relevante. Puedes aceptar todas las cookies, rechazarlas o configurar tus preferencias.",
       "configure": "Configurar",
       "rejectNonEssential": "Rechazar no esenciales"
@@ -147,8 +147,8 @@
     },
     "close": "Cerrar",
     "mode": {
-      "purchase": "🛒 Compra Inteligente",
-      "general": "💬 General"
+      "purchase": "Compra Inteligente",
+      "general": "General"
     },
     "agentDisabled": "Agente desactivado: configura XUPAI_API_KEY en el servidor.",
     "draftCreated": " (Borrador de OC generado",
@@ -661,8 +661,8 @@
     "w5": "en Bucaramanga"
   },
   "landingControls": {
-    "pause": "⏸ Pausar",
-    "resume": "▶ Reanudar",
+    "pause": "Pausar",
+    "resume": "Reanudar",
     "pauseAria": "Pausar animación automática",
     "resumeAria": "Reanudar animación automática",
     "autoTitle": "Controla el avance automático del estado de la entrega",
