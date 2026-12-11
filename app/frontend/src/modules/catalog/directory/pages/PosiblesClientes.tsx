@@ -45,7 +45,6 @@ export default function PosiblesClientes() {
     <div className="x-page space-y-5">
       <header className="x-card p-5 sm:p-6 relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(480px 180px at 5% -30%, rgba(var(--shell-primary-rgb),.14), transparent 70%)' }} />
-        <p className="text-[11px] font-extrabold uppercase tracking-[.12em] text-[var(--shell-primary-dark)] mb-1">{t('clients_eyebrow', { defaultValue: 'Ventas · Clientes' })}</p>
         <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-800 dark:text-white">{t('possible_clients_title')}</h2>
         <p className="text-sm text-slate-500 mt-1 max-w-2xl">{t('possible_clients_subtitle')}</p>
         <div className="mt-4 flex flex-wrap gap-2">

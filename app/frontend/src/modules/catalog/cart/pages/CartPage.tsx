@@ -88,7 +88,6 @@ export default function CartPage() {
     <div className="cart x-page">
       <header className="cat__hero">
         <div>
-          <p className="cat__eyebrow">{t('eyebrow')}</p>
           <h1 className="cat__title">{t('title')}</h1>
           <p className="cat__subtitle">
             {t('subtitle', { items: items.length, suppliers: groupBySupplier().length })}

@@ -134,10 +134,6 @@ export default function Plans() {
       <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-brand-dark p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-brand/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur-sm border border-white/20 mb-3">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>{t('plans.eyebrow')}</span>
-          </div>
           <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
             {t('plans.title')}
           </h1>

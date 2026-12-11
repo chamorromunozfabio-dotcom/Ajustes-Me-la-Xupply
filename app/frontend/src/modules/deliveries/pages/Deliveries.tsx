@@ -574,7 +574,6 @@ export default function Deliveries({ focusMode = false }: { focusMode?: boolean 
       ) : (
         <header className="dlv__hero">
           <div>
-            <p className="dlv__eyebrow">{t('list.eyebrow')}</p>
             <h1 className="dlv__title">{t('list.title')}</h1>
             <p className="dlv__subtitle">
               {isDriver ? t('list.subtitle_driver') : t('list.subtitle_manager')}

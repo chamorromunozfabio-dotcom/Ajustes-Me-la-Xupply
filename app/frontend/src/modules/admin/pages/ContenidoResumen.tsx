@@ -140,8 +140,7 @@ export default function ContenidoResumen() {
       <header className="relative overflow-hidden rounded-3xl border border-sky-200/70 bg-gradient-to-br from-sky-50 via-white to-indigo-50 p-5 shadow-sm dark:border-sky-900/60 dark:from-sky-950/60 dark:via-slate-900 dark:to-indigo-950/50">
         <div className="absolute -right-8 -top-10 h-32 w-32 rounded-full bg-sky-200/40 blur-2xl dark:bg-sky-500/10" />
         <div className="relative">
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-sky-700 dark:text-sky-300">{t('content.hub.eyebrow')}</p>
-          <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-900 dark:text-white">{t('content.hub.title')}</h1>
+          <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">{t('content.hub.title')}</h1>
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">{t('content.hub.lead')}</p>
         </div>
       </header>

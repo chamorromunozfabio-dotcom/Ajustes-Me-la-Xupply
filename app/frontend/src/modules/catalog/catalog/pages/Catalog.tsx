@@ -57,15 +57,15 @@ const emptyForm: ProductForm = {
 
 import { getProductImage, CATEGORY_FALLBACK_IMAGES } from '../../utils/productImage';
 
-/** Iconos del catálogo: siempre SVG de lucide, nunca emoji del dato. */
+/** Iconos del catÃ¡logo: siempre SVG de lucide, nunca emoji del dato. */
 const CATEGORY_ICONS: [RegExp, LucideIcon][] = [
   [/bebida|jugo|agua|gaseosa/i, Droplets],
-  [/lácteo|lacteo|queso|leche|yogurt/i, Milk],
+  [/lÃ¡cteo|lacteo|queso|leche|yogurt/i, Milk],
   [/fruta|verdura|hortaliza/i, Apple],
   [/grano|cereal|harina|arroz|condimento|especia/i, Wheat],
   [/carne|pollo|cerdo|parrilla/i, Beef],
   [/pescado|marisco/i, Fish],
-  [/café|cafe|té/i, Coffee],
+  [/cafÃ©|cafe|tÃ©/i, Coffee],
 ];
 
 function categoryIcon(name: string): LucideIcon {
@@ -124,7 +124,7 @@ export default function Catalog() {
 
   // Cantidades interactivas por producto
   const [quantities, setQuantities] = useState<Record<number, number>>({});
-  // Modal de personalización de pedido
+  // Modal de personalizaciÃ³n de pedido
   const [customizingProduct, setCustomizingProduct] = useState<Product | null>(null);
   const [customCorte, setCustomCorte] = useState<string>('');
   const [customEmpaque, setCustomEmpaque] = useState<string>('');
@@ -200,7 +200,7 @@ export default function Catalog() {
       customEmpaque ? `${t('packaging_label')}: ${customEmpaque}` : '',
       customNotes ? customNotes.trim() : ''
     ].filter(Boolean);
-    const fullCustomization = parts.join(' • ');
+    const fullCustomization = parts.join(' â€¢ ');
     add(customizingProduct, customQty, fullCustomization || undefined);
     push({
       message: t('customized_added', { name: customizingProduct.name }),
@@ -258,7 +258,6 @@ export default function Catalog() {
     <div className="cat x-page">
       <header className="cat__hero">
         <div>
-          <p className="cat__eyebrow">{isSupplier ? t('eyebrow_supplier', { defaultValue: 'Mi catálogo' }) : t('eyebrow')}</p>
           <h1 className="cat__title">{isSupplier ? t('title_supplier', { defaultValue: 'Productos que ofrezco' }) : t('title')}</h1>
           <p className="cat__subtitle">
             {isSupplier
@@ -397,7 +396,7 @@ export default function Catalog() {
                 </div>
               ) : user?.role === 'gerente' ? (
                 <div className="cat-card__buy">
-                  {/* Selector rápido de cantidad */}
+                  {/* Selector rÃ¡pido de cantidad */}
                   <div className="cat-card__stepper">
                     <span>{t('quantity')} ({p.unit})</span>
                     <div className="cat-card__stepper-controls">
@@ -475,7 +474,7 @@ export default function Catalog() {
         )}
       </div>
 
-      {/* Modal de Personalización de Pedido */}
+      {/* Modal de PersonalizaciÃ³n de Pedido */}
       {customizingProduct && (
         <Modal
           title={`${t('modal_customize')}: ${customizingProduct.name}`}
@@ -533,7 +532,7 @@ export default function Catalog() {
               </div>
             </div>
 
-            {/* Opciones dinámicas según tipo de producto (Bebidas, Lácteos, Carnes, Verduras, etc.) */}
+            {/* Opciones dinÃ¡micas segÃºn tipo de producto (Bebidas, LÃ¡cteos, Carnes, Verduras, etc.) */}
             {customizingProduct && (() => {
               const cfg = getProductCustomizationConfig(customizingProduct, t);
               return (

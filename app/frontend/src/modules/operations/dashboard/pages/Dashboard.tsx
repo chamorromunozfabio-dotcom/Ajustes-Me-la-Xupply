@@ -148,11 +148,11 @@ interface DashboardData {
 const DEFAULT_ANNOUNCEMENTS: Announcement[] = [
   {
     id: 1,
-    title: 'Nueva versión de Xupply con GPS satelital y asignación vehicular',
+    title: 'Nueva versiÃ³n de Xupply con GPS satelital y asignaciÃ³n vehicular',
     tag: 'Novedades de la App',
     tag_color: 'bg-emerald-600',
-    date: 'Actualización reciente',
-    summary: 'Asignación inmediata de camión o moto a tu equipo de despacho, rutas dinámicas con línea de proximidad estilo DiDi y cálculo de tiempo estimado.',
+    date: 'ActualizaciÃ³n reciente',
+    summary: 'AsignaciÃ³n inmediata de camiÃ³n o moto a tu equipo de despacho, rutas dinÃ¡micas con lÃ­nea de proximidad estilo DiDi y cÃ¡lculo de tiempo estimado.',
     image_url: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&auto=format&fit=crop&q=80',
     action_label: 'Ver Mapa GPS',
     action_url: '/logistica',
@@ -160,21 +160,21 @@ const DEFAULT_ANNOUNCEMENTS: Announcement[] = [
   {
     id: 2,
     title: 'Comunidad B2B: Alianza de precios con distribuidores mayoristas',
-    tag: 'Comunidad Gastronómica',
+    tag: 'Comunidad GastronÃ³mica',
     tag_color: 'bg-blue-600',
     date: 'Comunidad',
-    summary: 'Más de 40 restaurantes en Bucaramanga y Santander redujeron costos hasta un 18% centralizando compras en Xupply.',
+    summary: 'MÃ¡s de 40 restaurantes en Bucaramanga y Santander redujeron costos hasta un 18% centralizando compras en Xupply.',
     image_url: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&auto=format&fit=crop&q=80',
-    action_label: 'Explorar Catálogo',
+    action_label: 'Explorar CatÃ¡logo',
     action_url: '/mercado/catalogo',
   },
   {
     id: 3,
     title: 'Control de inventario automatizado y alertas de stock bajo',
-    tag: 'Tips de Gestión',
+    tag: 'Tips de GestiÃ³n',
     tag_color: 'bg-purple-600',
-    date: 'Gestión',
-    summary: 'Configura stock mínimo en tus insumos prioritarios para recibir alertas tempranas antes de que se agoten en horarios punta.',
+    date: 'GestiÃ³n',
+    summary: 'Configura stock mÃ­nimo en tus insumos prioritarios para recibir alertas tempranas antes de que se agoten en horarios punta.',
     image_url: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&auto=format&fit=crop&q=80',
     action_label: 'Revisar Inventario',
     action_url: '/gestion/inventario',
@@ -198,7 +198,7 @@ const DEFAULT_DASHBOARD_DATA: DashboardData = {
     {
       id: 101,
       name: 'Aceite Vegetal Palma Real 20L',
-      unit: 'bidón',
+      unit: 'bidÃ³n',
       price_per_unit: 115000,
       supplier_id: 1,
       supplier_name: 'Distribuidora Santander S.A.S.',
@@ -213,7 +213,7 @@ const DEFAULT_DASHBOARD_DATA: DashboardData = {
       supplier_id: 1,
       supplier_name: 'Carnes & Aves del Oriente',
       image_url: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=500&auto=format&fit=crop&q=60',
-      reason: 'Insumo de alta rotación con entrega matutina garantizada',
+      reason: 'Insumo de alta rotaciÃ³n con entrega matutina garantizada',
     },
   ],
   daily_discounts: [
@@ -237,7 +237,7 @@ const DEFAULT_DASHBOARD_DATA: DashboardData = {
       original_price: 64000,
       discount_pct: 16,
       supplier_id: 1,
-      supplier_name: 'Lácteos del Valle',
+      supplier_name: 'LÃ¡cteos del Valle',
       image_url: 'https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=500&auto=format&fit=crop&q=60',
       promo_tag: 'OFERTA EXPRESS',
     },
@@ -257,7 +257,7 @@ const DEFAULT_DASHBOARD_DATA: DashboardData = {
       id: 502,
       name: 'Burgers & Grill Central',
       city: 'Floridablanca',
-      address: 'Calle 30 #26-10, Cañaveral',
+      address: 'Calle 30 #26-10, CaÃ±averal',
       phone: '3159876543',
       email: 'compras@burgersgrill.co',
       created_at: new Date().toISOString(),
@@ -305,7 +305,7 @@ export default function Dashboard() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Menú Desplegable tipo Dashboard interactivo
+  // MenÃº Desplegable tipo Dashboard interactivo
   const [dashboardMenuExpanded, setDashboardMenuExpanded] = useState(false);
 
   useEffect(() => {
@@ -338,7 +338,7 @@ export default function Dashboard() {
     }
   }, [user]);
 
-  // Rotación automática del Banner Carrusel
+  // RotaciÃ³n automÃ¡tica del Banner Carrusel
   const announcements = data.announcements.length > 0 ? data.announcements : localizedAnnouncements;
   useEffect(() => {
     if (!announcements.length || isPaused) return;
@@ -404,13 +404,12 @@ return (
     <div className="dash x-page">
       <header className="dash__hero">
         <div className="dash__intro">
-          <p className="dash__eyebrow">{t('nav.dropdown_dashboard', { ns: 'common' })}</p>
           <h1 className="dash__title">
             {t('welcome')}, {user?.name || user?.username || t('user')}
           </h1>
           <p className="dash__subtitle">
             <span>{t('nav.dropdown_dashboard', { ns: 'common' })}</span>
-            <span className="dash__subtitle-sep">•</span>
+            <span className="dash__subtitle-sep">â€¢</span>
             <span className="dash__role"><span className="dash__role-dot" />{roleDisplayName(user?.role)}</span>
           </p>
         </div>
@@ -512,7 +511,7 @@ return (
               <strong className="dash__kpi-value">{data.orders?.activos || 0}</strong>
               <div className="dash__kpi-foot">
                 <span className="dash__kpi-positive">{data.orders?.nuevos || 0} {t('new')}</span>
-                <span>• {data.orders?.total || 0} {t('historical')}</span>
+                <span>â€¢ {data.orders?.total || 0} {t('historical')}</span>
               </div>
             </section>
 
@@ -560,7 +559,7 @@ return (
               <strong className="dash__kpi-value">{formatMoney(data.orders?.monto_total || 0, lang)}</strong>
               <div className="dash__kpi-foot">
                 <span className="dash__kpi-positive">{t('in_progress')}</span>
-                <span>• {t('data_for')} {new Date().toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', { month: 'long' })}</span>
+                <span>â€¢ {t('data_for')} {new Date().toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', { month: 'long' })}</span>
               </div>
             </section>
           </div>
@@ -611,7 +610,7 @@ return (
                         <span className="dash__feed-avatar"><IconOrders className="w-4 h-4" /></span>
                         <div className="dash__feed-copy">
                           <p className="dash__feed-name">{order.restaurant_name || order.supplier_name}</p>
-                          <p className="dash__feed-meta">#{order.order_code} • {formatDate(order.created_at)}</p>
+                          <p className="dash__feed-meta">#{order.order_code} â€¢ {formatDate(order.created_at)}</p>
                         </div>
                       </div>
                       <div className="dash__feed-end">

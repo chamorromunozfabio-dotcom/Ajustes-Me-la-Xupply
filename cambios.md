@@ -24,6 +24,10 @@ Contraseña para **todos** los usuarios: `demo1234` (restablecida el 2026-11-27;
 > Estado: cambios listos para subir a GitHub. Build del frontend verificado: `✓ built in 11.76s`.
 > API funcionando en `http://localhost:4000` (`/api/health` → `HTTP 200`, `db: connected`, `tables_ready: true`).
 
+> Sesión 2026-12-11: limpieza de etiquetas decorativas en encabezados de módulos.
+- **Sin etiquetas decorativas redundantes**: eliminado el badge *Supervisión Global* de `AuditoriaAdmin.tsx` y los *eyebrows* repetidos en encabezados de `Catalog.tsx`, `CartPage.tsx`, `PosiblesClientes.tsx`, `Orders.tsx`, `Deliveries.tsx`, `Dashboard.tsx`, `Plans.tsx`, `ContenidoAdmin.tsx`, `ContenidoGuia.tsx` y `ContenidoResumen.tsx`. Se conservan los badges funcionales con datos reales (cola de verificaciones, plan activo).
+- **Verificación**: `npm run build --prefix app/frontend` (`✓ built in 17.11s`) sin errores.
+
 > Sesión 2026-12-10: puerto BD Docker (`15432`) y reemplazo de emojis por iconos `lucide-react`.
 - **Puerto BD local (`15432`)**: `app/backend/.env` (gitignored) actualizado de `55432` a `15432` para evitar bloqueo de puertos reservados por WinNAT/Hyper-V en Windows; referencia actualizada en este registro.
 - **Sin emojis en código y locales**: reemplazados los emojis/símbolos sueltos por iconos de `lucide-react` (`X`, `Check`, `Sparkles`, `Clock`, `Pause`, `Play`) en `AuditoriaAdmin.tsx`, `PermisosAdmin.tsx`, `Register.tsx`, `OrderDetail.tsx`, `MyProfile.tsx`, `SupplierRadarView.tsx`, `LandingHero.tsx` y `AiFloatingWidget.tsx`; limpiados los emojis de `inventory.json`, `radar.json` y `ui.json` (ES/EN).

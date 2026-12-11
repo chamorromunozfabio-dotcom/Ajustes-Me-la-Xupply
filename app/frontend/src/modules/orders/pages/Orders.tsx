@@ -82,7 +82,6 @@ export default function Orders() {
     <div className="ord x-page">
       <header className="ord__hero">
         <div>
-          <p className="ord__eyebrow">{t('eyebrow')}</p>
           <h1 className="ord__title">{t('title')}</h1>
           <p className="ord__subtitle">
             {isSupplier

@@ -48,9 +48,6 @@ export default function ContenidoGuia() {
             <ArrowLeft className="h-3.5 w-3.5" />
             {t('content.guide.back')}
           </Link>
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-indigo-700 dark:text-indigo-300">
-            {t('content.guide.eyebrow')}
-          </p>
           <h1 className="mt-1 flex items-center gap-2 text-2xl font-black tracking-tight text-slate-900 dark:text-white">
             <BookOpen className="h-6 w-6 shrink-0 text-indigo-600 dark:text-indigo-300" />
             {t('content.guide.title')}

@@ -380,7 +380,6 @@ export default function ContenidoAdmin({
     <div className="ce">
       <header className="ce__header">
         <div>
-          <p className="ce__eyebrow">{t('content.header.eyebrow')}</p>
           <h1>{t(surface === 'landing' ? 'content.header.title_landing' : 'content.header.title_shell')}</h1>
           <p className="ce__lead">
             {t(surface === 'landing' ? 'content.header.lead_landing' : 'content.header.lead_shell_role', { role: shellRoleLabel(selectedRole) })}
